@@ -13,7 +13,7 @@
     this.track = root.querySelector('[data-rack-track]');
     this.items = Array.from(root.querySelectorAll('[data-rack-item]'));
     if (!this.viewport || !this.track || !this.items.length) return;
-    this.data = this.items.map(function (item) {
+    this.data = this.items.map((item) => {
       try { return JSON.parse(item.querySelector('[data-rack-data]').textContent); } catch (_) { return null; }
     });
     this.abort = new AbortController();
@@ -24,7 +24,7 @@
     this.visible = true; this.busy = false; this.destroyed = false;
     this.isOpenView = false; this.openStageIndex = 0;
     this.imageCache = Object.create(null);
-    this.clothStates = this.items.map(function (_, i) {
+    this.clothStates = this.items.map((_, i) => {
       return {
         swing: 0,
         swingV: 0,
@@ -57,9 +57,9 @@
     this.preloadWarm();
     this.measure(); this.snapTo(Math.min(2, this.items.length - 1), true); this.bind(); this.bindStage();
     var self = this;
-    this.resize = new ResizeObserver(function () { self.measure(); self.snapTo(Math.max(0, self.active), true); });
+    this.resize = new ResizeObserver(() => { self.measure(); self.snapTo(Math.max(0, self.active), true); });
     this.resize.observe(this.viewport);
-    this.observer = new IntersectionObserver(function (entries) {
+    this.observer = new IntersectionObserver((entries) => {
       self.visible = entries[0].isIntersecting;
       if (!self.visible) self.stop(); else self.tick();
     }, { rootMargin: '100px' });
@@ -89,11 +89,11 @@
 
   Rack.prototype.preloadWarm = function () {
     var self = this;
-    this.data.forEach(function (entry, idx) {
+    this.data.forEach((entry, idx) => {
       if (!entry) return;
       if (idx < 6 && entry.front) self.getImage(entry.front);
       if (idx < 5 && entry.angles && entry.angles.length) {
-        entry.angles.forEach(function (view) {
+        entry.angles.forEach((view) => {
           if (view.degrees <= 90 || view.degrees >= 270) self.getImage(view.url);
         });
       }
@@ -105,8 +105,8 @@
     var self = this;
     if (data.front) this.getImage(data.front);
     if (data.back) this.getImage(data.back);
-    if (data.angles) data.angles.forEach(function (view) { self.getImage(view.url); });
-    if (data.openViews) data.openViews.forEach(function (view) { self.getImage(view.url); });
+    if (data.angles) data.angles.forEach((view) => { self.getImage(view.url); });
+    if (data.openViews) data.openViews.forEach((view) => { self.getImage(view.url); });
   };
 
   Rack.prototype.hasFullCircle = function (views) {
@@ -116,7 +116,7 @@
   Rack.prototype.resolveAngleBracket = function (views, rawDegrees) {
     if (!views || !views.length) return null;
     var fullCircle = this.hasFullCircle(views);
-    var candidates = views.map(function (v) { return { degrees: Number(v.degrees), baseDegrees: Number(v.degrees), url: v.url }; });
+    var candidates = views.map((v) => ({ degrees: Number(v.degrees), baseDegrees: Number(v.degrees), url: v.url }));
     var deg = Number(rawDegrees) || 0;
     if (fullCircle) {
       deg = ((deg % 360) + 360) % 360;
@@ -126,7 +126,7 @@
     } else {
       deg = clamp(Math.abs(deg), candidates[0].degrees, candidates[candidates.length - 1].degrees);
     }
-    var nearest = candidates.reduce(function (best, candidate) {
+    var nearest = candidates.reduce((best, candidate) => {
       return Math.abs(candidate.degrees - deg) < Math.abs(best.degrees - deg) ? candidate : best;
     }, candidates[0]);
     var lower = candidates[0], upper = candidates[candidates.length - 1];
@@ -251,7 +251,7 @@
 
   Rack.prototype.measure = function () {
     this.vw = this.viewport.clientWidth;
-    this.centers = this.items.map(function (item) { return item.offsetLeft + item.offsetWidth / 2; });
+    this.centers = this.items.map((item) => item.offsetLeft + item.offsetWidth / 2);
     this.maxPos = this.vw / 2 - this.centers[0];
     this.minPos = this.vw / 2 - this.centers[this.centers.length - 1];
     this.pos = clamp(this.pos, this.minPos, this.maxPos);
@@ -275,7 +275,7 @@
       this.swing = 0;
       this.swingV = 0;
       this.lastVelocity = 0;
-      this.clothStates.forEach(function (st) {
+      this.clothStates.forEach((st) => {
         st.swing = 0; st.swingV = 0; st.drape = 0; st.drapeV = 0;
         st.twist = 0; st.twistV = 0; st.lift = 0; st.liftV = 0; st.wave = 0;
       });
@@ -376,7 +376,7 @@
         self.raf = requestAnimationFrame(step);
       } else {
         self.pos = self.target; self.swing = 0; self.swingV = 0; self.lastVelocity = 0;
-        self.clothStates.forEach(function (st) {
+        self.clothStates.forEach((st) => {
           st.swing = 0; st.swingV = 0; st.drape = 0; st.drapeV = 0;
           st.twist = 0; st.twistV = 0; st.lift = 0; st.liftV = 0; st.wave = 0;
         });
@@ -394,7 +394,7 @@
       var d = (this.centers[i] + this.pos - this.vw / 2) / Math.min(this.vw, 850);
       var distance = Math.min(Math.abs(d), 1);
       var angle = motion.matches ? 0 : clamp(-d * 82 + st.twist * 0.45, -58, 58);
-      var views = this.data[i] && this.data[i].angles;
+      var views = this.data[i]?.angles;
       var garment = item.querySelector('[data-rack-garment]');
       var canvas = item.querySelector('[data-rack-canvas]');
       var image = item.querySelector('[data-rack-link] img');
@@ -437,7 +437,7 @@
     var active = this.nearest(this.pos);
     if (active !== this.active) {
       this.active = active;
-      this.items.forEach(function (item, index) { item.classList.toggle('is-active', index === active); });
+      this.items.forEach((item, index) => { item.classList.toggle('is-active', index === active); });
       var data = this.data[active];
       if (this.caption && data) this.caption.textContent = data.title + ' / ' + data.price;
       if (this.counter) this.counter.textContent = String(active + 1).padStart(2, '0') + ' / ' + String(this.items.length).padStart(2, '0');
@@ -453,15 +453,15 @@
 
   Rack.prototype.bind = function () {
     var self = this, vp = this.viewport;
-    this.on(vp, 'pointerenter', function (e) {
+    this.on(vp, 'pointerenter', (e) => {
       if (e.pointerType === 'mouse' && fine.matches && !motion.matches) self.hover = { x: e.clientX, pos: self.target };
     });
-    this.on(vp, 'pointerdown', function (e) {
+    this.on(vp, 'pointerdown', (e) => {
       if (e.pointerType === 'mouse' && e.button !== 0) return;
       self.suppressClick = false; self.hover = null; self.edge = 0;
       self.drag = { id: e.pointerId, x: e.clientX, y: e.clientY, pos: self.pos, last: e.clientX, time: performance.now(), velocity: 0, moved: false };
     });
-    this.on(window, 'pointermove', function (e) {
+    this.on(window, 'pointermove', (e) => {
       if (!self.drag || self.drag.id !== e.pointerId) return;
       var drag = self.drag, dx = e.clientX - drag.x, dy = e.clientY - drag.y;
       if (!drag.moved && Math.abs(dy) > Math.abs(dx) && Math.abs(dy) > 8) { self.drag = null; return; }
@@ -487,33 +487,33 @@
       }
     }
     this.on(window, 'pointerup', release); this.on(window, 'pointercancel', release);
-    this.on(vp, 'pointermove', function (e) {
+    this.on(vp, 'pointermove', (e) => {
       if (self.drag || !self.hover || e.pointerType !== 'mouse' || motion.matches || self.selected !== null) return;
       var bounds = vp.getBoundingClientRect(), x = (e.clientX - bounds.left) / bounds.width;
       self.target = clamp(self.hover.pos + (e.clientX - self.hover.x) * 1.8, self.minPos, self.maxPos);
       self.edge = x < 0.17 ? (0.17 - x) / 0.17 : x > 0.83 ? -(x - 0.83) / 0.17 : 0;
       self.tick();
     });
-    this.on(vp, 'pointerleave', function () { self.hover = null; self.edge = 0; if (!self.drag) self.snapTo(self.nearest(self.target)); });
-    this.items.forEach(function (item, index) {
-      self.on(item.querySelector('[data-rack-link]'), 'click', function (e) {
+    this.on(vp, 'pointerleave', () => { self.hover = null; self.edge = 0; if (!self.drag) self.snapTo(self.nearest(self.target)); });
+    this.items.forEach((item, index) => {
+      self.on(item.querySelector('[data-rack-link]'), 'click', (e) => {
         if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
         e.preventDefault();
         if (self.suppressClick) { self.suppressClick = false; return; }
         self.open(index);
       });
-      self.on(item.querySelector('[data-rack-link]'), 'focus', function () { if (self.selected === null) self.snapTo(index); });
+      self.on(item.querySelector('[data-rack-link]'), 'focus', () => { if (self.selected === null) self.snapTo(index); });
     });
-    this.on(vp, 'wheel', function (e) {
+    this.on(vp, 'wheel', (e) => {
       if (Math.abs(e.deltaX) <= Math.abs(e.deltaY) || !e.deltaX) return;
       var multiplier = e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? self.vw : 1;
       var next = clamp(self.target - e.deltaX * multiplier, self.minPos, self.maxPos);
       if (next === self.target) return;
       e.preventDefault(); self.hover = null; self.edge = 0; self.target = next; self.tick();
       clearTimeout(self.wheelTimer);
-      self.wheelTimer = setTimeout(function () { self.snapTo(self.nearest(self.target)); }, 150);
+      self.wheelTimer = setTimeout(() => { self.snapTo(self.nearest(self.target)); }, 150);
     }, { passive: false });
-    this.on(vp, 'keydown', function (e) {
+    this.on(vp, 'keydown', (e) => {
       if (e.key === 'ArrowRight' || e.key === 'ArrowLeft' || e.key === 'Home' || e.key === 'End') {
         e.preventDefault(); self.hover = null; self.edge = 0;
         var index = e.key === 'Home' ? 0 : e.key === 'End' ? self.items.length - 1 : self.nearest(self.target) + (e.key === 'ArrowRight' ? 1 : -1);
@@ -522,10 +522,10 @@
         if (activeLink && activeLink !== e.target) activeLink.focus({ preventScroll: true });
       } else if (e.key === 'Enter' && e.target === vp) { e.preventDefault(); self.open(self.active); }
     });
-    this.on(this.prev, 'click', function () { self.snapTo(self.nearest(self.target) - 1); });
-    this.on(this.next, 'click', function () { self.snapTo(self.nearest(self.target) + 1); });
-    this.on(document, 'visibilitychange', function () { if (document.hidden) self.stop(); else self.tick(); });
-    this.on(motion, 'change', function () { self.stop(); self.snapTo(self.active, true); });
+    this.on(this.prev, 'click', () => { self.snapTo(self.nearest(self.target) - 1); });
+    this.on(this.next, 'click', () => { self.snapTo(self.nearest(self.target) + 1); });
+    this.on(document, 'visibilitychange', () => { if (document.hidden) self.stop(); else self.tick(); });
+    this.on(motion, 'change', () => { self.stop(); self.snapTo(self.active, true); });
   };
 
   Rack.prototype.bindStage = function () {
@@ -545,13 +545,13 @@
     this.msg = s.querySelector('[data-rack-msg]');
     this.turn = s.querySelector('[data-rack-turn]');
     this.openBtn = s.querySelector('[data-rack-side="open"]');
-    this.on(s.querySelector('[data-rack-close]'), 'click', function () { self.close(); });
-    this.on(s, 'cancel', function (e) { e.preventDefault(); self.close(); });
-    this.on(s.querySelector('[data-rack-stage-prev]'), 'click', function () { self.change(-1); });
-    this.on(s.querySelector('[data-rack-stage-next]'), 'click', function () { self.change(1); });
-    this.on(this.turn, 'input', function () { self.setTurn(Number(self.turn.value)); });
-    s.querySelectorAll('[data-rack-side]').forEach(function (b) {
-      self.on(b, 'click', function () {
+    this.on(s.querySelector('[data-rack-close]'), 'click', () => { self.close(); });
+    this.on(s, 'cancel', (e) => { e.preventDefault(); self.close(); });
+    this.on(s.querySelector('[data-rack-stage-prev]'), 'click', () => { self.change(-1); });
+    this.on(s.querySelector('[data-rack-stage-next]'), 'click', () => { self.change(1); });
+    this.on(this.turn, 'input', () => { self.setTurn(Number(self.turn.value)); });
+    s.querySelectorAll('[data-rack-side]').forEach((b) => {
+      self.on(b, 'click', () => {
         if (b.dataset.rackSide === 'open') {
           self.setOpenMode(true);
         } else {
@@ -559,12 +559,12 @@
         }
       });
     });
-    this.on(s.querySelector('[data-rack-zoom]'), 'click', function (e) {
+    this.on(s.querySelector('[data-rack-zoom]'), 'click', (e) => {
       var zoom = self.art.classList.toggle('is-zoomed'); e.currentTarget.setAttribute('aria-pressed', String(zoom));
     });
 
     // 360 Turntable rotation with inertial momentum coasting
-    this.on(this.art, 'pointerdown', function (e) {
+    this.on(this.art, 'pointerdown', (e) => {
       if (e.button !== 0 || self.busy) return;
       self.stopTurntable();
       var now = performance.now();
@@ -579,7 +579,7 @@
       };
       self.art.setPointerCapture(e.pointerId); self.art.classList.add('is-turning');
     });
-    this.on(this.art, 'pointermove', function (e) {
+    this.on(this.art, 'pointermove', (e) => {
       if (!self.turnDrag || self.turnDrag.id !== e.pointerId) return;
       var now = performance.now();
       var dt = Math.max(1, now - self.turnDrag.lastTime);
@@ -611,10 +611,10 @@
       }
     }
     this.on(this.art, 'pointerup', endTurn); this.on(this.art, 'pointercancel', endTurn);
-    this.on(s.querySelector('[data-rack-avail]'), 'click', function () { self.openDrawer(); });
-    this.on(s.querySelector('[data-rack-drawer-close]'), 'click', function () { self.closeDrawer(); });
-    this.on(this.addBtn, 'click', function () { self.addToCart(); });
-    this.on(s, 'keydown', function (e) {
+    this.on(s.querySelector('[data-rack-avail]'), 'click', () => { self.openDrawer(); });
+    this.on(s.querySelector('[data-rack-drawer-close]'), 'click', () => { self.closeDrawer(); });
+    this.on(this.addBtn, 'click', () => { self.addToCart(); });
+    this.on(s, 'keydown', (e) => {
       if (e.key === 'Escape') { e.preventDefault(); if (!self.drawer.hidden) self.closeDrawer(); else self.close(); }
       if (e.key === 'Tab' && !self.drawer.hidden) self.trapDrawer(e);
     });
