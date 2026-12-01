@@ -7,9 +7,13 @@
 {%- if product != blank -%}
 {%- assign current_variant = product.selected_or_first_available_variant -%}
 {%- assign site_url = shop.url | default: request.origin -%}
+{%- assign is_fr = false -%}
+{%- if request.locale.iso_code == 'fr' -%}
+  {%- assign is_fr = true -%}
+{%- endif -%}
 {%- assign product_description = product.description | replace: '</h', ' </h' | replace: '</p>', '</p> ' | replace: '</li>', '</li> ' | replace: '<br>', ' ' | replace: '<br/>', ' ' | replace: '<br />', ' ' | strip_html | strip_newlines | replace: '  ', ' ' | replace: '  ', ' ' | replace: ', final lens material not specified', '' | replace: 'final lens material not specified', '' | strip | truncate: 700 -%}
 {%- if product_description == blank -%}
-  {%- assign product_description = product.title | append: ' by ' | append: shop.name -%}
+  {%- assign product_description = product.title | replace: '&amp;', '&' | append: ' by ' | append: shop.name -%}
 {%- endif -%}
 {%- assign currency_code = cart.currency.iso_code | default: shop.currency -%}
 {%- assign review_count = product.metafields.reviews.rating_count.value | default: 0 -%}
@@ -22,7 +26,7 @@
     {
       "@type": "Product",
       "@id": {{ canonical_url | append: '#product' | json }},
-      "name": {{ product.title | json }},
+      "name": {{ product.title | replace: '&amp;', '&' | json }},
       "description": {{ product_description | json }},
       "url": {{ canonical_url | json }},
       "brand": {
@@ -73,19 +77,19 @@
         {
           "@type": "ListItem",
           "position": 1,
-          "name": "Home",
+          "name": {% if is_fr %}"Accueil"{% else %}"Home"{% endif %},
           "item": {{ site_url | json }}
         },
         {
           "@type": "ListItem",
           "position": 2,
-          "name": "Products",
+          "name": {% if is_fr %}"Produits"{% else %}"Products"{% endif %},
           "item": {{ site_url | append: routes.all_products_collection_url | json }}
         },
         {
           "@type": "ListItem",
           "position": 3,
-          "name": {{ product.title | json }},
+          "name": {{ product.title | replace: '&amp;', '&' | json }},
           "item": {{ canonical_url | json }}
         }
       ]

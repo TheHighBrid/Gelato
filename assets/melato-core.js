@@ -115,9 +115,9 @@
   function polishFilterCopy(value) {
     let next = String(value || '');
     PUBLIC_FILTER_GROUPS.forEach((group) => {
-      const terms = [group.label].concat(group.raw);
+      const terms = [group.label].concat(group.raw).sort((a, b) => b.length - a.length);
       terms.forEach((raw) => {
-        const pattern = new RegExp('(^|[^A-Za-zÀ-ÿ])' + escapeRegExp(raw).replace(/[’']/g, "[’']") + '([^A-Za-zÀ-ÿ]|$)', 'gi');
+        const pattern = new RegExp('(^|[^A-Za-zÀ-ÿ-])' + escapeRegExp(raw).replace(/[’']/g, "[’']") + '([^A-Za-zÀ-ÿ-]|$)', 'gi');
         next = next.replace(pattern, '$1' + group.label + '$2');
       });
     });
@@ -168,36 +168,80 @@
     const drawer = document.getElementById('melato-filter-drawer');
     if (!drawer) return;
 
-    PUBLIC_FILTER_GROUPS.forEach((group) => {
-      const members = Array.from(drawer.querySelectorAll('[data-filter-input], input[type="checkbox"]'))
-        .filter((input) => group.raw.some((raw) => normalizeFilterKey(raw) === normalizeFilterKey(input.value)))
-        .map((input) => ({ input, row: input.closest('label') || input.closest('.melato-filter-option') || input.parentElement }))
-        .filter((item) => item.row);
+    const allInputs = Array.from(drawer.querySelectorAll('[data-filter-input], input[type="checkbox"]'));
+    allInputs.forEach((input) => {
+      const row = input.closest('label') || input.closest('.melato-filter-option') || input.parentElement;
+      if (!row) return;
+      row.hidden = false;
+      row.removeAttribute('aria-hidden');
+      delete row.dataset.melatoGroupedFilterHidden;
+      input.tabIndex = 0;
+    });
 
-      if (!members.length) return;
+    function rowLabelText(row) {
+      const labelNode = row.querySelector('span');
+      return normalizeFilterKey(labelNode ? labelNode.textContent : row.textContent);
+    }
 
-      const anchor = members[0];
+    function bindGroupAnchor(anchor, members, groupLabel) {
       anchor.input.checked = members.some((item) => item.input.checked);
-      anchor.input.dataset.melatoPublicFilterGroup = group.label;
-      anchor.row.dataset.melatoPublicFilterLabel = group.label;
+      anchor.input.dataset.melatoPublicFilterGroup = groupLabel;
+      anchor.row.dataset.melatoPublicFilterLabel = groupLabel;
+      anchor.row.hidden = false;
+      anchor.row.removeAttribute('aria-hidden');
+      anchor.input.tabIndex = 0;
 
       members.slice(1).forEach((item) => {
         item.row.hidden = true;
         item.row.setAttribute('aria-hidden', 'true');
-        item.row.dataset.melatoGroupedFilterHidden = group.label;
+        item.row.dataset.melatoGroupedFilterHidden = groupLabel;
         item.input.tabIndex = -1;
       });
 
+      anchor.input._melatoGroupMembers = members;
       if (anchor.input.dataset.melatoGroupBound !== 'true') {
         anchor.input.dataset.melatoGroupBound = 'true';
         anchor.input.addEventListener('change', () => {
           const checked = anchor.input.checked;
-          members.forEach((item) => { item.input.checked = checked; });
+          (anchor.input._melatoGroupMembers || []).forEach((item) => { item.input.checked = checked; });
         });
       }
+    }
+
+    PUBLIC_FILTER_GROUPS.forEach((group) => {
+      const targetKeys = [group.label].concat(group.raw).map(normalizeFilterKey);
+      const members = allInputs
+        .map((input) => ({ input, row: input.closest('label') || input.closest('.melato-filter-option') || input.parentElement }))
+        .filter((item) => {
+          if (!item.row) return false;
+          const valKey = normalizeFilterKey(item.input.value);
+          const lblKey = rowLabelText(item.row);
+          return targetKeys.includes(valKey) || targetKeys.includes(lblKey);
+        });
+
+      if (!members.length) return;
+      bindGroupAnchor(members[0], members, group.label);
     });
 
     polishTextNodes(drawer);
+
+    // Fallback: deduplicate any remaining visible checkboxes sharing the same label within a filter group.
+    drawer.querySelectorAll('.melato-filter-group').forEach((filterGroup) => {
+      const byLabel = new Map();
+      Array.from(filterGroup.querySelectorAll('[data-filter-input], input[type="checkbox"]')).forEach((input) => {
+        const row = input.closest('label') || input.closest('.melato-filter-option') || input.parentElement;
+        if (!row || row.hidden) return;
+        const key = rowLabelText(row);
+        if (!key) return;
+        if (!byLabel.has(key)) byLabel.set(key, []);
+        byLabel.get(key).push({ input, row });
+      });
+      byLabel.forEach((members) => {
+        if (members.length < 2) return;
+        const label = (members[0].row.querySelector('span')?.textContent || members[0].row.textContent || '').trim();
+        bindGroupAnchor(members[0], members, label);
+      });
+    });
   }
 
   function normalizeActiveFilterPills() {

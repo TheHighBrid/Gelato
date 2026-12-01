@@ -276,6 +276,7 @@
     lastFocused = document.activeElement;
     drawer.classList.add('is-open');
     drawer.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('melato-filter-drawer-open');
     if (overlay) overlay.classList.add('is-visible');
     document.body.style.overflow = 'hidden';
     var btn = qs('[data-filter-open]');
@@ -291,6 +292,7 @@
     if (!drawer) return;
     drawer.classList.remove('is-open');
     drawer.setAttribute('aria-hidden', 'true');
+    document.body.classList.remove('melato-filter-drawer-open');
     if (overlay) overlay.classList.remove('is-visible');
     document.body.style.overflow = '';
     var btn = qs('[data-filter-open]');

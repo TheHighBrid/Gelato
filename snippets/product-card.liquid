@@ -76,13 +76,17 @@
             fetchpriority: card_fetchpriority
         }}
         {%- if product.images.size > 1 and settings.card_hover_second_image -%}
+          {%- assign secondary_alt = product.images[1].alt | strip -%}
+          {%- if secondary_alt == blank -%}
+            {%- assign secondary_alt = product.title -%}
+          {%- endif -%}
           {{ product.images[1]
             | image_url: width: 900
             | image_tag:
               class: 'product-card__img product-card__img--secondary',
               widths: card_widths,
               sizes: card_sizes,
-              alt: '',
+              alt: secondary_alt,
               loading: 'lazy'
           }}
         {%- endif -%}

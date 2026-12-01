@@ -373,6 +373,18 @@
     });
 
     add(CONFIG.greeting, 'bot');
+
+    function syncExternalChatState() {
+      if (typeof document === 'undefined' || !document.body) return;
+      const hasExternalChat = Boolean(document.getElementById('bv-chat-frame') || document.querySelector('iframe[id*="bv-chat"]'));
+      document.body.classList.toggle('melato-bv-chat-present', hasExternalChat);
+    }
+    syncExternalChatState();
+    if (typeof MutationObserver !== 'undefined' && document.body) {
+      const chatObserver = new MutationObserver(syncExternalChatState);
+      chatObserver.observe(document.body, { childList: true });
+      window.addEventListener('unload', () => chatObserver.disconnect(), { once: true });
+    }
   }
 
   window.MelatoAI = { config: CONFIG, ask: answer, draftEmail, createServicePlan, buildFitProfile, createOrderLookupRequest, speak, createWidget };
