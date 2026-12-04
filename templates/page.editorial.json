@@ -12,6 +12,45 @@
     "melato_editorial_Bq6dnr": {
       "type": "melato-editorial",
       "blocks": {
+        "scene_qXckAk": {
+          "type": "scene",
+          "settings": {
+            "codename": "EXHIBIT-00",
+            "alt": "",
+            "act": "THE SCENE",
+            "product": ""
+          }
+        },
+        "scene_9gDMNU": {
+          "type": "scene",
+          "settings": {
+            "image": "shopify://shop_images/391064678_1793084279122587.jpg",
+            "codename": "EXHIBIT-00",
+            "alt": "",
+            "act": "THE SCENE",
+            "product": ""
+          }
+        },
+        "scene_F4X3nf": {
+          "type": "scene",
+          "settings": {
+            "image": "shopify://shop_images/file_000000007f4481f5ad2463ea0d95f0c1_1.png",
+            "codename": "EXHIBIT-00",
+            "alt": "",
+            "act": "THE SCENE",
+            "product": ""
+          }
+        },
+        "scene_UKAaMP": {
+          "type": "scene",
+          "settings": {
+            "image": "shopify://shop_images/390648978_1795319655605563.png",
+            "codename": "EXHIBIT-00",
+            "alt": "",
+            "act": "THE SCENE",
+            "product": ""
+          }
+        },
         "scene_8pqg88": {
           "type": "scene",
           "settings": {
@@ -314,6 +353,10 @@
         }
       },
       "block_order": [
+        "scene_qXckAk",
+        "scene_9gDMNU",
+        "scene_F4X3nf",
+        "scene_UKAaMP",
         "scene_8pqg88",
         "scene_tp6Ahp",
         "scene_Fd3WUE",
