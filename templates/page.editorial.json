@@ -15,6 +15,7 @@
         "scene_EXejiP": {
           "type": "scene",
           "settings": {
+            "image": "shopify://shop_images/file_0000000065ac81f58f76c14673ad0df8.jpg",
             "codename": "EXHIBIT-00",
             "alt": "",
             "act": "THE SCENE",
