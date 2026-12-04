@@ -12,6 +12,96 @@
     "melato_editorial_Bq6dnr": {
       "type": "melato-editorial",
       "blocks": {
+        "scene_RfhWVT": {
+          "type": "scene",
+          "settings": {
+            "image": "shopify://shop_images/my-project-page-1.jpg",
+            "codename": "EXHIBIT-00",
+            "alt": "",
+            "act": "THE SCENE",
+            "product": ""
+          }
+        },
+        "scene_KkYGiz": {
+          "type": "scene",
+          "settings": {
+            "image": "shopify://shop_images/file_00000000bbf481f5933d9031f45ed0da.png",
+            "codename": "EXHIBIT-00",
+            "alt": "",
+            "act": "THE SCENE",
+            "product": ""
+          }
+        },
+        "scene_fknQCE": {
+          "type": "scene",
+          "settings": {
+            "image": "shopify://shop_images/file_00000000e27c81f5888030b77079fc4c.png",
+            "codename": "EXHIBIT-00",
+            "alt": "",
+            "act": "THE SCENE",
+            "product": ""
+          }
+        },
+        "scene_BLxqVf": {
+          "type": "scene",
+          "settings": {
+            "image": "shopify://shop_images/my-project-page-1_15.jpg",
+            "codename": "EXHIBIT-00",
+            "alt": "",
+            "act": "THE SCENE",
+            "product": ""
+          }
+        },
+        "scene_qrrfAr": {
+          "type": "scene",
+          "settings": {
+            "image": "shopify://shop_images/1010833538_1795681896094317_c9b93e9d-a31b-4ad0-a5e4-8281136bd9cf.png",
+            "codename": "EXHIBIT-00",
+            "alt": "",
+            "act": "THE SCENE",
+            "product": ""
+          }
+        },
+        "scene_UBk9ay": {
+          "type": "scene",
+          "settings": {
+            "image": "shopify://shop_images/1000015026.jpg_46d6b88a_2K.jpg",
+            "codename": "EXHIBIT-00",
+            "alt": "",
+            "act": "THE SCENE",
+            "product": ""
+          }
+        },
+        "scene_6c7p9Y": {
+          "type": "scene",
+          "settings": {
+            "image": "shopify://shop_images/Ultra_close-up_macro_photography__571bf175_2K.jpg",
+            "codename": "EXHIBIT-00",
+            "alt": "",
+            "act": "THE SCENE",
+            "product": ""
+          }
+        },
+        "scene_JEeGPq": {
+          "type": "scene",
+          "settings": {
+            "image": "shopify://shop_images/Macro_photography_of_image_detail_b0d0e35d_2K.jpg",
+            "codename": "EXHIBIT-00",
+            "alt": "",
+            "act": "THE SCENE",
+            "product": ""
+          }
+        },
+        "scene_3FJYWV": {
+          "type": "scene",
+          "settings": {
+            "image": "shopify://shop_images/my-project-page-1_26.jpg",
+            "codename": "EXHIBIT-00",
+            "alt": "",
+            "act": "THE SCENE",
+            "product": ""
+          }
+        },
         "scene_EXejiP": {
           "type": "scene",
           "settings": {
@@ -364,6 +454,15 @@
         }
       },
       "block_order": [
+        "scene_RfhWVT",
+        "scene_KkYGiz",
+        "scene_fknQCE",
+        "scene_BLxqVf",
+        "scene_qrrfAr",
+        "scene_UBk9ay",
+        "scene_6c7p9Y",
+        "scene_JEeGPq",
+        "scene_3FJYWV",
         "scene_EXejiP",
         "scene_qXckAk",
         "scene_9gDMNU",
