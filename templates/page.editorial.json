@@ -12,6 +12,66 @@
     "melato_editorial_Bq6dnr": {
       "type": "melato-editorial",
       "blocks": {
+        "scene_3xy3jD": {
+          "type": "scene",
+          "settings": {
+            "image": "shopify://shop_images/file_00000000d15c81f592840e315ab5b4a9.png",
+            "codename": "EXHIBIT-00",
+            "alt": "",
+            "act": "THE SCENE",
+            "product": ""
+          }
+        },
+        "scene_KdjDPC": {
+          "type": "scene",
+          "settings": {
+            "image": "shopify://shop_images/Blurred_portrait_of_man_8e172f0e_2K_3f1f406b-af11-4c84-898f-7ffd87739edc.jpg",
+            "codename": "EXHIBIT-00",
+            "alt": "",
+            "act": "THE SCENE",
+            "product": ""
+          }
+        },
+        "scene_UNpJ8n": {
+          "type": "scene",
+          "settings": {
+            "image": "shopify://shop_images/file_000000006e3881f5a46943b6e4b56905.png",
+            "codename": "EXHIBIT-00",
+            "alt": "",
+            "act": "THE SCENE",
+            "product": ""
+          }
+        },
+        "scene_xgAbfa": {
+          "type": "scene",
+          "settings": {
+            "image": "shopify://shop_images/file_00000000cc5481f598158baf6a049d00.png",
+            "codename": "EXHIBIT-00",
+            "alt": "",
+            "act": "THE SCENE",
+            "product": ""
+          }
+        },
+        "scene_qrnQdq": {
+          "type": "scene",
+          "settings": {
+            "image": "shopify://shop_images/Shot_-___overhead_dd1e8f10.jpg",
+            "codename": "EXHIBIT-00",
+            "alt": "",
+            "act": "THE SCENE",
+            "product": ""
+          }
+        },
+        "scene_q9YpA9": {
+          "type": "scene",
+          "settings": {
+            "image": "shopify://shop_images/87596250_1791654018122133_5c6358c0-3e0a-4e66-9163-1f86f9138830.jpg",
+            "codename": "EXHIBIT-00",
+            "alt": "",
+            "act": "THE SCENE",
+            "product": ""
+          }
+        },
         "scene_RfhWVT": {
           "type": "scene",
           "settings": {
@@ -454,6 +514,12 @@
         }
       },
       "block_order": [
+        "scene_3xy3jD",
+        "scene_KdjDPC",
+        "scene_UNpJ8n",
+        "scene_xgAbfa",
+        "scene_qrnQdq",
+        "scene_q9YpA9",
         "scene_RfhWVT",
         "scene_KkYGiz",
         "scene_fknQCE",
