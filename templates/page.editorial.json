@@ -1132,11 +1132,13 @@
     },
     "melato_living_lookbook_20260901_H4YgXB": {
       "type": "melato-living-lookbook-20260901",
+      "disabled": true,
       "name": "Living Lookbook Sep 01",
       "settings": {}
     },
     "melato_living_book_director_BE7DPm": {
       "type": "melato-living-book-director",
+      "disabled": true,
       "name": "Living Book Case Director",
       "settings": {}
     },
@@ -1153,6 +1155,86 @@
         "filed_date": "18 AUG 2026",
         "include_case03": true
       }
+    },
+    "melato_living_book_vol01_e8eU3f": {
+      "type": "melato-living-book-vol01",
+      "disabled": true,
+      "name": "Living Book Vol. 01",
+      "settings": {
+        "hide_store_chrome": true
+      }
+    },
+    "melato_living_lookbook_wT6q7F": {
+      "type": "melato-living-lookbook",
+      "blocks": {
+        "scene_YQiGtq": {
+          "type": "scene",
+          "settings": {
+            "product": "hendrix-flare-jean",
+            "image": "shopify://shop_images/my-project-page-1_133.jpg",
+            "chapter": "Scene 01",
+            "title": "Worn like a memory",
+            "text": "Tap the image to move from editorial mood into the exact product page."
+          }
+        },
+        "scene_KmkDTN": {
+          "type": "scene",
+          "settings": {
+            "product": "bent-nass-velour-track-jackets",
+            "image": "shopify://shop_images/Shot_-___up_7c691d7d.jpg",
+            "chapter": "Scene 01",
+            "title": "Worn like a memory",
+            "text": "Tap the image to move from editorial mood into the exact product page."
+          }
+        },
+        "scene_wwULW7": {
+          "type": "scene",
+          "settings": {
+            "product": "dress-code-rib-knit-zip-mini-dress",
+            "image": "shopify://shop_images/MELATO_ORIGINS26_DRESS_CODE_VIOLATION_RIB_KNIT_POLO_MINI_DRESS_TLB_MEKNES_SALON_001.jpg",
+            "chapter": "Scene 01",
+            "title": "Motion study",
+            "text": "A product-linked frame for your strongest campaign image."
+          }
+        },
+        "scene_zEPwXA": {
+          "type": "scene",
+          "settings": {
+            "product": "",
+            "chapter": "Scene 02",
+            "title": "Soft signal",
+            "text": "Every displayed photo opens the product it features."
+          }
+        },
+        "scene_gafTNK": {
+          "type": "scene",
+          "settings": {
+            "product": "",
+            "chapter": "Scene 03",
+            "title": "After-hours uniform",
+            "text": "Build a living editorial grid from real products, not dead inspiration."
+          }
+        }
+      },
+      "block_order": [
+        "scene_YQiGtq",
+        "scene_KmkDTN",
+        "scene_wwULW7",
+        "scene_zEPwXA",
+        "scene_gafTNK"
+      ],
+      "name": "Melato Living Lookbook",
+      "settings": {
+        "section_anchor": "living-lookbook",
+        "kicker": "Editorial commerce",
+        "title": "The Living Lookbook",
+        "copy": "A cinematic lookbook that behaves like a shop floor: every editorial photo is a direct doorway to the exact Melato piece it shows.",
+        "max_width": 1360,
+        "bg_color": "#080706",
+        "text_color": "#f7efe2",
+        "muted_color": "#b9aa96",
+        "accent_color": "#c9974a"
+      }
     }
   },
   "order": [
@@ -1160,6 +1242,8 @@
     "main",
     "melato_living_lookbook_20260901_H4YgXB",
     "melato_living_book_director_BE7DPm",
-    "melato_living_book_casefile_fzqJRa"
+    "melato_living_book_casefile_fzqJRa",
+    "melato_living_book_vol01_e8eU3f",
+    "melato_living_lookbook_wT6q7F"
   ]
 }
