@@ -12,9 +12,19 @@
     "melato_editorial_Bq6dnr": {
       "type": "melato-editorial",
       "blocks": {
+        "scene_EXejiP": {
+          "type": "scene",
+          "settings": {
+            "codename": "EXHIBIT-00",
+            "alt": "",
+            "act": "THE SCENE",
+            "product": ""
+          }
+        },
         "scene_qXckAk": {
           "type": "scene",
           "settings": {
+            "image": "shopify://shop_images/Man_sitting_on_truck_roof_b7e29220_2K_27e827b1-f103-4c8e-9742-3202103f3679.png",
             "codename": "EXHIBIT-00",
             "alt": "",
             "act": "THE SCENE",
@@ -353,6 +363,7 @@
         }
       },
       "block_order": [
+        "scene_EXejiP",
         "scene_qXckAk",
         "scene_9gDMNU",
         "scene_F4X3nf",
