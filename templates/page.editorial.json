@@ -52,16 +52,6 @@
             "product": ""
           }
         },
-        "scene_qrnQdq": {
-          "type": "scene",
-          "settings": {
-            "image": "shopify://shop_images/Shot_-___overhead_dd1e8f10.jpg",
-            "codename": "EXHIBIT-00",
-            "alt": "",
-            "act": "THE SCENE",
-            "product": ""
-          }
-        },
         "scene_q9YpA9": {
           "type": "scene",
           "settings": {
@@ -116,16 +106,6 @@
           "type": "scene",
           "settings": {
             "image": "shopify://shop_images/1010833538_1795681896094317_c9b93e9d-a31b-4ad0-a5e4-8281136bd9cf.png",
-            "codename": "EXHIBIT-00",
-            "alt": "",
-            "act": "THE SCENE",
-            "product": ""
-          }
-        },
-        "scene_UBk9ay": {
-          "type": "scene",
-          "settings": {
-            "image": "shopify://shop_images/1000015026.jpg_46d6b88a_2K.jpg",
             "codename": "EXHIBIT-00",
             "alt": "",
             "act": "THE SCENE",
@@ -518,14 +498,12 @@
         "scene_KdjDPC",
         "scene_UNpJ8n",
         "scene_xgAbfa",
-        "scene_qrnQdq",
         "scene_q9YpA9",
         "scene_RfhWVT",
         "scene_KkYGiz",
         "scene_fknQCE",
         "scene_BLxqVf",
         "scene_qrrfAr",
-        "scene_UBk9ay",
         "scene_6c7p9Y",
         "scene_JEeGPq",
         "scene_3FJYWV",
@@ -1043,16 +1021,6 @@
             "product": "dress-code-rib-knit-zip-mini-dress"
           }
         },
-        "scene_LCpt97": {
-          "type": "scene",
-          "settings": {
-            "image": "shopify://shop_images/rn-image_picker_lib_temp_7b8f9b5c-9495-4535-a6ca-49cf9f8264d6.png",
-            "codename": "EXHIBIT-00",
-            "alt": "",
-            "act": "THE SCENE",
-            "product": "shell-company-technical-track-jacket"
-          }
-        },
         "scene_WpiB4b": {
           "type": "scene",
           "settings": {
@@ -1122,7 +1090,6 @@
         "scene_RV9DPc",
         "scene_TNDdyd",
         "scene_P9YDRF",
-        "scene_LCpt97",
         "scene_WpiB4b",
         "scene_XpgKgw"
       ],
@@ -1167,6 +1134,96 @@
     "melato_living_lookbook_wT6q7F": {
       "type": "melato-living-lookbook",
       "blocks": {
+        "scene_rcBe3h": {
+          "type": "scene",
+          "settings": {
+            "product": "shell-company-technical-track-jacket",
+            "image": "shopify://shop_images/rn-image_picker_lib_temp_7b8f9b5c-9495-4535-a6ca-49cf9f8264d6.png",
+            "chapter": "Scene 01",
+            "title": "Worn like a memory",
+            "text": "Tap the image to move from editorial mood into the exact product page."
+          }
+        },
+        "scene_WVNqyN": {
+          "type": "scene",
+          "settings": {
+            "product": "piccolo-sunglasses",
+            "image": "shopify://shop_images/1000022886.jpg",
+            "chapter": "Scene 01",
+            "title": "Worn like a memory",
+            "text": "Tap the image to move from editorial mood into the exact product page."
+          }
+        },
+        "scene_VK8QrR": {
+          "type": "scene",
+          "settings": {
+            "product": "black-cherry-velour-track-jacket",
+            "image": "shopify://shop_images/818201848_1787922410387977.jpg",
+            "chapter": "Scene 01",
+            "title": "Worn like a memory",
+            "text": "Tap the image to move from editorial mood into the exact product page."
+          }
+        },
+        "scene_gCqRky": {
+          "type": "scene",
+          "settings": {
+            "product": "cold-shoulder-mockneck-top",
+            "image": "shopify://shop_images/my-project-page-1_-_2026-08-02T224015.302_1.jpg",
+            "chapter": "Scene 01",
+            "title": "Worn like a memory",
+            "text": "Tap the image to move from editorial mood into the exact product page."
+          }
+        },
+        "scene_RTGNrN": {
+          "type": "scene",
+          "settings": {
+            "product": "pinkognito-sunglasses",
+            "image": "shopify://shop_images/1000015803.jpg",
+            "chapter": "Scene 01",
+            "title": "Worn like a memory",
+            "text": "Tap the image to move from editorial mood into the exact product page."
+          }
+        },
+        "scene_AxiUeV": {
+          "type": "scene",
+          "settings": {
+            "product": "agape-velour-track-jacket",
+            "image": "shopify://shop_images/1000024350.jpg",
+            "chapter": "Scene 01",
+            "title": "Worn like a memory",
+            "text": "Tap the image to move from editorial mood into the exact product page."
+          }
+        },
+        "scene_jjADMh": {
+          "type": "scene",
+          "settings": {
+            "product": "amber-alibi-sunglasses",
+            "image": "shopify://shop_images/1000023581.png",
+            "chapter": "Scene 01",
+            "title": "Worn like a memory",
+            "text": "Tap the image to move from editorial mood into the exact product page."
+          }
+        },
+        "scene_rRMBWc": {
+          "type": "scene",
+          "settings": {
+            "product": "bent-nass-velour-track-jackets",
+            "image": "shopify://shop_images/738538800_1794808948461874.jpg",
+            "chapter": "Scene 01",
+            "title": "Worn like a memory",
+            "text": "Tap the image to move from editorial mood into the exact product page."
+          }
+        },
+        "scene_Eymzti": {
+          "type": "scene",
+          "settings": {
+            "product": "piccolo-sunglasses",
+            "image": "shopify://shop_images/1000018676_25151404-041d-4693-9198-9053a6846e74.png",
+            "chapter": "Scene 01",
+            "title": "Worn like a memory",
+            "text": "Tap the image to move from editorial mood into the exact product page."
+          }
+        },
         "scene_cWNbVE": {
           "type": "scene",
           "settings": {
@@ -1237,6 +1294,15 @@
         }
       },
       "block_order": [
+        "scene_rcBe3h",
+        "scene_WVNqyN",
+        "scene_VK8QrR",
+        "scene_gCqRky",
+        "scene_RTGNrN",
+        "scene_AxiUeV",
+        "scene_jjADMh",
+        "scene_rRMBWc",
+        "scene_Eymzti",
         "scene_cWNbVE",
         "scene_Wga3NY",
         "scene_YQiGtq",
