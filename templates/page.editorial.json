@@ -1167,6 +1167,26 @@
     "melato_living_lookbook_wT6q7F": {
       "type": "melato-living-lookbook",
       "blocks": {
+        "scene_cWNbVE": {
+          "type": "scene",
+          "settings": {
+            "product": "blacklist-sunglasses-1",
+            "image": "shopify://shop_images/1000023576.webp",
+            "chapter": "Scene 01",
+            "title": "Worn like a memory",
+            "text": "Tap the image to move from editorial mood into the exact product page."
+          }
+        },
+        "scene_Wga3NY": {
+          "type": "scene",
+          "settings": {
+            "product": "pocket-change-top-handle-bag",
+            "image": "shopify://shop_images/1000017594.jpg",
+            "chapter": "Scene 01",
+            "title": "Worn like a memory",
+            "text": "Tap the image to move from editorial mood into the exact product page."
+          }
+        },
         "scene_YQiGtq": {
           "type": "scene",
           "settings": {
@@ -1217,6 +1237,8 @@
         }
       },
       "block_order": [
+        "scene_cWNbVE",
+        "scene_Wga3NY",
         "scene_YQiGtq",
         "scene_KmkDTN",
         "scene_wwULW7",
