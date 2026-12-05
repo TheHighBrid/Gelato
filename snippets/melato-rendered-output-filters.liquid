@@ -289,9 +289,16 @@
         endfor
         echo '</select></label>'
         echo '</div>'
-        echo '<p class="melato-full-set-price"><span>Full set</span><strong data-melato-set-total>'
+        echo '<p class="melato-full-set-price">'
+        if request.locale.iso_code == 'fr'
+          echo '<span>Ensemble complet</span><span> — </span>'
+        else
+          echo '<span>Full Set</span><span> — </span>'
+        endif
+        echo '<strong data-melato-set-total>'
         if current_variant != blank and matching_variant != blank
-          echo current_variant.price | plus: matching_variant.price | money_with_currency
+          assign set_total = current_variant.price | plus: matching_variant.price
+          render 'melato-money-with-currency', amount: set_total
         else
           echo 'Unavailable'
         endif

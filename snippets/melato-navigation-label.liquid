@@ -8,7 +8,10 @@ Renders a localized standard navigation label while preserving custom names.
   assign lookup_title = raw_title
   assign title_parts = raw_title | split: ' '
   assign first_token = title_parts[0]
-  if first_token == '01' or first_token == '02' or first_token == '03' or first_token == '04' or first_token == '05' or first_token == '06' or first_token == '07' or first_token == '08' or first_token == '09' or first_token == '10'
+  if first_token == '010' or first_token == '011'
+    assign lookup_title = raw_title | remove_first: first_token | strip
+    assign num_prefix = first_token | remove_first: '0' | append: ' '
+  elsif first_token == '01' or first_token == '02' or first_token == '03' or first_token == '04' or first_token == '05' or first_token == '06' or first_token == '07' or first_token == '08' or first_token == '09' or first_token == '10' or first_token == '11'
     assign num_prefix = first_token | append: ' '
     assign lookup_title = raw_title | remove_first: num_prefix | strip
   endif
@@ -73,6 +76,6 @@ Renders a localized standard navigation label while preserving custom names.
     assign translated = label_key | t
     echo num_prefix | append: translated | escape_once
   else
-    echo raw_title | escape_once
+    echo num_prefix | append: lookup_title | escape_once
   endif
 -%}

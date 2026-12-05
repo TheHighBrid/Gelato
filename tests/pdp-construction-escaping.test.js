@@ -5,7 +5,7 @@ const fs = require('node:fs');
 test('canonical construction details render as escaped text, not executable markup', () => {
   const source = fs.readFileSync('sections/melato-product-page-rebuild.liquid', 'utf8');
   assert.match(source, /assign construction_details = product\.metafields\.custom\.construction\.value/);
-  assert.match(source, /<li>\{\{ detail \| escape \}\}<\/li>/);
+  assert.match(source, /echo '<li>'\s+echo detail \| escape\s+echo '<\/li>'/);
   assert.doesNotMatch(source, /<li>\{\{ detail \}\}<\/li>/);
   assert.match(source, /<p>\{\{ construction_paragraph \| escape \}\}<\/p>/);
   assert.doesNotMatch(source, /<p>\{\{ construction_paragraph \}\}<\/p>/);
@@ -30,7 +30,9 @@ test('product-supplied palette and surface values cannot break HTML data attribu
 
 test('dynamic product navigation URLs are escaped inside href attributes', () => {
   const source = fs.readFileSync('sections/melato-product-page-rebuild.liquid', 'utf8');
-  for (const expression of ['size_guide_url', 'matching_product.url']) {
+  assert.match(source, /capture localized_size_guide_url[\s\S]*?render 'melato-localized-url', url: size_guide_url/);
+  assert.ok(source.includes('href="{{ localized_size_guide_url | strip | escape_once }}"'));
+  for (const expression of ['matching_product.url']) {
     assert.ok(source.includes('href="{{ ' + expression + ' | escape }}"'), expression + ' link must be escaped');
     assert.ok(!source.includes('href="{{ ' + expression + ' }}"'), expression + ' must not be unescaped');
   }
@@ -39,7 +41,7 @@ test('dynamic product navigation URLs are escaped inside href attributes', () =>
 test('fit and matching-product labels are escaped as plain text', () => {
   const source = fs.readFileSync('sections/melato-product-page-rebuild.liquid', 'utf8');
   assert.match(source, /for item in fit_details -%}<li>\{\{ item \| escape \}\}<\/li>/);
-  assert.match(source, /\{\{ fit_copy \| escape \}\}/);
+  assert.match(source, /\{\{ fit_copy \| strip_html \| escape \}\}/);
   assert.match(source, /\{\{ matching_product\.title \| escape \}\}<\/a>/);
   assert.doesNotMatch(source, /\{\{ matching_product\.title \}\}<\/a>/);
 });

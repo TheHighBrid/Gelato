@@ -83,7 +83,7 @@ test('homepage Uniform destination and appointment contact are consistent',()=>{
  const index=parse('templates/index.json');
  assert.equal(index.sections.featured_collection.settings.collection,'tracksuits');
  const marquee=index.sections.announcement_marquee_VfV9At.settings;
- assert.equal(marquee.ticker_text,'Private previews by appointment. Tanger Outlets Ottawa.');
+ assert.equal(marquee.ticker_text,'Private previews by appointment · Tanger Outlets Ottawa, Suite 305 · Book via support@melato.ca');
  assert.equal(marquee.contact_url,'/pages/contact');
 });
 test('French rack and SEO translations are complete for these interfaces',()=>{
@@ -105,4 +105,22 @@ test('localized URLs preserve French routes and external destinations',async()=>
   const result=await e.parseAndRender("{% render 'melato-localized-url', url: path %}",{path:url,routes:{root_url:'/fr'}});
   assert.equal(result.trim(),want);
  }
+});
+test('December audit preserves EN and FR CAD price conventions',async()=>{
+ for(const [amount,locale,currency,expected] of [
+   [13999,'en','CAD','$139.99 CAD'],[13999,'fr','CAD','139,99 $ CAD'],
+   [5,'fr-CA','CAD','0,05 $ CAD'],[-1200,'en','CAD','-$12.00 CAD'],
+   [0,'en','CAD','$0.00 CAD'],[100000,'en','CAD','$1000.00 CAD']
+ ]) {
+   const e=engine({request:{locale:{iso_code:locale}},localization:{country:{currency:{iso_code:currency}}}});
+   const html=await e.parseAndRender("{% render 'melato-money-with-currency', amount: amount %}",{amount});
+   assert.equal(html.trim(),expected);
+ }
+});
+test('December audit normalizes padded newsletter and editorial numbers without losing French labels',async()=>{
+ const e=engine();
+ const fr=parse('locales/fr.json');
+ e.registerFilter('t',key=>key.split('.').reduce((v,k)=>v?.[k],fr)||key);
+ const result=await e.parseAndRender("{% render 'melato-navigation-label', title: '010 Newsletter' %}|{% render 'melato-navigation-label', title: '011 Editorial' %}");
+ assert.equal(result.trim(), '10 '+fr.melato_nav.newsletter+'|11 '+fr.melato_nav.editorial);
 });
