@@ -12,6 +12,26 @@
     "melato_editorial_Bq6dnr": {
       "type": "melato-editorial",
       "blocks": {
+        "scene_teGiaC": {
+          "type": "scene",
+          "settings": {
+            "image": "shopify://shop_images/Woman_putting_on_stockings_fdfebb46_2K.jpg",
+            "codename": "EXHIBIT-00",
+            "alt": "",
+            "act": "THE SCENE",
+            "product": ""
+          }
+        },
+        "scene_UbTDMT": {
+          "type": "scene",
+          "settings": {
+            "image": "shopify://shop_images/Man_crouching_in_denim_outfit_aa8fc392_2K.jpg",
+            "codename": "EXHIBIT-00",
+            "alt": "",
+            "act": "THE SCENE",
+            "product": "nwar-velour-track-jacket"
+          }
+        },
         "scene_3xy3jD": {
           "type": "scene",
           "settings": {
@@ -494,6 +514,8 @@
         }
       },
       "block_order": [
+        "scene_teGiaC",
+        "scene_UbTDMT",
         "scene_3xy3jD",
         "scene_KdjDPC",
         "scene_UNpJ8n",
