@@ -1360,6 +1360,46 @@
     "melato_editorial_mQTgd6": {
       "type": "melato-editorial",
       "blocks": {
+        "scene_ArxaJX": {
+          "type": "scene",
+          "settings": {
+            "image": "shopify://shop_images/Woman_wearing_patterned_jacket_a7360535_2K.png",
+            "codename": "EXHIBIT-00",
+            "alt": "",
+            "act": "THE SCENE",
+            "product": ""
+          }
+        },
+        "scene_BnVUQA": {
+          "type": "scene",
+          "settings": {
+            "image": "shopify://shop_images/Man_illuminated_by_red_light_b54a5b07_2K.png",
+            "codename": "EXHIBIT-00",
+            "alt": "",
+            "act": "THE SCENE",
+            "product": ""
+          }
+        },
+        "scene_Yhw8cj": {
+          "type": "scene",
+          "settings": {
+            "image": "shopify://shop_images/593451617_1796023164206326.png",
+            "codename": "EXHIBIT-00",
+            "alt": "",
+            "act": "THE SCENE",
+            "product": ""
+          }
+        },
+        "scene_FnGAhq": {
+          "type": "scene",
+          "settings": {
+            "image": "shopify://shop_images/69548358_1796427276290417.jpg",
+            "codename": "EXHIBIT-00",
+            "alt": "",
+            "act": "THE SCENE",
+            "product": ""
+          }
+        },
         "scene_3Dm7MJ": {
           "type": "scene",
           "settings": {
@@ -1372,6 +1412,10 @@
         }
       },
       "block_order": [
+        "scene_ArxaJX",
+        "scene_BnVUQA",
+        "scene_Yhw8cj",
+        "scene_FnGAhq",
         "scene_3Dm7MJ"
       ],
       "name": "Melato Editorial",
