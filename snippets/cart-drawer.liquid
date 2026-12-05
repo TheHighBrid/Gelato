@@ -8,18 +8,18 @@
     assign is_fr = true
   endif
 -%}
-<div id="cart-drawer" class="cart-drawer" role="dialog" aria-modal="true" aria-label="{% if is_fr %}Panier{% else %}Shopping cart{% endif %}" aria-hidden="true" inert data-cart-drawer>
+<div id="cart-drawer" class="cart-drawer" role="dialog" aria-modal="true" aria-label="{% if is_fr %}Panier{% else %}Shopping bag{% endif %}" aria-hidden="true" inert data-cart-drawer>
   <div class="cart-drawer__header">
     <div class="cart-drawer__header-left">
-      <h2 class="cart-drawer__title">{% if is_fr %}Votre panier{% else %}Your Cart{% endif %}</h2>
+      <h2 class="cart-drawer__title">{% if is_fr %}Votre panier{% else %}Your Bag{% endif %}</h2>
       <p class="cart-drawer__count" data-cart-count-label><span data-cart-item-count>{{ cart.item_count }}</span> {% if is_fr %}{{ cart.item_count | pluralize: 'article', 'articles' }}{% else %}{{ cart.item_count | pluralize: 'item', 'items' }}{% endif %}</p>
     </div>
-    <button type="button" class="cart-drawer__close-btn" data-cart-close aria-label="{% if is_fr %}Fermer le panier et continuer vos achats{% else %}Close cart and continue shopping{% endif %}">
+    <button type="button" class="cart-drawer__close-btn" data-cart-close aria-label="{% if is_fr %}Fermer le panier et continuer vos achats{% else %}Close bag and continue shopping{% endif %}">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
     </button>
   </div>
 
-  <div class="cart-drawer__items" role="list" aria-label="{% if is_fr %}Articles du panier{% else %}Cart items{% endif %}" aria-live="polite" data-cart-items>
+  <div class="cart-drawer__items" role="list" aria-label="{% if is_fr %}Articles du panier{% else %}Bag items{% endif %}" aria-live="polite" data-cart-items>
     {%- if cart.item_count == 0 -%}
       {%- render 'melato-cart-empty-state' -%}
     {%- else -%}
@@ -69,7 +69,7 @@
       <input type="hidden" name="note" data-note-hidden value="{{ cart.note | escape }}">
       <button type="submit" name="checkout" class="melato-cart-checkout-btn" {% if cart.item_count == 0 %}disabled{% endif %} data-checkout-btn>{% if is_fr %}Commander{% else %}Checkout{% endif %}</button>
     </form>
-    <a href="{{ routes.cart_url }}" class="cart-drawer__view-cart">{% if is_fr %}Voir le panier{% else %}View cart{% endif %}</a>
+    <a href="{{ routes.cart_url }}" class="cart-drawer__view-cart">{% if is_fr %}Voir le panier{% else %}View bag{% endif %}</a>
   </div>
 </div>
 
