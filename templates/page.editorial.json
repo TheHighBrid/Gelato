@@ -573,6 +573,16 @@
     "main": {
       "type": "melato-editorial",
       "blocks": {
+        "scene_pFDKAM": {
+          "type": "scene",
+          "settings": {
+            "image": "shopify://shop_images/24942293_1796427296655822_1.jpg",
+            "codename": "EXHIBIT-00",
+            "alt": "",
+            "act": "THE SCENE",
+            "product": ""
+          }
+        },
         "scene_BTqmHU": {
           "type": "scene",
           "settings": {
@@ -1065,6 +1075,7 @@
         }
       },
       "block_order": [
+        "scene_pFDKAM",
         "scene_BTqmHU",
         "scene_n4L6GB",
         "scene_HB9qRn",
@@ -1345,6 +1356,28 @@
         "muted_color": "#b9aa96",
         "accent_color": "#c9974a"
       }
+    },
+    "melato_editorial_mQTgd6": {
+      "type": "melato-editorial",
+      "blocks": {
+        "scene_3Dm7MJ": {
+          "type": "scene",
+          "settings": {
+            "image": "shopify://shop_images/36464021_1796426973470535.jpg",
+            "codename": "EXHIBIT-00",
+            "alt": "",
+            "act": "THE SCENE",
+            "product": "rex-x-fur-jacket-1"
+          }
+        }
+      },
+      "block_order": [
+        "scene_3Dm7MJ"
+      ],
+      "name": "Melato Editorial",
+      "settings": {
+        "intro_enabled": true
+      }
     }
   },
   "order": [
@@ -1354,6 +1387,7 @@
     "melato_living_book_director_BE7DPm",
     "melato_living_book_casefile_fzqJRa",
     "melato_living_book_vol01_e8eU3f",
-    "melato_living_lookbook_wT6q7F"
+    "melato_living_lookbook_wT6q7F",
+    "melato_editorial_mQTgd6"
   ]
 }
