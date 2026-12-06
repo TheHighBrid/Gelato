@@ -24,7 +24,7 @@ async function main() {
     assert.equal((archived.match(/<article/g) || []).length, archiveCount, today);
     assert.equal((active.match(/event--next/g) || []).length, upcomingCount ? 1 : 0, today);
     if (firstStatus) assert.match(active, new RegExp(`melato-popup__status">${firstStatus}`));
-    else assert.match(active, /Future show dates will be announced here/);
+    else assert.match(active, /<a href="\/pages\/newsletter">Next Release &amp; Popup TBA — Join Melato Notes for 48-hour coordinates<\/a>/, today);
     assert.ok(!active.includes('ARCHIVED DATE'));
     assert.ok(!archived.includes('NEXT OPERATION'));
   }
