@@ -157,26 +157,50 @@
         {%- assign merch_collection = collections[collection_handle] -%}
         {%- if merch_collection != blank and merch_collection.products_count > 0 -%}
           {%- liquid
+            assign is_fr = false
+            if request.locale.iso_code == 'fr'
+              assign is_fr = true
+            endif
             assign merch_title = merch_collection.title
             case collection_handle
               when 'new-arrivals'
-                assign merch_title = 'New Arrivals'
+                if is_fr
+                  assign merch_title = 'Nouveautés'
+                else
+                  assign merch_title = 'New Arrivals'
+                endif
               when 'accessories'
-                assign merch_title = 'Accessories'
+                if is_fr
+                  assign merch_title = 'Accessoires'
+                else
+                  assign merch_title = 'Accessories'
+                endif
               when 'fragrance'
-                assign merch_title = 'Fragrance'
+                if is_fr
+                  assign merch_title = 'Parfums'
+                else
+                  assign merch_title = 'Fragrance'
+                endif
               when 'bags'
-                assign merch_title = 'Bags'
+                if is_fr
+                  assign merch_title = 'Sacs'
+                else
+                  assign merch_title = 'Bags'
+                endif
               when 'denim'
                 assign merch_title = 'Denim'
               when 'tracksuits'
-                assign merch_title = 'The Uniform'
+                if is_fr
+                  assign merch_title = 'L’Uniforme'
+                else
+                  assign merch_title = 'The Uniform'
+                endif
             endcase
           -%}
           <div class="melato-pdp-merchandising__module" data-collection="{{ collection_handle }}">
             <div class="melato-pdp-merchandising__head">
               <h2 class="melato-pdp-bible-section-title">{{ merch_title }}</h2>
-              <a href="{{ merch_collection.url }}" class="melato-pdp-merchandising__view-all">View all</a>
+              <a href="{{ merch_collection.url }}" class="melato-pdp-merchandising__view-all">{% if is_fr %}Tout voir{% else %}View all{% endif %}</a>
             </div>
             <div class="melato-grid melato-grid--cards">
               {%- assign shown = 0 -%}

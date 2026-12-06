@@ -115,9 +115,9 @@
   function polishFilterCopy(value) {
     let next = String(value || '');
     PUBLIC_FILTER_GROUPS.forEach((group) => {
-      const terms = [group.label].concat(group.raw);
+      const terms = [group.label].concat(group.raw).sort((a, b) => b.length - a.length);
       terms.forEach((raw) => {
-        const pattern = new RegExp('(^|[^A-Za-zÀ-ÿ])' + escapeRegExp(raw).replace(/[’']/g, "[’']") + '([^A-Za-zÀ-ÿ]|$)', 'gi');
+        const pattern = new RegExp('(^|[^A-Za-zÀ-ÿ-])' + escapeRegExp(raw).replace(/[’']/g, "[’']") + '([^A-Za-zÀ-ÿ-]|$)', 'gi');
         next = next.replace(pattern, '$1' + group.label + '$2');
       });
     });
@@ -168,36 +168,80 @@
     const drawer = document.getElementById('melato-filter-drawer');
     if (!drawer) return;
 
-    PUBLIC_FILTER_GROUPS.forEach((group) => {
-      const members = Array.from(drawer.querySelectorAll('[data-filter-input], input[type="checkbox"]'))
-        .filter((input) => group.raw.some((raw) => normalizeFilterKey(raw) === normalizeFilterKey(input.value)))
-        .map((input) => ({ input, row: input.closest('label') || input.closest('.melato-filter-option') || input.parentElement }))
-        .filter((item) => item.row);
+    const allInputs = Array.from(drawer.querySelectorAll('[data-filter-input], input[type="checkbox"]'));
+    allInputs.forEach((input) => {
+      const row = input.closest('label') || input.closest('.melato-filter-option') || input.parentElement;
+      if (!row) return;
+      row.hidden = false;
+      row.removeAttribute('aria-hidden');
+      delete row.dataset.melatoGroupedFilterHidden;
+      input.tabIndex = 0;
+    });
 
-      if (!members.length) return;
+    function rowLabelText(row) {
+      const labelNode = row.querySelector('span');
+      return normalizeFilterKey(labelNode ? labelNode.textContent : row.textContent);
+    }
 
-      const anchor = members[0];
+    function bindGroupAnchor(anchor, members, groupLabel) {
       anchor.input.checked = members.some((item) => item.input.checked);
-      anchor.input.dataset.melatoPublicFilterGroup = group.label;
-      anchor.row.dataset.melatoPublicFilterLabel = group.label;
+      anchor.input.dataset.melatoPublicFilterGroup = groupLabel;
+      anchor.row.dataset.melatoPublicFilterLabel = groupLabel;
+      anchor.row.hidden = false;
+      anchor.row.removeAttribute('aria-hidden');
+      anchor.input.tabIndex = 0;
 
       members.slice(1).forEach((item) => {
         item.row.hidden = true;
         item.row.setAttribute('aria-hidden', 'true');
-        item.row.dataset.melatoGroupedFilterHidden = group.label;
+        item.row.dataset.melatoGroupedFilterHidden = groupLabel;
         item.input.tabIndex = -1;
       });
 
+      anchor.input._melatoGroupMembers = members;
       if (anchor.input.dataset.melatoGroupBound !== 'true') {
         anchor.input.dataset.melatoGroupBound = 'true';
         anchor.input.addEventListener('change', () => {
           const checked = anchor.input.checked;
-          members.forEach((item) => { item.input.checked = checked; });
+          (anchor.input._melatoGroupMembers || []).forEach((item) => { item.input.checked = checked; });
         });
       }
+    }
+
+    PUBLIC_FILTER_GROUPS.forEach((group) => {
+      const targetKeys = [group.label].concat(group.raw).map(normalizeFilterKey);
+      const members = allInputs
+        .map((input) => ({ input, row: input.closest('label') || input.closest('.melato-filter-option') || input.parentElement }))
+        .filter((item) => {
+          if (!item.row) return false;
+          const valKey = normalizeFilterKey(item.input.value);
+          const lblKey = rowLabelText(item.row);
+          return targetKeys.includes(valKey) || targetKeys.includes(lblKey);
+        });
+
+      if (!members.length) return;
+      bindGroupAnchor(members[0], members, group.label);
     });
 
     polishTextNodes(drawer);
+
+    // Fallback: deduplicate any remaining visible checkboxes sharing the same label within a filter group.
+    drawer.querySelectorAll('.melato-filter-group').forEach((filterGroup) => {
+      const byLabel = new Map();
+      Array.from(filterGroup.querySelectorAll('[data-filter-input], input[type="checkbox"]')).forEach((input) => {
+        const row = input.closest('label') || input.closest('.melato-filter-option') || input.parentElement;
+        if (!row || row.hidden) return;
+        const key = rowLabelText(row);
+        if (!key) return;
+        if (!byLabel.has(key)) byLabel.set(key, []);
+        byLabel.get(key).push({ input, row });
+      });
+      byLabel.forEach((members) => {
+        if (members.length < 2) return;
+        const label = (members[0].row.querySelector('span')?.textContent || members[0].row.textContent || '').trim();
+        bindGroupAnchor(members[0], members, label);
+      });
+    });
   }
 
   function normalizeActiveFilterPills() {
@@ -549,6 +593,7 @@
     drawer.removeAttribute('inert');
     drawer.classList.add('is-open');
     drawer.setAttribute('aria-hidden','false');
+    document.body.classList.add('melato-cart-open');
     overlay?.classList.add('is-visible');
     overlay?.setAttribute('aria-hidden','false');
     document.body.style.overflow = 'hidden';
@@ -559,6 +604,7 @@
     drawer.classList.remove('is-open');
     drawer.setAttribute('aria-hidden','true');
     drawer.setAttribute('inert','');
+    document.body.classList.remove('melato-cart-open');
     overlay?.classList.remove('is-visible');
     overlay?.setAttribute('aria-hidden','true');
     document.body.style.overflow = '';
@@ -600,6 +646,19 @@
     ? '<div class="cart-drawer__empty"><p class="cart-drawer__empty-text">Votre panier est vide.</p><a href="/fr/collections/new-arrivals" class="melato-cart-cta">Découvrir les nouveautés</a></div>'
     : '<div class="cart-drawer__empty"><p class="cart-drawer__empty-text">Your cart is empty.</p><a href="/collections/new-arrivals" class="melato-cart-cta">Explore new arrivals</a></div>');
 
+  function sizedCartImageUrl(rawUrl, width = 240) {
+    const raw = String(rawUrl || '').trim();
+    if (!raw) return '';
+    try {
+      const parsed = new URL(raw, window.location.origin);
+      if (parsed.hostname.includes('cdn.shopify.com') || parsed.pathname.includes('/cdn/shop/')) {
+        parsed.searchParams.set('width', String(width));
+        return parsed.toString();
+      }
+    } catch { /* fallback to raw URL */ }
+    return raw;
+  }
+
   function renderItems(cart) {
     const host = drawer.querySelector('[data-cart-items],.cart-drawer__items');
     if (!host) return;
@@ -612,7 +671,7 @@
     host.innerHTML = cart.items.map(item => {
       const title = escapeHtml(item.product_title || item.title || (isFr ? 'Article' : 'Product'));
       const url = escapeHtml(item.url || '#');
-      const imageUrl = escapeHtml(item.image || item.featured_image?.url || '');
+      const imageUrl = escapeHtml(sizedCartImageUrl(item.image || item.featured_image?.url || '', 240));
       const image = imageUrl ? `<img class="cart-item__img" src="${imageUrl}" alt="${title}" width="88" height="110" loading="lazy" decoding="async">` : '';
       const variant = item.variant_title && item.variant_title !== 'Default Title' ? `<span class="cart-item__variant">${escapeHtml(item.variant_title)}</span>` : '';
       const key = escapeHtml(item.key || '');
