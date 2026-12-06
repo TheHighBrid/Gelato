@@ -12,8 +12,8 @@ const template = read('templates/product.json');
 const hotfix = read('snippets/melato-theme-audit-hotfix.liquid');
 
 test('canonical PDP emits currency explicitly instead of depending on output hotfixes', () => {
-  assert.match(pdp, /current_variant\.price \| money_with_currency/);
-  assert.match(pdp, /current_variant\.compare_at_price \| money_with_currency/);
+  assert.match(pdp, /render 'melato-money-with-currency', amount: current_variant\.price /);
+  assert.match(pdp, /render 'melato-money-with-currency', amount: current_variant\.compare_at_price /);
 });
 
 test('active homepage video owns its sound toggle while preserving muted autoplay', () => {

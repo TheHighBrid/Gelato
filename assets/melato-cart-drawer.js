@@ -40,6 +40,11 @@
   function formatMoney(cents, code) {
     const amount = Number(cents || 0) / 100;
     const currencyCode = String(code || window.DRIP?.shop?.currency || 'CAD').trim().toUpperCase();
+    if (currencyCode === 'CAD') {
+      const absolute = Math.abs(amount).toFixed(2);
+      const sign = amount < 0 ? '-' : '';
+      return /^fr(?:-|$)/i.test(locale()) ? sign + absolute.replace('.', ',') + ' $ CAD' : sign + '$' + absolute + ' CAD';
+    }
     try {
       const formatted = new Intl.NumberFormat(locale(), {
         style:'currency', currency:currencyCode, currencyDisplay:'narrowSymbol'
@@ -138,7 +143,7 @@
   const emptyTemplate = drawer.querySelector('[data-cart-empty-template]');
   const initialEmptyMarkup = emptyTemplate?.innerHTML.trim() || (isFrenchLocale()
     ? '<div class="cart-drawer__empty"><p class="cart-drawer__empty-text">Votre panier est vide.</p><a href="/fr/collections/new-arrivals" class="melato-cart-cta">Découvrir les nouveautés</a></div>'
-    : '<div class="cart-drawer__empty"><p class="cart-drawer__empty-text">Your cart is empty.</p><a href="/collections/new-arrivals" class="melato-cart-cta">Explore new arrivals</a></div>');
+    : '<div class="cart-drawer__empty"><p class="cart-drawer__empty-text">Your bag is empty.</p><a href="/collections/new-arrivals" class="melato-cart-cta">Explore new arrivals</a></div>');
 
   function renderItems(cart) {
     const host = drawer.querySelector('[data-cart-items],.cart-drawer__items');

@@ -46,7 +46,9 @@
     ['Search products', 'Rechercher des produits'],
     ['Type what you want', 'Recherchez ce que vous voulez'],
     ['Your Cart', 'Votre panier'],
+    ['Your Bag', 'Votre panier'],
     ['Your cart is empty.', 'Votre panier est vide.'],
+    ['Your bag is empty.', 'Votre panier est vide.'],
     ['New arrivals', 'Nouveautés'],
     ['New Arrivals', 'Nouveautés'],
     ['Tracksuits', 'Survêtements'],
@@ -69,7 +71,8 @@
     ['Subtotal', 'Sous-total'],
     ['Complimentary standard delivery.', 'Livraison standard offerte.'],
     ['Checkout', 'Commander'],
-    ['View cart', 'Voir le panier']
+    ['View cart', 'Voir le panier'],
+    ['View bag', 'Voir le panier']
   ]);
 
   const frenchAria = new Map([

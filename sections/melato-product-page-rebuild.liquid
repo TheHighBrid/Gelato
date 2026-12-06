@@ -283,7 +283,7 @@
         capture construction_only
           echo construction_only
           echo '<li>'
-          echo detail | escape_once
+          echo detail | escape
           echo '</li>'
         endcapture
       endunless
@@ -353,14 +353,15 @@
           endif
         -%}
         {%- if pdp_eyebrow != blank -%}<p class="pdp-eyebrow">{{ pdp_eyebrow }}</p>{%- endif -%}
-        <h1 class="pdp-title">{{ product.title }}</h1>
-        {%- if subtitle != blank -%}<p class="pdp-thesis">{{ subtitle }}</p>{%- endif -%}
+        <h1 class="pdp-title">{{ product.title | escape }}</h1>
+        {%- if subtitle != blank -%}<p class="pdp-thesis">{{ subtitle | escape }}</p>{%- endif -%}
 
         <div class="pdp-price-row" id="PDPPrice-{{ section.id }}" aria-label="{% if is_fr %}Prix{% else %}Price{% endif %}">
-          <span class="pdp-price">{{ current_variant.price | money_with_currency }}</span>
-          {%- if current_variant.compare_at_price > current_variant.price -%}<s class="pdp-compare">{{ current_variant.compare_at_price | money_with_currency }}</s>{%- endif -%}
+          <span class="pdp-price">{% render 'melato-money-with-currency', amount: current_variant.price %}</span>
+          {%- if current_variant.compare_at_price > current_variant.price -%}<s class="pdp-compare">{% render 'melato-money-with-currency', amount: current_variant.compare_at_price %}</s>{%- endif -%}
         </div>
 
+        {%- capture localized_size_guide_url -%}{%- render 'melato-localized-url', url: size_guide_url -%}{%- endcapture -%}
         {%- assign has_inline_size_guide_link = false -%}
         {% form 'product', product, id: product_form_id, class: 'pdp-form' %}
           {%- if product.has_only_default_variant -%}
@@ -392,7 +393,7 @@
                       <button class="size-guide-trigger" type="button" data-open-size-drawer aria-haspopup="dialog" aria-expanded="false">{% if is_fr %}Mesures du produit{% else %}Product measurements{% endif %}</button>
                     {%- else -%}
                       {%- assign has_inline_size_guide_link = true -%}
-                      <a class="size-guide-trigger" href="{% render 'melato-localized-url', url: size_guide_url %}">{% if is_fr %}Guide des tailles{% else %}Fit guide{% endif %}</a>
+                      <a class="size-guide-trigger" href="{{ localized_size_guide_url | strip | escape_once }}">{% if is_fr %}Guide des tailles{% else %}Fit guide{% endif %}</a>
                     {%- endif -%}
                   {%- endif -%}
                 </div>
@@ -432,7 +433,7 @@
               {%- if is_fr -%}
                 {%- if current_variant.available -%}Ajouter au panier{%- else -%}Rupture de stock{%- endif -%}
               {%- else -%}
-                {%- if current_variant.available -%}Add to cart{%- else -%}Out of stock{%- endif -%}
+                {%- if current_variant.available -%}Add to Bag{%- else -%}Out of stock{%- endif -%}
               {%- endif -%}
             </button>
           </div>
@@ -500,7 +501,7 @@
                   {%- else -%}
                     <summary><span>Fit</span><span class="pdp-buybox-spec__icon" aria-hidden="true">+</span></summary>
                   {%- endif -%}
-                  <div class="pdp-buybox-spec__body pdp-rte">{%- if fit_details != blank -%}<ul>{%- for item in fit_details -%}<li>{{ item }}</li>{%- endfor -%}</ul>{%- else -%}{{ fit_copy }}{%- endif -%}{%- if size_guide_url != blank and size_guide_url != '' and has_inline_size_guide_link == false -%}<p class="pdp-inline-link"><a href="{% render 'melato-localized-url', url: size_guide_url %}">{%- if is_fr -%}Guide des tailles Melato{%- else -%}Melato Fit Guide{%- endif -%}</a></p>{%- endif -%}</div>
+                  <div class="pdp-buybox-spec__body pdp-rte">{%- if fit_details != blank -%}<ul>{%- for item in fit_details -%}<li>{{ item | escape }}</li>{%- endfor -%}</ul>{%- else -%}{{ fit_copy | strip_html | escape }}{%- endif -%}{%- if size_guide_url != blank and size_guide_url != '' and has_inline_size_guide_link == false -%}<p class="pdp-inline-link"><a href="{{ localized_size_guide_url | strip | escape_once }}">{%- if is_fr -%}Guide des tailles Melato{%- else -%}Melato Fit Guide{%- endif -%}</a></p>{%- endif -%}</div>
                 </details>
               {%- endif -%}
               {%- if care_details != blank or care_copy != blank -%}
@@ -543,9 +544,9 @@
         {%- else -%}
           {%- if construction_only != blank or construction_paragraph != blank -%}
             {%- if is_fr -%}
-              <details class="pdp-spec melato-pdp-bible-section-title"><summary>Confection</summary><div class="pdp-rte">{%- if construction_only != blank -%}<ul>{{ construction_only }}</ul>{%- endif -%}{%- if construction_paragraph != blank -%}<p>{{ construction_paragraph | escape_once }}</p>{%- endif -%}</div></details>
+              <details class="pdp-spec melato-pdp-bible-section-title"><summary>Confection</summary><div class="pdp-rte">{%- if construction_only != blank -%}<ul>{{ construction_only }}</ul>{%- endif -%}{%- if construction_paragraph != blank -%}<p>{{ construction_paragraph | escape }}</p>{%- endif -%}</div></details>
             {%- else -%}
-              <details class="pdp-spec melato-pdp-bible-section-title"><summary>Construction</summary><div class="pdp-rte">{%- if construction_only != blank -%}<ul>{{ construction_only }}</ul>{%- endif -%}{%- if construction_paragraph != blank -%}<p>{{ construction_paragraph | escape_once }}</p>{%- endif -%}</div></details>
+              <details class="pdp-spec melato-pdp-bible-section-title"><summary>Construction</summary><div class="pdp-rte">{%- if construction_only != blank -%}<ul>{{ construction_only }}</ul>{%- endif -%}{%- if construction_paragraph != blank -%}<p>{{ construction_paragraph | escape }}</p>{%- endif -%}</div></details>
             {%- endif -%}
           {%- endif -%}
 
@@ -562,17 +563,17 @@
             <article class="pdp-set-card" role="listitem">
               {%- if product.featured_image -%}{{ product.featured_image | image_url: width: 800 | image_tag: class: 'pdp-set-image', loading: 'lazy', widths: '300, 500, 800', alt: '' }}{%- endif -%}
               <p class="pdp-set-piece-label">{% if is_fr %}Pièce sélectionnée{% else %}Selected piece{% endif %}</p>
-              <h3 class="purchase-summary__title">{{ product.title }}</h3>
-              <p class="purchase-summary__price">{{ product.price | money_with_currency }}</p>
+              <h3 class="purchase-summary__title">{{ product.title | escape }}</h3>
+              <p class="purchase-summary__price">{% render 'melato-money-with-currency', amount: product.price %}</p>
             </article>
             <article class="pdp-set-card" role="listitem">
-              <a class="pdp-set-media-link" href="{{ matching_product.url }}" aria-label="{% if is_fr %}Voir {{ matching_product.title | escape }}{% else %}View {{ matching_product.title | escape }}{% endif %}">
+              <a class="pdp-set-media-link" href="{{ matching_product.url | escape }}" aria-label="{% if is_fr %}Voir {{ matching_product.title | escape }}{% else %}View {{ matching_product.title | escape }}{% endif %}">
                 {%- if matching_product.featured_image -%}{{ matching_product.featured_image | image_url: width: 800 | image_tag: class: 'pdp-set-image', loading: 'lazy', widths: '300, 500, 800', alt: '' }}{%- endif -%}
               </a>
               <p class="pdp-set-piece-label">{% if is_fr %}Pièce assortie{% else %}Matching piece{% endif %}</p>
-              <h3 class="purchase-summary__title"><a href="{{ matching_product.url }}">{{ matching_product.title }}</a></h3>
-              <p class="purchase-summary__price">{{ matching_product.price | money_with_currency }}</p>
-              <a class="pdp-set-cta" href="{{ matching_product.url }}">{% if is_fr %}Voir la pièce assortie{% else %}View matching piece{% endif %}</a>
+              <h3 class="purchase-summary__title"><a href="{{ matching_product.url | escape }}">{{ matching_product.title | escape }}</a></h3>
+              <p class="purchase-summary__price">{% render 'melato-money-with-currency', amount: matching_product.price %}</p>
+              <a class="pdp-set-cta" href="{{ matching_product.url | escape }}">{% if is_fr %}Voir la pièce assortie{% else %}View matching piece{% endif %}</a>
             </article>
           </div>
         </section>
@@ -581,8 +582,8 @@
   </div>
 
   <div class="pdp-sticky-atc" data-pdp-sticky aria-hidden="true">
-    <div class="purchase-summary"><strong class="purchase-summary__title">{{ product.title }}</strong><span class="purchase-summary__price" id="PDPStickyPrice-{{ section.id }}">{{ current_variant.price | money_with_currency }}</span></div>
-    <button type="button" data-pdp-sticky-button class="{% unless current_variant.available %}pdp-atc--oos{% endunless %}" {% unless current_variant.available %}disabled{% endunless %}>{% if request.locale.iso_code == 'fr' %}{% if current_variant.available %}Ajouter au panier{% else %}Rupture de stock{% endif %}{% else %}{% if current_variant.available %}Add to cart{% else %}Out of stock{% endif %}{% endif %}</button>
+    <div class="purchase-summary"><strong class="purchase-summary__title">{{ product.title | escape }}</strong><span class="purchase-summary__price" id="PDPStickyPrice-{{ section.id }}">{% render 'melato-money-with-currency', amount: current_variant.price %}</span></div>
+    <button type="button" data-pdp-sticky-button class="{% unless current_variant.available %}pdp-atc--oos{% endunless %}" {% unless current_variant.available %}disabled{% endunless %}>{% if request.locale.iso_code == 'fr' %}{% if current_variant.available %}Ajouter au panier{% else %}Rupture de stock{% endif %}{% else %}{% if current_variant.available %}Add to Bag{% else %}Out of stock{% endif %}{% endif %}</button>
   </div>
 
   <script type="application/json" id="PDPVariants-{{ section.id }}">{{ product.variants | json }}</script>
@@ -609,7 +610,17 @@
     });
   });
 
-  function formatMoney(cents){if(window.Shopify&&Shopify.formatMoney)return Shopify.formatMoney(cents,{{ shop.money_format | json }});return '$'+(cents/100).toFixed(2)}
+  var locale = {{ request.locale.iso_code | json }};
+  var currency = {{ localization.country.currency.iso_code | default: cart.currency.iso_code | default: shop.currency | json }};
+  function formatMoney(cents) {
+    var amount = Number(cents) / 100;
+    if (currency === 'CAD') {
+      var absolute = Math.abs(amount).toFixed(2);
+      var sign = amount < 0 ? '-' : '';
+      return /^fr(?:-|$)/i.test(locale) ? sign + absolute.replace('.', ',') + ' $ CAD' : sign + '$' + absolute + ' CAD';
+    }
+    return new Intl.NumberFormat(locale, { style: 'currency', currency: currency, currencyDisplay: 'code' }).format(amount);
+  }
   function selections(){return Array.prototype.map.call(section.querySelectorAll('.pdp-option'),function(fieldset){var selected=fieldset.querySelector('input:checked');return selected?selected.value:null})}
   function selectedVariant(){var values=selections();if(!section.querySelector('.pdp-option'))return variants[0];return variants.find(function(variant){return variant.options.every(function(value,index){return values[index]===value})})}
   function updateVariant(variant){
@@ -627,10 +638,22 @@
       return;
     }
     var idInput=form.querySelector('[data-variant-id]');if(idInput)idInput.value=variant.id;
-    var price=section.querySelector('#PDPPrice-{{ section.id }}');if(price)price.innerHTML='<span class="pdp-price">'+formatMoney(variant.price)+'</span>'+(variant.compare_at_price&&variant.compare_at_price>variant.price?'<s class="pdp-compare">'+formatMoney(variant.compare_at_price)+'</s>':'');
+    var price=section.querySelector('#PDPPrice-{{ section.id }}');
+    if (price) {
+      var current = document.createElement('span');
+      current.className = 'pdp-price';
+      current.textContent = formatMoney(variant.price);
+      price.replaceChildren(current);
+      if (variant.compare_at_price && variant.compare_at_price > variant.price) {
+        var compare = document.createElement('s');
+        compare.className = 'pdp-compare';
+        compare.textContent = formatMoney(variant.compare_at_price);
+        price.appendChild(compare);
+      }
+    }
     var stickyPrice=section.querySelector('#PDPStickyPrice-{{ section.id }}');if(stickyPrice)stickyPrice.textContent=formatMoney(variant.price);
     var isFr = {{ request.locale.iso_code | json }} === 'fr';
-    var atcText = variant.available ? (isFr ? 'Ajouter au panier' : 'Add to cart') : (isFr ? 'Rupture de stock' : 'Out of stock');
+    var atcText = variant.available ? (isFr ? 'Ajouter au panier' : 'Add to Bag') : (isFr ? 'Rupture de stock' : 'Out of stock');
     [section.querySelector('[data-pdp-atc]'),section.querySelector('[data-pdp-sticky-button]')].forEach(function(button){if(!button)return;button.disabled=!variant.available;button.textContent=atcText;button.classList.toggle('pdp-atc--oos',!variant.available)});
     if(variant.featured_image&&mainImage){mainImage.src=variant.featured_image.src;mainImage.removeAttribute('srcset')}
     var url=new URL(window.location.href);url.searchParams.set('variant',variant.id);window.history.replaceState({},'',url.toString());

@@ -7,9 +7,24 @@
 {% endcomment %}
 {%- liquid
   assign melato_currency_code = localization.country.currency.iso_code | default: cart.currency.iso_code | default: shop.currency
+  assign is_french = false
+  assign melato_language = request.locale.iso_code | downcase | split: '-' | first
+  if melato_language == 'fr'
+    assign is_french = true
+  endif
+  assign abs_amount = amount | abs
+  assign whole = abs_amount | divided_by: 100 | floor
+  assign fraction = abs_amount | modulo: 100 | prepend: '0' | slice: -2, 2
   capture melato_formatted_money
     echo amount | money_with_currency
   endcapture
   assign melato_formatted_money = melato_formatted_money | strip
 -%}
-{{- melato_formatted_money -}}{%- unless melato_formatted_money contains melato_currency_code -%} {{ melato_currency_code }}{%- endunless -%}
+{%- if melato_currency_code == 'CAD' -%}
+  {%- if amount < 0 -%}-{%- endif -%}
+  {%- if is_french -%}{{ whole }},{{ fraction }} $ CAD
+  {%- else -%}${{ whole }}.{{ fraction }} CAD
+  {%- endif -%}
+{%- else -%}
+  {{- melato_formatted_money -}}{%- unless melato_formatted_money contains melato_currency_code -%} {{ melato_currency_code }}{%- endunless -%}
+{%- endif -%}
