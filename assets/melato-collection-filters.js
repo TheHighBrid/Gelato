@@ -23,6 +23,18 @@
   var overlay = document.getElementById('drip-overlay');
   if (!grid) return;
 
+  // Portal the filter drawer into the top-level utility layer above #drip-overlay
+  // so <main> / .melato-collection stacking contexts cannot trap it behind the backdrop.
+  function portalDrawer() {
+    if (!drawer) return;
+    var utilityLayer = document.querySelector('.melato-utility-layer');
+    var targetParent = utilityLayer || document.body;
+    if (targetParent && drawer.parentNode !== targetParent) {
+      targetParent.appendChild(drawer);
+    }
+  }
+  portalDrawer();
+
   // ── State ────────────────────────────────────────────────────────────────
   var SESSION_KEY = 'mlto_filters_' + window.location.pathname.replace(/\//g, '_');
   var isFetching  = false;
@@ -273,10 +285,15 @@
 
   function openDrawer() {
     if (!drawer) return;
+    portalDrawer();
     lastFocused = document.activeElement;
     drawer.classList.add('is-open');
     drawer.setAttribute('aria-hidden', 'false');
-    if (overlay) overlay.classList.add('is-visible');
+    document.body.classList.add('melato-filter-drawer-open');
+    if (overlay) {
+      overlay.classList.add('is-visible');
+      overlay.setAttribute('aria-hidden', 'false');
+    }
     document.body.style.overflow = 'hidden';
     var btn = qs('[data-filter-open]');
     if (btn) btn.setAttribute('aria-expanded', 'true');
@@ -291,7 +308,11 @@
     if (!drawer) return;
     drawer.classList.remove('is-open');
     drawer.setAttribute('aria-hidden', 'true');
-    if (overlay) overlay.classList.remove('is-visible');
+    document.body.classList.remove('melato-filter-drawer-open');
+    if (overlay) {
+      overlay.classList.remove('is-visible');
+      overlay.setAttribute('aria-hidden', 'true');
+    }
     document.body.style.overflow = '';
     var btn = qs('[data-filter-open]');
     if (btn) btn.setAttribute('aria-expanded', 'false');

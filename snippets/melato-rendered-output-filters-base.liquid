@@ -206,8 +206,23 @@
           endif
           echo '</div>'
           if shop.enabled_payment_types.size > 0
-            echo '<div class="pdp-conversion-assurances__payments" aria-label="Accepted payment methods">'
+            assign melato_is_ca_market = false
+            if localization.country.iso_code == 'CA' or cart.currency.iso_code == 'CAD'
+              assign melato_is_ca_market = true
+            endif
+            echo '<div class="pdp-conversion-assurances__payments" aria-label="'
+            if request.locale.iso_code == 'fr'
+              echo 'Modes de paiement acceptés'
+            else
+              echo 'Accepted payment methods'
+            endif
+            echo '">'
             for payment_type in shop.enabled_payment_types
+              if melato_is_ca_market
+                if payment_type == 'mb_way' or payment_type == 'bancontact'
+                  continue
+                endif
+              endif
               echo payment_type | payment_type_svg_tag
             endfor
             echo '</div>'

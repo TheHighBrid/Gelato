@@ -56,14 +56,22 @@
     assign output = output | replace: ', final lens material not specified', '' | replace: 'final lens material not specified', ''
 
     assign product_type_down = product.type | downcase
-    if product_type_down contains 'sunglass' or product_type_down contains 'eyewear' or product_type_down contains 'accessor' or product_type_down contains 'bag' or product_title_down contains 'sunglass'
+    assign is_bag_like_product = false
+    if product_type_down contains 'bag' or product_type_down contains 'duffle' or product_type_down contains 'tote' or product_type_down contains 'messenger' or product_type_down contains 'dopp' or product_type_down contains 'pouch' or product_type_down contains 'toiletry' or product_type_down contains 'travel case' or product_type_down contains 'wallet' or product_type_down contains 'clutch' or product_type_down contains 'pack' or product_title_down contains 'dopp' or product_title_down contains 'duffle' or product_title_down contains 'pouch' or product_title_down contains 'toiletry' or product_title_down contains 'shoulder bag' or product_title_down contains 'top handle bag' or product_title_down contains 'wallet' or product_title_down contains 'tote'
+      assign is_bag_like_product = true
+    endif
+    if is_bag_like_product or product_type_down contains 'sunglass' or product_type_down contains 'eyewear' or product_type_down contains 'accessor' or product_title_down contains 'sunglass'
       assign output = output | replace: '<a class="size-guide-trigger" href="/pages/size-guide">Fit guide</a>', ''
+      assign output = output | replace: '<a class="size-guide-trigger" href="/fr/pages/size-guide">Guide des tailles</a>', ''
       assign output = output | replace: '<button class="size-guide-trigger" type="button" data-open-size-drawer aria-haspopup="dialog" aria-expanded="false">Fit guide</button>', ''
       assign output = output | replace: '<button class="size-guide-trigger" type="button" data-open-size-drawer aria-haspopup="dialog" aria-expanded="false">Product measurements</button>', ''
+      assign output = output | replace: '<button class="size-guide-trigger" type="button" data-open-size-drawer aria-haspopup="dialog" aria-expanded="false">Guide des tailles</button>', ''
+      assign output = output | replace: '<button class="size-guide-trigger" type="button" data-open-size-drawer aria-haspopup="dialog" aria-expanded="false">Mesures du produit</button>', ''
       assign output = output | replace: '<p class="pdp-inline-link"><a href="">Melato Fit Guide</a></p>', ''
       assign output = output | replace: '<p class="pdp-inline-link"><a href="">Guide des tailles Melato</a></p>', ''
       assign output = output | replace: '<p class="pdp-inline-link"><a href="/pages/size-guide">Melato Fit Guide</a></p>', ''
       assign output = output | replace: '<p class="pdp-inline-link"><a href="/pages/size-guide">Guide des tailles Melato</a></p>', ''
+      assign output = output | replace: '<p class="pdp-inline-link"><a href="/fr/pages/size-guide">Guide des tailles Melato</a></p>', ''
     endif
 
 
@@ -214,19 +222,25 @@
 
       capture legacy_set_link
         echo '<a class="pdp-set-cta" href="'
-        echo matching_product.url
+        echo matching_product.url | escape
         echo '">View matching piece</a>'
       endcapture
 
       capture legacy_set_link_fr
         echo '<a class="pdp-set-cta" href="'
-        echo matching_product.url
+        echo matching_product.url | escape
         echo '">Voir la pièce assortie</a>'
       endcapture
 
       capture full_set_markup
         echo '<div class="melato-full-set-action melato-full-set-action--server" data-melato-server-full-set data-currency="'
         echo shop.currency | escape
+        echo '" data-unavailable-label="'
+        if request.locale.iso_code == 'fr'
+          echo 'Ensemble indisponible'
+        else
+          echo 'Set unavailable'
+        endif
         echo '">'
         echo '<span data-melato-full-set hidden aria-hidden="true"></span>'
         echo '<div class="melato-full-set-selectors">'
@@ -234,9 +248,15 @@
         echo current_label | escape
         echo '</span><select data-melato-set-current aria-label="'
         echo current_label | escape
-        echo '">'
+        echo '"'
+        if current_variant == blank
+          echo ' disabled'
+        endif
+        echo '>'
+        assign current_available_options = 0
         for variant in product.variants
           if variant.available
+            assign current_available_options = current_available_options | plus: 1
             assign v_label = variant.title
             if current_size_pos == 1 and variant.option1 != blank
               assign v_label = variant.option1
@@ -258,14 +278,29 @@
             echo '</option>'
           endif
         endfor
+        if current_available_options == 0
+          echo '<option value="" disabled selected>'
+          if request.locale.iso_code == 'fr'
+            echo 'Épuisé'
+          else
+            echo 'Sold out'
+          endif
+          echo '</option>'
+        endif
         echo '</select></label>'
         echo '<label class="melato-full-set-selector"><span>'
         echo matching_label | escape
         echo '</span><select data-melato-set-matching aria-label="'
         echo matching_label | escape
-        echo '">'
+        echo '"'
+        if matching_variant == blank
+          echo ' disabled'
+        endif
+        echo '>'
+        assign matching_available_options = 0
         for variant in matching_product.variants
           if variant.available
+            assign matching_available_options = matching_available_options | plus: 1
             assign mv_label = variant.title
             if matching_size_pos == 1 and variant.option1 != blank
               assign mv_label = variant.option1
@@ -287,13 +322,24 @@
             echo '</option>'
           endif
         endfor
+        if matching_available_options == 0
+          echo '<option value="" disabled selected>'
+          if request.locale.iso_code == 'fr'
+            echo 'Épuisé'
+          else
+            echo 'Sold out'
+          endif
+          echo '</option>'
+        endif
         echo '</select></label>'
         echo '</div>'
         echo '<p class="melato-full-set-price"><span>Full set</span><strong data-melato-set-total>'
-        if current_variant != blank and matching_variant != blank
+        if can_add_full_set and current_variant != blank and matching_variant != blank
           echo current_variant.price | plus: matching_variant.price | money_with_currency
+        elsif request.locale.iso_code == 'fr'
+          echo 'Ensemble indisponible'
         else
-          echo 'Unavailable'
+          echo 'Set unavailable'
         endif
         echo '</strong></p>'
         echo '<button type="button" class="melato-full-set-button" data-melato-set-add'
@@ -303,7 +349,7 @@
         echo '>ADD FULL SET</button>'
         echo '<p class="melato-full-set-status" data-melato-set-status role="status" aria-live="polite"></p>'
         echo '<a class="pdp-set-cta" href="'
-        echo matching_product.url
+        echo matching_product.url | escape
         echo '">View matching piece</a>'
         echo '</div>'
       endcapture
@@ -316,26 +362,64 @@
     endif
 
     comment
-      Normalize legacy URLs after matching Complete the Set links, not before.
+      Preserve live Shopify product handles unless a verified Shopify redirect exists.
     endcomment
-    assign output = output | replace: '/products/sunset-deposition-corset-dress-copy', '/products/sunset-deposition-corset-dress'
-    assign output = output | replace: '/products/rex-x-fur-jacket-1', '/products/rex-x-fur-jacket'
 
     if request.locale.iso_code == 'fr'
       assign output = output | replace: '>Product focus<', '>Focus produit<'
       assign output = output | replace: 'Add to cart', 'Ajouter au panier'
+      assign output = output | replace: 'Add to Cart', 'Ajouter au panier'
       assign output = output | replace: 'Out of stock', 'Rupture de stock'
       assign output = output | replace: 'Sold out', 'Épuisé'
       assign output = output | replace: '>Product details<', '>Détails du produit<'
+      assign output = output | replace: '<summary>Product Details</summary>', '<summary>Détails du produit</summary>'
+      assign output = output | replace: '<summary>PRODUCT DETAILS</summary>', '<summary>Détails du produit</summary>'
+      assign output = output | replace: '<summary>Technical Details</summary>', '<summary>Détails techniques</summary>'
+      assign output = output | replace: '<summary>TECHNICAL DETAILS</summary>', '<summary>Détails techniques</summary>'
+      assign output = output | replace: '>Technical Details<', '>Détails techniques<'
+      assign output = output | replace: '<summary>Colour Palette</summary>', '<summary>Palette de couleurs</summary>'
+      assign output = output | replace: '<summary>COLOUR PALETTE</summary>', '<summary>Palette de couleurs</summary>'
+      assign output = output | replace: '>Colour Palette<', '>Palette de couleurs<'
+      assign output = output | replace: '<summary>Color Palette</summary>', '<summary>Palette de couleurs</summary>'
+      assign output = output | replace: '<summary>COLOR PALETTE</summary>', '<summary>Palette de couleurs</summary>'
+      assign output = output | replace: '>Color Palette<', '>Palette de couleurs<'
+      assign output = output | replace: '<summary>Details</summary>', '<summary>Détails</summary>'
+      assign output = output | replace: '<summary>Garment Measurements (cm)</summary>', '<summary>Mesures du vêtement (cm)</summary>'
+      assign output = output | replace: '<summary>Garment measurements (cm)</summary>', '<summary>Mesures du vêtement (cm)</summary>'
+      assign output = output | replace: '<summary>GARMENT MEASUREMENTS (CM)</summary>', '<summary>Mesures du vêtement (cm)</summary>'
+      assign output = output | replace: '<summary>Dimensions &amp; Capacity</summary>', '<summary>Dimensions et capacité</summary>'
+      assign output = output | replace: '<summary>Dimensions & Capacity</summary>', '<summary>Dimensions et capacité</summary>'
+      assign output = output | replace: '<summary>Frame &amp; Lens Measurements</summary>', '<summary>Mesures monture et verres</summary>'
+      assign output = output | replace: '<summary>Frame & Lens Measurements</summary>', '<summary>Mesures monture et verres</summary>'
+      assign output = output | replace: '<summary>Fragrance Profile</summary>', '<summary>Profil olfactif</summary>'
+      assign output = output | replace: '<summary>FRAGRANCE PROFILE</summary>', '<summary>Profil olfactif</summary>'
+      assign output = output | replace: '<summary>Note Structure</summary>', '<summary>Structure des notes</summary>'
+      assign output = output | replace: '<summary>NOTE STRUCTURE</summary>', '<summary>Structure des notes</summary>'
+      assign output = output | replace: '<summary>Testing &amp; Compliance</summary>', '<summary>Tests et conformité</summary>'
+      assign output = output | replace: '<summary>Testing & Compliance</summary>', '<summary>Tests et conformité</summary>'
+      assign output = output | replace: '<summary>Packaging</summary>', '<summary>Emballage</summary>'
+      assign output = output | replace: '<summary>Manufacturing</summary>', '<summary>Confection</summary>'
+      assign output = output | replace: '<summary>Safety</summary>', '<summary>Sécurité</summary>'
+      assign output = output | replace: '>New Arrivals<', '>Nouveautés<'
+      assign output = output | replace: '>Accessories<', '>Accessoires<'
+      assign output = output | replace: '>The Uniform<', '>L’Uniforme<'
+      assign output = output | replace: '>View all<', '>Tout voir<'
       assign output = output | replace: '<span>Materials</span>', '<span>Matières</span>'
       assign output = output | replace: '<span>Ingredients</span>', '<span>Ingrédients</span>'
-      if product_type_down contains 'bag' or product_type_down contains 'duffle' or product_type_down contains 'tote' or product_type_down contains 'messenger'
+      if is_bag_like_product
         assign output = output | replace: '<span>Fit</span>', '<span>Dimensions et capacité</span>'
       elsif product_type_down contains 'sunglass' or product_type_down contains 'eyewear' or product_title_down contains 'sunglass'
         assign output = output | replace: '<span>Fit</span>', '<span>Mesures monture et verres</span>'
       else
         assign output = output | replace: '<span>Fit</span>', '<span>Coupe</span>'
       endif
+    elsif is_bag_like_product
+      assign output = output | replace: '<span>Fit</span>', '<span>Dimensions &amp; Capacity</span>'
+    elsif product_type_down contains 'sunglass' or product_type_down contains 'eyewear' or product_title_down contains 'sunglass'
+      assign output = output | replace: '<span>Fit</span>', '<span>Frame &amp; Lens Measurements</span>'
+    endif
+
+    if request.locale.iso_code == 'fr'
       assign output = output | replace: '<span>Care</span>', '<span>Entretien</span>'
       assign output = output | replace: '<span>Warranty &amp; Maintenance</span>', '<span>Garantie et entretien</span>'
       assign output = output | replace: '<summary>Construction</summary>', '<summary>Confection</summary>'
@@ -347,8 +431,15 @@
       assign output = output | replace: '>Continue shopping<', '>Continuer vos achats<'
       assign output = output | replace: '>Recently viewed<', '>Consultés récemment<'
       assign output = output | replace: '>Your trail<', '>Votre parcours<'
+      assign output = output | replace: '<strong>Origin</strong><span>Made in Portugal', '<strong>Origine</strong><span>Fabriqué au Portugal'
+      assign output = output | replace: '<strong>Origin</strong> <span>Made in Portugal', '<strong>Origine</strong> <span>Fabriqué au Portugal'
+      assign output = output | replace: '<strong>Origin</strong><span>Made in Canada', '<strong>Origine</strong><span>Fabriqué au Canada'
+      assign output = output | replace: '<strong>Origin</strong> <span>Made in Canada', '<strong>Origine</strong> <span>Fabriqué au Canada'
+      assign output = output | replace: '<strong>Origin</strong><span>Made in Morocco', '<strong>Origine</strong><span>Fabriqué au Maroc'
+      assign output = output | replace: '<strong>Origin</strong> <span>Made in Morocco', '<strong>Origine</strong> <span>Fabriqué au Maroc'
       assign output = output | replace: '<strong>Origin</strong><span>Made in ', '<strong>Origine</strong><span>Fabriqué en '
       assign output = output | replace: '<strong>Origin</strong> <span>Made in ', '<strong>Origine</strong> <span>Fabriqué en '
+      assign output = output | replace: '<strong>Origin</strong>', '<strong>Origine</strong>'
       assign output = output | replace: '<legend>Size</legend>', '<legend>Taille</legend>'
       assign output = output | replace: '<legend>Color</legend>', '<legend>Couleur</legend>'
       assign output = output | replace: '<legend>Volume</legend>', '<legend>Format</legend>'

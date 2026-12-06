@@ -65,24 +65,32 @@
   <div class="product-card__media">
     <a href="{{ product.url }}" aria-label="View {{ product.title | escape }}" tabindex="-1">
       {%- if product.featured_image != blank -%}
+        {%- assign primary_alt = product.featured_image.alt | strip -%}
+        {%- if primary_alt == blank -%}
+          {%- assign primary_alt = product.title -%}
+        {%- endif -%}
         {{ product.featured_image
           | image_url: width: 900
           | image_tag:
             class: primary_image_class,
             widths: card_widths,
             sizes: card_sizes,
-            alt: product.featured_image.alt | default: product.title,
+            alt: primary_alt,
             loading: 'lazy',
             fetchpriority: card_fetchpriority
         }}
         {%- if product.images.size > 1 and settings.card_hover_second_image -%}
+          {%- assign secondary_alt = product.images[1].alt | strip -%}
+          {%- if secondary_alt == blank -%}
+            {%- assign secondary_alt = product.title -%}
+          {%- endif -%}
           {{ product.images[1]
             | image_url: width: 900
             | image_tag:
               class: 'product-card__img product-card__img--secondary',
               widths: card_widths,
               sizes: card_sizes,
-              alt: '',
+              alt: secondary_alt,
               loading: 'lazy'
           }}
         {%- endif -%}
