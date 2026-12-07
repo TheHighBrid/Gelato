@@ -615,7 +615,7 @@
             "codename": "EXHIBIT-00",
             "alt": "",
             "act": "THE DOSSIER",
-            "product": "sunset-deposition-corset-dress-copy"
+            "product": "sunset-deposition-corset-dress"
           }
         },
         "scene_UKBXDB": {
@@ -1416,7 +1416,7 @@
         "scene_rRMBWc": {
           "type": "scene",
           "settings": {
-            "product": "bent-nass-velour-track-jackets",
+            "product": "bent-nass-silk-velvet-track-jacket",
             "image": "shopify://shop_images/738538800_1794808948461874.jpg",
             "chapter": "Scene 01",
             "title": "Worn like a memory",
@@ -1466,7 +1466,7 @@
         "scene_KmkDTN": {
           "type": "scene",
           "settings": {
-            "product": "bent-nass-velour-track-jackets",
+            "product": "bent-nass-silk-velvet-track-jacket",
             "image": "shopify://shop_images/Shot_-___up_7c691d7d.jpg",
             "chapter": "Scene 01",
             "title": "Worn like a memory",
