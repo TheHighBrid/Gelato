@@ -85,8 +85,8 @@
   function answer(message, options = {}) {
     const normalized = normalize(message);
     const french = options.locale?.startsWith('fr') || (typeof document !== 'undefined' && document.documentElement.lang.startsWith('fr'));
-    const damaged = /(damag(?:ed|e)|defective|broken|crushed|abime[es]?|endommage[es]?|defectueu[xs]|casse[es]?)/.test(normalized);
-    const jacket = /grands+prixv?e/.test(normalized) && /(jacket|veste|blouson)/.test(normalized);
+    const damaged = /\b(damag(?:ed|e)|defective|broken|crushed|abime[es]?|endommage[es]?|defectueu[xs]|casse[es]?)\b/.test(normalized);
+    const jacket = /\bgrand\s+prixv?e\b/.test(normalized) && /\b(jacket|veste|blouson)\b/.test(normalized);
     if (damaged || jacket) {
       const answer = damaged
         ? (french ? 'Écrivez à support@melato.ca avec votre numéro de commande et des photos du colis et de l’article. Conservez l’emballage. MELATO examinera le dossier et communiquera avec le transporteur au besoin.' : 'Email MELATO Client Care at support@melato.ca with your order number and photos of the packaging and item. Keep the packaging. MELATO will review your case and contact the carrier if needed.')
