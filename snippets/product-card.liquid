@@ -121,7 +121,18 @@
     </div>
     {%- if swatch_style != 'none' and color_option -%}
       <div class="product-card__swatches" aria-label="Available colors">
-        {%- for value in color_option.values limit:6 -%}<span class="swatch swatch--{{ swatch_style }}" style="background-color:{{ value | handle }}" title="{{ value }}" aria-label="{{ value }}"></span>{%- endfor -%}
+        {%- for value in color_option.values limit:6 -%}
+          {%- assign swatch_handle = value | handle -%}
+          {%- assign swatch_colour = value.swatch.color | default: swatch_handle -%}
+          {%- if value.swatch.color == blank -%}
+            {%- case swatch_handle -%}
+              {%- when 'blackmail' -%}{%- assign swatch_colour = '#111111' -%}
+              {%- when 'red-handed' -%}{%- assign swatch_colour = '#712d3b' -%}
+              {%- when 'blackmail-red-handed' -%}{%- assign swatch_colour = 'linear-gradient(135deg, #111111 50%, #712d3b 50%)' -%}
+            {%- endcase -%}
+          {%- endif -%}
+          <span class="swatch swatch--{{ swatch_style }}" style="background:{{ swatch_colour | escape }}" title="{{ value | escape }}" aria-label="{{ value | escape }}"></span>
+        {%- endfor -%}
         {%- if color_option.values.size > 6 -%}<span class="text-label" style="line-height:18px">+{{ color_option.values.size | minus: 6 }}</span>{%- endif -%}
       </div>
     {%- endif -%}
