@@ -13,7 +13,7 @@
   if atelier_menu == blank
     assign atelier_menu = linklists['main-menu']
   endif
-  assign logo_alt = section.settings.logo.alt | default: shop.name | escape
+  assign logo_alt = 'MELATO — Designer Fashion House wordmark'
   assign drawer_note_copy = section.settings.drawer_note | default: 'Designer apparel, edited with intention. Built in Ottawa. Worn anywhere.'
   if is_fr and drawer_note_copy == 'Designer apparel, edited with intention. Built in Ottawa. Worn anywhere.'
     assign drawer_note_copy = 'Prêt-à-porter de créateur, pensé avec intention. Conçu à Ottawa. Porté partout.'
@@ -257,7 +257,7 @@
   body.mxh-lock { overflow: hidden; }
 
   @media (max-width: 749px) {
-    #mxh-{{ section.id }} .mxh__bar { min-height: 70px; padding: 0 14px; gap: 8px; }
+    #mxh-{{ section.id }} .mxh__bar { min-height: 70px; padding: 0 14px; gap: 8px; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); }
     #mxh-{{ section.id }} .mxh__menu { min-width: 42px; width: 42px; height: 42px; padding: 0; }
     #mxh-{{ section.id }} .mxh__menu-text, #mxh-{{ section.id }} .mxh__search-btn, #mxh-{{ section.id }} .mxh__account { display: none !important; }
     #mxh-{{ section.id }} .mxh__logo-img { width: min(var(--mxh-logo-width), 138px) !important; max-width: 138px !important; max-height: 42px !important; }
