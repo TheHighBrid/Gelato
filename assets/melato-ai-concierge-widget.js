@@ -6,7 +6,7 @@
     site: 'https://melato.ca',
     supportEmail: 'support@melato.ca',
     orderEmail: 'orders@melato.ca',
-    greeting: 'Welcome to Melato. I can help with sizing, delivery, returns, product guidance, order support, and drop questions.',
+    greeting: 'Welcome to Melato. I can help with sizing, delivery, returns, product guidance, order support, and release questions.',
     quickReplies: ['Track my order', 'Help me choose a size', 'Delivery policy', 'Return policy', 'Recommend a product', 'Care instructions']
   };
 
@@ -24,7 +24,7 @@
     order: 'I cannot access live Shopify order data from this browser widget. For order-specific help, email orders@melato.ca with your order number and checkout email, or reply to your confirmation email.',
     fit: 'Melato pieces are silhouette-led. Track jackets usually read best true to size for a clean designer fit, or one size up for a relaxed styling effect. Flare and wide-leg pants should be chosen by waist first, then desired drape and stack.',
     care: 'Wash cold inside out, close zippers before washing, avoid bleach, hang dry when possible, and avoid direct heat over embroidery, appliqué, zipper areas, or printed artwork.',
-    brand: 'Melato is a design-led apparel brand built around premium silhouettes, cultural tension, limited-run energy, and pieces that feel intentional rather than disposable.',
+    brand: 'Melato is a design-led apparel brand built around premium silhouettes, cultural tension, design intent, and pieces that feel intentional rather than disposable.',
     products: 'Melato focuses on tracksuits, denim, outerwear, womenswear, bags, ties, suspenders, and accessories. Strong starting points are a full velour set, a signature track jacket, an Atlas bag, or a wide-leg denim piece.'
   };
 
@@ -83,6 +83,17 @@
   }
 
   function answer(message, options = {}) {
+    const normalized = normalize(message);
+    const french = options.locale?.startsWith('fr') || (typeof document !== 'undefined' && document.documentElement.lang.startsWith('fr'));
+    const damaged = /(damag(?:ed|e)|defective|broken|crushed|abime[es]?|endommage[es]?|defectueu[xs]|casse[es]?)/.test(normalized);
+    const jacket = /grands+prixv?e/.test(normalized) && /(jacket|veste|blouson)/.test(normalized);
+    if (damaged || jacket) {
+      const answer = damaged
+        ? (french ? 'Écrivez à support@melato.ca avec votre numéro de commande et des photos du colis et de l’article. Conservez l’emballage. MELATO examinera le dossier et communiquera avec le transporteur au besoin.' : 'Email MELATO Client Care at support@melato.ca with your order number and photos of the packaging and item. Keep the packaging. MELATO will review your case and contact the carrier if needed.')
+        : (french ? 'La fiche de la veste Grand Prixvé a déjà affiché des mesures du pantalon. Consultez la fiche corrigée ou écrivez à support@melato.ca si les données divergent.' : 'The Grand Prixvé Track Jacket listing previously showed pant measurements. Check the corrected jacket page or email support@melato.ca if you see conflicting specifications.');
+      const cta = { label: french ? 'Écrire au service à la clientèle' : 'Email client care', href: 'mailto:' + CONFIG.supportEmail };
+      return { intent: damaged ? 'damaged_delivery' : 'product_data_review', answer, cta, quickReplies: CONFIG.quickReplies };
+    }
     const intent = detectIntent(message);
     const matches = productMatch(message);
     let response = '';
@@ -108,7 +119,7 @@
       response = KNOWLEDGE.brand;
       cta = { label: 'Visit Melato', href: CONFIG.site };
     } else {
-      response = `I can help with Melato delivery, sizing, returns, order support, product guidance, care instructions, and drop questions.\n\nAsk me naturally, like: “what size should I get?” or “how do I return an item?”`;
+      response = `I can help with Melato delivery, sizing, returns, order support, product guidance, care instructions, and release questions.\n\nAsk me naturally, like: “what size should I get?” or “how do I return an item?”`;
     }
 
     return { intent, answer: response, cta, quickReplies: CONFIG.quickReplies };
@@ -292,7 +303,9 @@
         <form class="melato-ai-form"><input aria-label="Question for the Melato concierge" placeholder="Ask Melato..." autocomplete="off" maxlength="2000" /><button type="button" class="melato-ai-voice" aria-label="Voice input">🎙</button><button type="submit">Ask</button></form>
       </section>
       <button class="melato-ai-toggle" aria-controls="melato-ai-dialog" aria-expanded="false">Ask Melato</button>`;
-    document.body.appendChild(root);
+    const homeShell = document.querySelector('body.template-index .melato-home-clean__shell');
+    if (homeShell) homeShell.prepend(root);
+    else document.body.appendChild(root);
 
     const panel = root.querySelector('.melato-ai-panel');
     const toggle = root.querySelector('.melato-ai-toggle');
