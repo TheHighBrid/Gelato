@@ -20,7 +20,7 @@
   // ── Guards ───────────────────────────────────────────────────────────────
   var grid    = document.getElementById('melato-product-grid');
   var drawer  = document.getElementById('melato-filter-drawer');
-  var overlay = document.getElementById('drip-overlay');
+  var overlay = document.querySelector('[data-filter-overlay]') || document.getElementById('drip-overlay');
   if (!grid) return;
 
   // ── State ────────────────────────────────────────────────────────────────
@@ -274,9 +274,13 @@
   function openDrawer() {
     if (!drawer) return;
     lastFocused = document.activeElement;
+    drawer.removeAttribute('inert');
     drawer.classList.add('is-open');
     drawer.setAttribute('aria-hidden', 'false');
-    if (overlay) overlay.classList.add('is-visible');
+    if (overlay) {
+      overlay.classList.add('is-visible');
+      overlay.setAttribute('aria-hidden', 'false');
+    }
     document.body.style.overflow = 'hidden';
     var btn = qs('[data-filter-open]');
     if (btn) btn.setAttribute('aria-expanded', 'true');
@@ -291,7 +295,11 @@
     if (!drawer) return;
     drawer.classList.remove('is-open');
     drawer.setAttribute('aria-hidden', 'true');
-    if (overlay) overlay.classList.remove('is-visible');
+    drawer.setAttribute('inert', '');
+    if (overlay) {
+      overlay.classList.remove('is-visible');
+      overlay.setAttribute('aria-hidden', 'true');
+    }
     document.body.style.overflow = '';
     var btn = qs('[data-filter-open]');
     if (btn) btn.setAttribute('aria-expanded', 'false');

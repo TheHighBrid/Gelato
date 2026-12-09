@@ -24,6 +24,7 @@
         placeholder="{% if is_fr %}Rechercher des articles{% else %}Search products{% endif %}"
         autocomplete="off"
       >
+      <input type="hidden" name="type" value="product">
       <input type="hidden" name="options[prefix]" value="last">
       <button type="submit">{% if is_fr %}Rechercher{% else %}Search{% endif %}</button>
     </form>
@@ -42,7 +43,7 @@
           <div class="melato-search-page__grid">
             {%- for item in search.results -%}
               <article class="melato-search-card">
-                <a class="melato-search-card__media" href="{{ item.url }}">
+                <a class="melato-search-card__media" href="{{ item.url | escape }}">
                   {%- if item.object_type == 'product' and item.featured_media -%}
                     {{
                       item.featured_media
@@ -55,15 +56,15 @@
                     }}
                   {%- else -%}
                     <div class="melato-search-card__placeholder">
-                      {{ item.object_type | capitalize }}
+                      {{ item.object_type | capitalize | escape }}
                     </div>
                   {%- endif -%}
                 </a>
 
                 <div class="melato-search-card__content">
-                  <p class="melato-search-card__type">{% if is_fr and item.object_type == 'product' %}Article{% else %}{{ item.object_type | capitalize }}{% endif %}</p>
+                  <p class="melato-search-card__type">{% if is_fr and item.object_type == 'product' %}Article{% else %}{{ item.object_type | capitalize | escape }}{% endif %}</p>
                   <h2>
-                    <a href="{{ item.url }}">{{ item.title }}</a>
+                    <a href="{{ item.url | escape }}">{{ item.title | escape }}</a>
                   </h2>
 
                   {%- if item.object_type == 'product' -%}
@@ -80,9 +81,11 @@
             <h2 class="melato-search-empty-recovery__heading">{% if is_fr %}Explorer Melato{% else %}Explore Melato{% endif %}</h2>
             <p class="melato-search-empty-recovery__subheading">{% if is_fr %}Découvrez nos dernières collections et silhouettes phares :{% else %}Discover our latest collections and signature silhouettes:{% endif %}</p>
             <div class="melato-search-empty-recovery__links">
+              <a href="{% render 'melato-localized-url', url: '/collections/ovum-before-the-world' %}" class="melato-search-empty-recovery__link">{% render 'melato-navigation-label', title: 'OVUM Chapter I' %}</a>
               <a href="{% render 'melato-localized-url', url: '/collections/new-arrivals' %}" class="melato-search-empty-recovery__link">{% render 'melato-navigation-label', title: 'New Arrivals' %}</a>
               <a href="{% render 'melato-localized-url', url: '/collections/tracksuits' %}" class="melato-search-empty-recovery__link">{% render 'melato-navigation-label', title: 'Tracksuits' %}</a>
               <a href="{% render 'melato-localized-url', url: '/collections/accessories' %}" class="melato-search-empty-recovery__link">{% render 'melato-navigation-label', title: 'Accessories' %}</a>
+              <a href="{% render 'melato-localized-url', url: '/pages/living-lookbook' %}" class="melato-search-empty-recovery__link">{% render 'melato-navigation-label', title: 'Living Lookbook' %}</a>
               <a href="{% render 'melato-localized-url', url: '/collections/fragrance' %}" class="melato-search-empty-recovery__link">{% render 'melato-navigation-label', title: 'Fragrance' %}</a>
               <a href="{{ routes.all_products_collection_url }}" class="melato-search-empty-recovery__link">{% render 'melato-navigation-label', title: 'All Products' %}</a>
             </div>

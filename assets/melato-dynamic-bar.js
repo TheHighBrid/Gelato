@@ -24,8 +24,8 @@
     'skirts':       { bg: '#1a0e08', text: '#f5ddc8', accent: '#c87840', micro: '#b06830', badge: 'SKIRTS' },
     'new-arrivals': { bg: '#1a1400', text: '#ffe566', accent: '#ffd700', micro: '#d4b200', badge: 'NEW DROP' },
     'tracksuits':   { bg: '#0f1a0f', text: '#c8f0c8', accent: '#50c050', micro: '#3da83d', badge: 'TRACKSUITS' },
-    'all':          { bg: '#0a0a0a', text: '#ffd9a5', accent: '#ff8f6c', micro: '#e07850', badge: 'ALL' },
-    'default':      { bg: '#0a0a0a', text: '#ffd9a5', accent: '#ff8f6c', micro: '#e07850', badge: 'MELATO' }
+    'all':          { bg: '#0a0a0a', text: '#D8C7A7', accent: '#D8C7A7', micro: '#C4A882', badge: 'ALL' },
+    'default':      { bg: '#0a0a0a', text: '#D8C7A7', accent: '#D8C7A7', micro: '#C4A882', badge: 'MELATO' }
   };
 
   const BAR_SELECTOR = '.melato-marquee, .melato-announcement-bar, [data-announcement-bar], .announcement-bar__wrapper, .announcement-bar';

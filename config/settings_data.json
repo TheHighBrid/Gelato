@@ -10,10 +10,10 @@
 {
   "current": {
     "color_background": "#000000",
-    "color_text": "#ffd9a5",
+    "color_text": "#F1EDE4",
     "color_muted": "#949494",
-    "color_accent": "#ff8f6c",
-    "color_accent_hover": "#ff4c0a",
+    "color_accent": "#D8C7A7",
+    "color_accent_hover": "#F1EDE4",
     "color_surface": "#1A1A1A",
     "color_border": "#454545",
     "color_error": "#8a0707",
@@ -25,7 +25,7 @@
     "favicon": "shopify://shop_images/Melato-logo-Favicon.png",
     "share_image": "shopify://shop_images/1778940554608_4.png",
     "header_bg": "#080808",
-    "header_text_color": "#ffcf8d",
+    "header_text_color": "#D8C7A7",
     "sticky_header": true,
     "header_transparent": true,
     "container_width": 1400,
@@ -82,7 +82,7 @@
           "show_account": true,
           "bg_color": "#0a0a0a",
           "text_color": "#a6885d",
-          "accent_color": "#ffc371"
+          "accent_color": "#D8C7A7"
         }
       },
       "melato-footer": {

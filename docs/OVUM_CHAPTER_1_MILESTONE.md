@@ -225,3 +225,18 @@ The repository had six pre-existing test failures before this milestone. They we
 - The homepage quick add uses a native variant select rather than a size-chip matrix. This preserves no-JavaScript add-to-cart and keeps the existing cart drawer contract. A chip matrix can be added later without changing the form transport.
 - The campaign section is designed for OVUM Chapter I. Future chapters should reuse the section with new copy, blocks and collection, not fork the code.
 - A production Shopify preview should re-check real inventory, localisation, filter availability and payment-sheet behaviour before publish.
+
+---
+
+## 10. Milestone 2 continuation
+
+Milestone 2 (navigation and product discovery) builds on this path without changing the campaign
+template contract. See `docs/MILESTONE_2_NAVIGATION_DISCOVERY.md`.
+
+The Milestone 1 follow-up on the reported orange element is resolved: the orange came from the
+legacy "neon → burnt orange" sweep bundled into `assets/melato-core.css`
+(`[class*="quick-add"]`, `[class*="announcement"]`, `button[name="add"]`, `:focus-visible`,
+`[aria-current="page"]`), the `#ffc371` header accent setting, the `--cts-accent:#c04a10` default in
+`sections/complete-the-set.liquid` and the peach/salmon announcement scheme — not from the OVUM
+stylesheet. Those values now resolve to the Melato palette (oxblood `#6B1D27`, champagne `#D8C7A7`,
+paper `#F1EDE4`, ink `#141210`).

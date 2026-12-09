@@ -84,6 +84,29 @@
     return (clone.textContent || '').replace(/\s+/g, ' ').trim();
   }
 
+  function collectDesktopLinks(header) {
+    var primary = Array.from(header.querySelectorAll('.mxh__drawer .mxh__nav-item > .mxh__nav-link, .mxh__drawer .mxh__nav > .mxh__nav-link'))
+      .filter(function (link) { return link.getAttribute('href'); })
+      .filter(function (link) { return !/\/collections\/sunglasses$/i.test(normalizeHref(link.getAttribute('href'))); })
+      .slice(0, 5)
+      .map(function (source) {
+        return { href: normalizeHref(source.getAttribute('href')), label: cleanNavLabel(source), source: source };
+      });
+
+    var discovery = Array.from(header.querySelectorAll('[data-mxh-discovery] a[href]')).map(function (source) {
+      return { href: normalizeHref(source.getAttribute('href')), label: (source.textContent || '').replace(/\s+/g, ' ').trim(), source: source };
+    });
+
+    var seen = {};
+    return primary.concat(discovery).filter(function (item) {
+      if (!item.href) return false;
+      var key = item.href.split('?')[0].replace(/\/+$/, '') || '/';
+      if (seen[key]) return false;
+      seen[key] = true;
+      return true;
+    }).slice(0, 8);
+  }
+
   function ensureDesktopNav(root) {
     var scope = root && root.querySelectorAll ? root : document;
     ensureStyles();
@@ -93,21 +116,20 @@
       var menu = header.querySelector('[data-mxh-menu]');
       if (!left || !menu) return;
 
-      var links = Array.from(header.querySelectorAll('.mxh__drawer .mxh__nav-item > .mxh__nav-link, .mxh__drawer .mxh__nav > .mxh__nav-link'))
-        .filter(function (link) { return link.getAttribute('href'); })
-        .filter(function (link) { return !/\/collections\/sunglasses$/i.test(normalizeHref(link.getAttribute('href'))); })
-        .slice(0, 6);
+      var links = collectDesktopLinks(header);
       if (!links.length) return;
 
       var nav = document.createElement('nav');
       nav.className = 'mxh__desktop-nav';
       nav.setAttribute('aria-label', document.documentElement.lang && document.documentElement.lang.toLowerCase().indexOf('fr') === 0 ? 'Navigation principale' : 'Primary navigation');
 
-      links.forEach(function (source) {
+      links.forEach(function (item) {
         var link = document.createElement('a');
-        link.href = normalizeHref(source.getAttribute('href'));
-        link.textContent = cleanNavLabel(source);
-        if (source.classList.contains('is-active')) link.setAttribute('aria-current', 'page');
+        link.href = item.href;
+        link.textContent = item.label;
+        if (item.source.classList.contains('is-active') || normalizeHref(window.location.pathname) === item.href.split('?')[0]) {
+          link.setAttribute('aria-current', 'page');
+        }
         nav.appendChild(link);
       });
 

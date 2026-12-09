@@ -694,10 +694,20 @@
 
 /* ── NEW BRAND TOKENS ──────────────────────────────────────── */
 :root {
-  /* Primary - burnt orange (sampled from the Melato logo) */
-  --m-orange:        #C04A10;
-  --m-orange-hover:  #D8560F;
-  --m-orange-light:  #E07030;
+  /* Primary - oxblood (Melato palette accent for surfaces) */
+  --m-oxblood:       #6B1D27;
+  --m-oxblood-hover: #8A2530;
+  --m-oxblood-light: #A0313D;
+  /* Champagne is the only accent that may sit as text on dark grounds */
+  --m-accent-text:   #D8C7A7;
+  --m-champagne:     #D8C7A7;
+  --m-paper:         #F1EDE4;
+  --m-ink:           #141210;
+
+  /* Legacy alias names retained for existing declarations */
+  --m-orange:        #6B1D27;
+  --m-orange-hover:  #8A2530;
+  --m-orange-light:  #A0313D;
 
   /* Secondary - dark brown */
   --m-brown-dark:    #3D1A06;
@@ -720,18 +730,18 @@
   --m-white:         #f0f0f0;
 
   /* Override the old neon token everywhere */
-  --m-neon:          #C04A10;
-  --m-accent:        #C04A10;
+  --m-neon:          #6B1D27;
+  --m-accent:        #6B1D27;
 }
 
-/* ── GLOBAL NEON → ORANGE SWEEP ────────────────────────────── */
+/* ── GLOBAL NEON → OXBLOOD SWEEP ───────────────────────────── */
 
 /* Any element using the old neon green as background */
 [style*="#8fff00"],
 [style*="#8FFF00"],
 [style*="chartreuse"],
 [style*="lime"] {
-  background-color: #C04A10 !important;
+  background-color: var(--m-orange) !important;
   color: #fff !important;
 }
 
@@ -740,7 +750,7 @@
 .announcement-bar__message,
 .shopify-section--announcement-bar,
 [class*="announcement"] {
-  background-color: #C04A10 !important;
+  background-color: var(--m-oxblood) !important;
   color: #fff !important;
 }
 
@@ -757,7 +767,7 @@
 }
 
 .melato-marquee__divider {
-  color: var(--m-orange) !important;
+  color: var(--m-accent-text) !important;
 }
 
 .melato-marquee__item {
@@ -769,9 +779,9 @@
 .button--primary,
 [class*="btn-primary"],
 .shopify-payment-button__button--unbranded,
-button[name="add"],
-input[name="add"],
-.product-form__submit,
+button[name="add"]:not(.ovum-quick-add__button):not(.pdp-atc):not([data-pdp-sticky-button]),
+input[name="add"]:not(.ovum-quick-add__button):not(.pdp-atc),
+.product-form__submit:not(.pdp-atc),
 .m-satc__btn,
 .m-dropsignup__btn,
 #satc-btn {
@@ -782,8 +792,8 @@ input[name="add"],
 
 .btn--primary:hover,
 .button--primary:hover,
-button[name="add"]:hover,
-.product-form__submit:hover,
+button[name="add"]:not(.ovum-quick-add__button):not(.pdp-atc):not([data-pdp-sticky-button]):hover,
+.product-form__submit:not(.pdp-atc):hover,
 .m-satc__btn:hover,
 .m-dropsignup__btn:hover,
 #satc-btn:hover {
@@ -840,7 +850,7 @@ a[class*="accent"],
 }
 
 .m-dropsignup__eyebrow {
-  color: var(--m-orange) !important;
+  color: var(--m-accent-text) !important;
 }
 
 .m-dropsignup__field-group:focus-within {
@@ -869,6 +879,16 @@ a[class*="accent"],
   outline-color: var(--m-orange) !important;
 }
 
+/* Campaign and PDP surfaces keep their own focus ink. */
+.ovum-campaign :focus-visible,
+.ovum-pdp-context :focus-visible {
+  outline-color: var(--ovum-ink, #141210) !important;
+}
+
+.melato-pdp-rebuild :focus-visible {
+  outline-color: var(--pdp-text, #141210) !important;
+}
+
 /* ── PROGRESS BARS / SLIDERS ─────────────────────────────────── */
 progress::-webkit-progress-value,
 input[type="range"]::-webkit-slider-thumb {
@@ -883,12 +903,12 @@ input[type="range"]::-webkit-slider-thumb {
 
 [class*="countdown__separator"],
 [class*="timer__colon"] {
-  color: var(--m-orange) !important;
+  color: var(--m-accent-text) !important;
 }
 
 /* ── MARQUEE SECTION CUSTOMIZER COLOURS ──────────────────────── */
 #melato-marquee-section {
-  --marquee-accent: var(--m-orange);
+  --marquee-accent: var(--m-accent-text);
 }
 
 /* ── COMPLETE THE SET SECTION ACCENTS ────────────────────────── */
@@ -905,12 +925,12 @@ input[type="range"]::-webkit-slider-thumb {
 
 .m-cts__heading-accent,
 .m-cts__label {
-  color: var(--m-orange) !important;
+  color: var(--m-accent-text) !important;
 }
 
 /* ── TAG-BASED RECOMMENDATIONS ───────────────────────────────── */
 .m-recs__heading-accent {
-  color: var(--m-orange) !important;
+  color: var(--m-accent-text) !important;
 }
 
 .m-recs__card:hover {
@@ -924,10 +944,12 @@ input[type="range"]::-webkit-slider-thumb {
   color: var(--m-beige-dim) !important;
 }
 
-/* ── QUICK VIEW BUTTON ────────────────────────────────────────── */
+/* ── QUICK VIEW / QUICK ADD BUTTON ───────────────────────────── */
+/* Explicit selectors only: class-substring matching previously recoloured
+   the OVUM campaign quick-add form (`.ovum-quick-add__*`) burnt orange. */
 .quick-add__submit,
-[class*="quick-view"],
-[class*="quick-add"] {
+.quick-add-btn,
+[class*="quick-view"] .quick-add__submit {
   background: var(--m-orange) !important;
   color: #fff !important;
 }
@@ -945,6 +967,15 @@ input[type="range"]::-webkit-slider-thumb {
   background: var(--m-orange) !important;
   color: #fff !important;
   border-color: var(--m-orange) !important;
+}
+
+/* Navigation marks the current page with a rule, never a filled block. */
+.mx-collection-tabs a[aria-current="page"],
+.mxh__desktop-nav a[aria-current="page"],
+.mxh__nav-link[aria-current="page"] {
+  background: transparent !important;
+  color: inherit !important;
+  border-color: transparent !important;
 }
 
 /* ── SCROLLBAR (webkit) ──────────────────────────────────────── */

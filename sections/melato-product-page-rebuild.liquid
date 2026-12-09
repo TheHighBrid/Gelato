@@ -315,6 +315,31 @@
   data-foreground="{{ fg_seed | escape }}"
   data-surface="{{ section.settings.surface | escape }}"
 >
+  {%- liquid
+    assign crumb_collection = collection
+    if crumb_collection == blank
+      assign crumb_collection = product.collections.first
+    endif
+    assign crumb_back_url = crumb_collection.url | default: routes.all_products_collection_url
+  -%}
+  <nav class="pdp-crumb" aria-label="{% if request.locale.iso_code == 'fr' %}Fil d’Ariane{% else %}Breadcrumb{% endif %}">
+    <div class="pdp-crumb__inner">
+      <a class="pdp-crumb__back" href="{{ crumb_back_url | escape }}" data-pdp-back-to-results>
+        <span aria-hidden="true">←</span>
+        <span>{% if request.locale.iso_code == 'fr' %}Retour aux résultats{% else %}Back to results{% endif %}</span>
+      </a>
+      <span class="pdp-crumb__trail">
+        <a href="{{ routes.root_url }}">{% if request.locale.iso_code == 'fr' %}Accueil{% else %}Home{% endif %}</a>
+        {%- if crumb_collection != blank -%}
+          <span aria-hidden="true">/</span>
+          <a href="{{ crumb_collection.url | escape }}">{{ crumb_collection.title | escape }}</a>
+        {%- endif -%}
+        <span aria-hidden="true">/</span>
+        <span class="pdp-crumb__current" aria-current="page">{{ product.title | escape }}</span>
+      </span>
+    </div>
+  </nav>
+
   <div class="pdp-shell">
     <div class="pdp-hero">
       <div class="pdp-gallery" aria-label="{{ product.title | escape }} product gallery">
@@ -601,6 +626,18 @@
   var variants=[];
   try{variants=JSON.parse(document.getElementById('PDPVariants-{{ section.id }}').textContent||'[]')}catch(error){}
 
+  // Return visitors from a collection/search listing to their exact results.
+  var backToResults=section.querySelector('[data-pdp-back-to-results]');
+  if(backToResults&&document.referrer){
+    try{
+      var referrer=new URL(document.referrer);
+      var isListing=/\/collections(\/|$)/.test(referrer.pathname)||/\/search(\/?$)/.test(referrer.pathname);
+      if(referrer.origin===window.location.origin&&isListing&&referrer.pathname!==window.location.pathname){
+        backToResults.setAttribute('href',referrer.pathname+referrer.search);
+      }
+    }catch(error){}
+  }
+
   section.querySelectorAll('[data-pdp-thumb]').forEach(function(button){
     button.addEventListener('click',function(){
       section.querySelectorAll('[data-pdp-thumb]').forEach(function(item){item.classList.remove('is-active')});
@@ -677,6 +714,14 @@
 #MelatoPDP-{{ section.id }}{background:var(--pdp-bg);color:var(--pdp-text);padding:var(--space-module) 0 var(--space-section)}
 #MelatoPDP-{{ section.id }} *{box-sizing:border-box}
 #MelatoPDP-{{ section.id }} .pdp-shell{width:min(1440px,calc(100% - 32px));margin:auto}
+#MelatoPDP-{{ section.id }} .pdp-crumb{padding:22px 0 6px}
+#MelatoPDP-{{ section.id }} .pdp-crumb__inner{display:flex;align-items:center;justify-content:space-between;gap:18px;width:min(1440px,calc(100% - 32px));margin:auto;font-family:var(--font-commerce,Arial,sans-serif);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--pdp-muted)}
+#MelatoPDP-{{ section.id }} .pdp-crumb a{color:inherit;text-decoration:none;border-bottom:1px solid transparent;transition:border-color .2s ease,color .2s ease}
+#MelatoPDP-{{ section.id }} .pdp-crumb a:hover,#MelatoPDP-{{ section.id }} .pdp-crumb a:focus-visible{color:var(--pdp-text);border-color:currentColor}
+#MelatoPDP-{{ section.id }} .pdp-crumb__back{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-weight:600;color:var(--pdp-text)}
+#MelatoPDP-{{ section.id }} .pdp-crumb__trail{display:inline-flex;align-items:center;gap:8px;min-width:0;max-width:60%}
+#MelatoPDP-{{ section.id }} .pdp-crumb__trail > span[aria-hidden]{opacity:.45}
+#MelatoPDP-{{ section.id }} .pdp-crumb__current{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--pdp-text);letter-spacing:.06em;text-transform:none;font-size:12px}
 #MelatoPDP-{{ section.id }} .pdp-hero{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(360px,.92fr);gap:28px;align-items:start}
 #MelatoPDP-{{ section.id }} .pdp-main-media,#MelatoPDP-{{ section.id }} .pdp-buybox,#MelatoPDP-{{ section.id }} .pdp-panel,#MelatoPDP-{{ section.id }} .pdp-spec,#MelatoPDP-{{ section.id }} .pdp-set-card{background:var(--pdp-surface);border:1px solid var(--border-subtle);border-radius:0;box-shadow:none}
 #MelatoPDP-{{ section.id }} .pdp-main-media{overflow:hidden;padding:12px}
@@ -748,7 +793,7 @@
 #MelatoPDP-{{ section.id }} .pdp-sticky-atc button{min-height:46px;padding:0 18px}
 html .melato-product-header-tint{background:color-mix(in srgb,var(--surface-page) 90%,var(--melato-pdp-header-tint,var(--surface-page)) 10%)!important;transition:background-color .8s ease,border-color .8s ease!important;border-bottom-color:color-mix(in srgb,var(--melato-pdp-header-tint,#fff) 24%,transparent)!important;backdrop-filter:blur(14px)}
 @media(max-width:1000px){#MelatoPDP-{{ section.id }} .pdp-hero{grid-template-columns:1fr}#MelatoPDP-{{ section.id }} .pdp-buybox{position:static}#MelatoPDP-{{ section.id }} .pdp-spec-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:749px){#MelatoPDP-{{ section.id }}{padding-top:18px;padding-bottom:84px}#MelatoPDP-{{ section.id }} .pdp-shell{width:min(100% - 24px,1440px)}#MelatoPDP-{{ section.id }} .pdp-buybox,#MelatoPDP-{{ section.id }} .pdp-panel{padding:20px;border-radius:22px}#MelatoPDP-{{ section.id }} .pdp-title{font-size:38px}#MelatoPDP-{{ section.id }} .pdp-spec-grid,#MelatoPDP-{{ section.id }} .pdp-set-grid{grid-template-columns:1fr}#MelatoPDP-{{ section.id }} .pdp-thumbs{grid-template-columns:repeat(4,minmax(0,1fr))}#MelatoPDP-{{ section.id }} .pdp-sticky-atc.is-visible{display:flex}}
+@media(max-width:749px){#MelatoPDP-{{ section.id }}{padding-top:18px;padding-bottom:84px}#MelatoPDP-{{ section.id }} .pdp-crumb{padding-top:14px}#MelatoPDP-{{ section.id }} .pdp-crumb__inner{width:min(100% - 24px,1440px)}#MelatoPDP-{{ section.id }} .pdp-crumb__current{display:none}#MelatoPDP-{{ section.id }} .pdp-crumb__trail{font-size:10px}#MelatoPDP-{{ section.id }} .pdp-shell{width:min(100% - 24px,1440px)}#MelatoPDP-{{ section.id }} .pdp-buybox,#MelatoPDP-{{ section.id }} .pdp-panel{padding:20px;border-radius:22px}#MelatoPDP-{{ section.id }} .pdp-title{font-size:38px}#MelatoPDP-{{ section.id }} .pdp-spec-grid,#MelatoPDP-{{ section.id }} .pdp-set-grid{grid-template-columns:1fr}#MelatoPDP-{{ section.id }} .pdp-thumbs{grid-template-columns:repeat(4,minmax(0,1fr))}#MelatoPDP-{{ section.id }} .pdp-sticky-atc.is-visible{display:flex}}
 @media(prefers-reduced-motion:reduce){#MelatoPDP-{{ section.id }} .melato-pdp-bible-section-title,html .melato-product-header-tint{transition:none!important}}
 #MelatoPDP-{{ section.id }} .pdp-buybox{border:0;box-shadow:none;padding:28px 0;background:transparent}
 </style>

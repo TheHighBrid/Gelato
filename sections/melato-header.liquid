@@ -18,6 +18,15 @@
   if is_fr and drawer_note_copy == 'Designer apparel, edited with intention. Built in Ottawa. Worn anywhere.'
     assign drawer_note_copy = 'Prêt-à-porter de créateur, pensé avec intention. Conçu à Ottawa. Porté partout.'
   endif
+  comment
+    Palette guard: live theme settings still carry the retired orange drawer accent.
+    The established Melato palette (champagne #D8C7A7) is canonical.
+  endcomment
+  assign mxh_accent_color = section.settings.accent_color | default: '#D8C7A7'
+  assign mxh_accent_key = mxh_accent_color | downcase
+  if mxh_accent_key == '#ffc371' or mxh_accent_key == '#ff8f6c' or mxh_accent_key == '#ffcf8d' or mxh_accent_key == '#ffd9a5' or mxh_accent_key == '#ff4c0a' or mxh_accent_key == '#c04a10'
+    assign mxh_accent_color = '#D8C7A7'
+  endif
 %}
 
 <header id="mxh-{{ section.id }}" class="mxh" role="banner" data-mxh>
@@ -46,7 +55,10 @@
     </div>
 
     <div class="mxh__right" aria-label="{% if is_fr %}Outils d’en-tête{% else %}Header tools{% endif %}">
-      <button class="mxh__text-btn mxh__search-btn" type="button" aria-label="{% if is_fr %}Ouvrir la recherche{% else %}Open search{% endif %}" aria-expanded="false" aria-controls="mxh-search-{{ section.id }}" data-mxh-search-open>{{ 'search.submit' | t }}</button>
+      <button class="mxh__text-btn mxh__search-btn" type="button" aria-label="{% if is_fr %}Ouvrir la recherche{% else %}Open search{% endif %}" aria-expanded="false" aria-controls="mxh-search-{{ section.id }}" data-mxh-search-open>
+        {% render 'melato-icon-search' %}
+        <span class="mxh__search-label">{{ 'search.submit' | t }}</span>
+      </button>
       {% if shop.customer_accounts_enabled and section.settings.show_account %}
         <a class="mxh__text-btn mxh__account" href="{% if customer %}{{ routes.account_url | replace: '&amp;', '&' | escape }}{% else %}{{ routes.account_login_url | replace: '&amp;', '&' | escape }}{% endif %}">{{ 'melato_ui.account' | t }}</a>
       {% endif %}
@@ -67,6 +79,23 @@
           <span></span><span></span>
         </button>
       </div>
+
+      <nav class="mxh__discover" data-mxh-discovery aria-label="{% if is_fr %}Découvrir Melato{% else %}Discover Melato{% endif %}">
+        <div class="mxh__discover-col">
+          <p class="mxh__discover-label">{% if is_fr %}Campagne{% else %}Campaign{% endif %}</p>
+          <a href="{% render 'melato-localized-url', url: '/collections/ovum-before-the-world' %}">{% render 'melato-navigation-label', title: 'OVUM Chapter I' %}</a>
+        </div>
+        <div class="mxh__discover-col">
+          <p class="mxh__discover-label">{% if is_fr %}Boutique{% else %}Shop{% endif %}</p>
+          <a href="{% render 'melato-localized-url', url: '/collections/jackets' %}">{% render 'melato-navigation-label', title: 'Jackets' %}</a>
+          <a href="{% render 'melato-localized-url', url: '/collections/pants' %}">{% render 'melato-navigation-label', title: 'Pants' %}</a>
+          <a href="{% render 'melato-localized-url', url: '/collections/tracksuits' %}">{% render 'melato-navigation-label', title: 'Tracksuits' %}</a>
+        </div>
+        <div class="mxh__discover-col">
+          <p class="mxh__discover-label">{% if is_fr %}Éditorial{% else %}Editorial{% endif %}</p>
+          <a href="{% render 'melato-localized-url', url: '/pages/living-lookbook' %}">{% render 'melato-navigation-label', title: 'Living Lookbook' %}</a>
+        </div>
+      </nav>
 
       <div class="mxh__drawer-grid">
         <div class="mxh__drawer-note">
@@ -93,8 +122,12 @@
             {% endfor %}
           {% else %}
             <a class="mxh__nav-link" href="{{ routes.root_url }}"><span>01</span>{% if is_fr %}Accueil{% else %}Home{% endif %}</a>
-            <a class="mxh__nav-link" href="{{ routes.all_products_collection_url }}"><span>02</span>{{ 'melato_ui.collection' | t }}</a>
-            <a class="mxh__nav-link" href="{{ routes.search_url }}"><span>03</span>{{ 'search.submit' | t }}</a>
+            <a class="mxh__nav-link" href="{% render 'melato-localized-url', url: '/collections/ovum-before-the-world' %}"><span>02</span>{% render 'melato-navigation-label', title: 'OVUM Chapter I' %}</a>
+            <a class="mxh__nav-link" href="{% render 'melato-localized-url', url: '/collections/jackets' %}"><span>03</span>{% render 'melato-navigation-label', title: 'Jackets' %}</a>
+            <a class="mxh__nav-link" href="{% render 'melato-localized-url', url: '/collections/pants' %}"><span>04</span>{% render 'melato-navigation-label', title: 'Pants' %}</a>
+            <a class="mxh__nav-link" href="{% render 'melato-localized-url', url: '/collections/tracksuits' %}"><span>05</span>{% render 'melato-navigation-label', title: 'Tracksuits' %}</a>
+            <a class="mxh__nav-link" href="{% render 'melato-localized-url', url: '/pages/living-lookbook' %}"><span>06</span>{% render 'melato-navigation-label', title: 'Living Lookbook' %}</a>
+            <a class="mxh__nav-link" href="{{ routes.all_products_collection_url }}"><span>07</span>{% render 'melato-navigation-label', title: 'All Products' %}</a>
           {% endif %}
         </nav>
       </div>
@@ -128,7 +161,7 @@
     --mxh-muted: color-mix(in srgb, var(--mxh-text) 62%, transparent);
     --mxh-line: color-mix(in srgb, var(--mxh-text) 13%, transparent);
     --mxh-panel: var(--surface-page);
-    --mxh-accent: {{ section.settings.accent_color | default: '#D8C7A7' }};
+    --mxh-accent: {{ mxh_accent_color }};
     --mxh-logo-width: {{ section.settings.logo_width | default: 188 }}px;
     position: sticky;
     top: 0;
@@ -227,9 +260,34 @@
   #mxh-{{ section.id }} .mxh__search.is-open { opacity: 1; pointer-events: auto; }
   #mxh-{{ section.id }} .mxh__drawer[hidden], #mxh-{{ section.id }} .mxh__search[hidden] { display: none !important; }
 
-  #mxh-{{ section.id }} .mxh__drawer-inner { min-height: 100svh; padding: clamp(20px, 4vw, 58px); display: grid; grid-template-rows: auto 1fr auto; gap: 32px; }
+  #mxh-{{ section.id }} .mxh__drawer-inner { min-height: 100svh; padding: clamp(20px, 4vw, 58px); display: grid; grid-template-rows: auto auto 1fr auto; gap: 32px; }
   #mxh-{{ section.id }} .mxh__drawer-top, #mxh-{{ section.id }} .mxh__drawer-bottom { display: flex; align-items: center; justify-content: space-between; gap: 18px; }
   #mxh-{{ section.id }} .mxh__drawer-kicker, #mxh-{{ section.id }} .mxh__search-kicker { color: var(--mxh-muted); text-transform: uppercase; letter-spacing: .18em; font-size: 11px; margin: 0; }
+
+  #mxh-{{ section.id }} .mxh__search-btn .melato-icon { width: 18px; height: 18px; flex: none; }
+  #mxh-{{ section.id }} .mxh__discover {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(18px, 3vw, 48px);
+    padding: clamp(18px, 2.5vw, 28px) 0;
+    border-top: 1px solid var(--mxh-line);
+    border-bottom: 1px solid var(--mxh-line);
+  }
+  #mxh-{{ section.id }} .mxh__discover-label { margin: 0 0 10px; color: var(--mxh-muted); text-transform: uppercase; letter-spacing: .18em; font-size: 10px; }
+  #mxh-{{ section.id }} .mxh__discover-col { display: grid; align-content: start; gap: 7px; }
+  #mxh-{{ section.id }} .mxh__discover-col a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 28px;
+    width: fit-content;
+    border-bottom: 1px solid transparent;
+    font-size: 12px;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    transition: border-color .2s ease, color .2s ease;
+  }
+  #mxh-{{ section.id }} .mxh__discover-col a:hover,
+  #mxh-{{ section.id }} .mxh__discover-col a:focus-visible { color: var(--text-primary); border-color: currentColor; }
   #mxh-{{ section.id }} .mxh__close { width: 46px; height: 46px; border: 1px solid var(--mxh-line); border-radius: 999px; background: transparent; position: relative; cursor: pointer; }
   #mxh-{{ section.id }} .mxh__close span { position: absolute; left: 50%; top: 50%; width: 18px; height: 1px; background: currentColor; transform-origin: center; }
   #mxh-{{ section.id }} .mxh__close span:first-child { transform: translate(-50%,-50%) rotate(45deg); }
@@ -259,7 +317,12 @@
   @media (max-width: 749px) {
     #mxh-{{ section.id }} .mxh__bar { min-height: 70px; padding: 0 14px; gap: 8px; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); }
     #mxh-{{ section.id }} .mxh__menu { min-width: 42px; width: 42px; height: 42px; padding: 0; }
-    #mxh-{{ section.id }} .mxh__menu-text, #mxh-{{ section.id }} .mxh__search-btn, #mxh-{{ section.id }} .mxh__account { display: none !important; }
+    #mxh-{{ section.id }} .mxh__menu-text, #mxh-{{ section.id }} .mxh__account { display: none !important; }
+    #mxh-{{ section.id }} .mxh__search-btn { min-width: 44px; width: 44px; height: 44px; min-height: 44px; padding: 0; }
+    #mxh-{{ section.id }} .mxh__search-btn .mxh__search-label { display: none !important; }
+    #mxh-{{ section.id }} .mxh__search-btn .melato-icon { width: 20px; height: 20px; }
+    #mxh-{{ section.id }} .mxh__discover { grid-template-columns: 1fr 1fr; gap: 16px; padding: 16px 0; }
+    #mxh-{{ section.id }} .mxh__discover-col:first-child { grid-column: 1 / -1; }
     #mxh-{{ section.id }} .mxh__logo-img { width: min(var(--mxh-logo-width), 138px) !important; max-width: 138px !important; max-height: 42px !important; }
     #mxh-{{ section.id }} .mxh__bag { min-height: 42px; padding: 0 12px; font-size: 10px; }
     #mxh-{{ section.id }} .mxh__drawer-grid { grid-template-columns: 1fr; align-items: start; }
@@ -317,7 +380,7 @@
   min-height: 100svh !important;
   padding: clamp(28px, 4vw, 58px) 0 !important;
   display: grid !important;
-  grid-template-rows: auto 1fr auto !important;
+  grid-template-rows: auto auto 1fr auto !important;
   gap: clamp(32px, 5vw, 64px) !important;
 }
 
