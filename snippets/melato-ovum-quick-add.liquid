@@ -1,0 +1,84 @@
+{% comment %}
+  OVUM / campaign quick add.
+  Renders a native Shopify product form so the existing Melato cart drawer can
+  submit the selected variant without a second add-to-cart implementation.
+  Parameters: product, number, eyebrow, note, form_id
+{% endcomment %}
+{%- liquid
+  assign quick_product = product
+  assign quick_variant = quick_product.selected_or_first_available_variant
+  assign quick_image = quick_product.featured_image
+  assign quick_compare = quick_variant.compare_at_price
+-%}
+{%- if quick_product != blank -%}
+<article
+  class="ovum-product"
+  data-ovum-quick-add
+  data-ovum-product-id="{{ quick_product.id }}"
+  data-ovum-product-handle="{{ quick_product.handle | escape }}"
+>
+  <a class="ovum-product__media" href="{{ quick_product.url | escape }}" aria-label="{{ quick_product.title | escape }}">
+    {%- if quick_image != blank -%}
+      <img
+        class="ovum-product__image"
+        data-ovum-image
+        src="{{ quick_image | image_url: width: 900 }}"
+        srcset="{{ quick_image | image_url: width: 400 }} 400w, {{ quick_image | image_url: width: 600 }} 600w, {{ quick_image | image_url: width: 800 }} 800w, {{ quick_image | image_url: width: 900 }} 900w"
+        sizes="(min-width: 1024px) 24vw, (min-width: 750px) 48vw, 78vw"
+        width="900"
+        height="{{ 900 | divided_by: quick_image.aspect_ratio | round }}"
+        loading="lazy"
+        decoding="async"
+        alt="{{ quick_image.alt | default: quick_product.title | escape }}"
+      >
+    {%- else -%}
+      <span class="ovum-product__placeholder" aria-hidden="true">O</span>
+    {%- endif -%}
+    {%- if number != blank -%}<span class="ovum-product__number">{{ number }}</span>{%- endif -%}
+  </a>
+
+  <div class="ovum-product__body">
+    <p class="ovum-product__eyebrow">{{ eyebrow | default: 'OVUM / Chapter I' }}</p>
+    <h3 class="ovum-product__title"><a href="{{ quick_product.url | escape }}">{{ quick_product.title | escape }}</a></h3>
+    {%- if note != blank -%}<p class="ovum-product__note">{{ note }}</p>{%- endif -%}
+    <div class="ovum-product__price-row">
+      <span class="ovum-product__price" data-ovum-price>{{ quick_variant.price | money_with_currency }}</span>
+      <s class="ovum-product__compare" data-ovum-compare{% unless quick_compare > quick_variant.price %} hidden{% endunless %}>{% if quick_compare > quick_variant.price %}{{ quick_compare | money_with_currency }}{% endif %}</s>
+    </div>
+
+    {%- form 'product', quick_product, id: form_id, class: 'ovum-quick-add__form' -%}
+      {%- if quick_product.has_only_default_variant -%}
+        <input type="hidden" name="id" value="{{ quick_variant.id }}">
+      {%- else -%}
+        <label class="visually-hidden" for="{{ form_id }}-variant">Choose {{ quick_product.title | escape }} variant</label>
+        <select class="ovum-quick-add__select" id="{{ form_id }}-variant" name="id" data-ovum-variant-select>
+          {%- for variant in quick_product.variants -%}
+            {%- assign variant_compare = variant.compare_at_price -%}
+            <option
+              value="{{ variant.id }}"
+              data-price="{{ variant.price | money_with_currency }}"
+              data-compare="{% if variant_compare > variant.price %}{{ variant_compare | money_with_currency }}{% endif %}"
+              data-available="{{ variant.available }}"
+              data-variant-title="{{ variant.title | escape }}"
+              {% if variant.featured_image %}data-image="{{ variant.featured_image | image_url: width: 900 | escape }}"{% endif %}
+              {% if variant.id == quick_variant.id %}selected{% endif %}
+              {% unless variant.available %}disabled{% endunless %}
+            >{{ variant.title | escape }}{% unless variant.available %} — Sold out{% endunless %}</option>
+          {%- endfor -%}
+        </select>
+      {%- endif -%}
+      <input type="hidden" name="quantity" value="1">
+      <button
+        class="ovum-quick-add__button"
+        type="submit"
+        name="add"
+        data-ovum-atc
+        {% unless quick_variant.available %}disabled aria-disabled="true"{% endunless %}
+      >{% if quick_variant.available %}Add to cart{% else %}Sold out{% endif %}</button>
+    {%- endform -%}
+
+    <p class="visually-hidden" role="status" aria-live="polite" data-ovum-status>{% if quick_variant.available %}{{ quick_variant.title | escape }}{% else %}{{ quick_variant.title | escape }} — Sold out{% endif %}</p>
+    <a class="ovum-product__view" href="{{ quick_product.url | escape }}">View piece <span aria-hidden="true">↗</span></a>
+  </div>
+</article>
+{%- endif -%}

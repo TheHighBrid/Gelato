@@ -5,9 +5,9 @@ const fs = require('node:fs');
 test('canonical construction details render as escaped text, not executable markup', () => {
   const source = fs.readFileSync('sections/melato-product-page-rebuild.liquid', 'utf8');
   assert.match(source, /assign construction_details = product\.metafields\.custom\.construction\.value/);
-  assert.match(source, /<li>\{\{ detail \| escape \}\}<\/li>/);
+  assert.match(source, /echo detail \| escape_once/);
   assert.doesNotMatch(source, /<li>\{\{ detail \}\}<\/li>/);
-  assert.match(source, /<p>\{\{ construction_paragraph \| escape \}\}<\/p>/);
+  assert.match(source, /<p>\{\{ construction_paragraph \| escape_once \}\}<\/p>/);
   assert.doesNotMatch(source, /<p>\{\{ construction_paragraph \}\}<\/p>/);
   assert.match(source, /assign construction_details = product\.metafields\.custom\.design_features\.value/);
 });
@@ -30,10 +30,14 @@ test('product-supplied palette and surface values cannot break HTML data attribu
 
 test('dynamic product navigation URLs are escaped inside href attributes', () => {
   const source = fs.readFileSync('sections/melato-product-page-rebuild.liquid', 'utf8');
-  for (const expression of ['size_guide_url', 'matching_product.url']) {
-    assert.ok(source.includes('href="{{ ' + expression + ' | escape }}"'), expression + ' link must be escaped');
-    assert.ok(!source.includes('href="{{ ' + expression + ' }}"'), expression + ' must not be unescaped');
-  }
+  assert.ok(source.includes('href="{{ matching_product.url | escape }}"'), 'matching_product.url link must be escaped');
+  assert.ok(!source.includes('href="{{ matching_product.url }}"'), 'matching_product.url must not be unescaped');
+  assert.ok(
+    source.includes("href=\"{% render 'melato-localized-url', url: size_guide_url %}\""),
+    'size guide links must preserve the localized URL render'
+  );
+  const localized = fs.readFileSync('snippets/melato-localized-url.liquid', 'utf8');
+  assert.match(localized, /echo target_url \| escape/, 'localized URLs must be escaped at output');
 });
 
 test('fit and matching-product labels are escaped as plain text', () => {

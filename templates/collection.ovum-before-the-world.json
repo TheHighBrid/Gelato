@@ -1,0 +1,33 @@
+/*
+ * ------------------------------------------------------------
+ * MELATO / OVUM CHAPTER I — collection template
+ *
+ * Assign this template to the "OVUM: before the world" collection in
+ * Shopify Admin → Products → Collections → OVUM: before the world.
+ * It reuses the canonical main-collection filters, sort, grid and product
+ * cards; only the masthead changes.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-collection",
+      "settings": {
+        "columns_desktop": 4,
+        "columns_mobile": "2",
+        "products_per_page": 24,
+        "enable_filtering": true,
+        "enable_sorting": true,
+        "show_header": false,
+        "campaign_mode": true,
+        "campaign_eyebrow": "OVUM / CHAPTER I",
+        "campaign_title": "FIRST SKIN",
+        "campaign_copy": "The complete OVUM chapter, arranged for selection. Filters and sorting are supplied by the live Shopify collection.",
+        "campaign_image_caption": "OVUM / Chapter I — First Skin",
+        "campaign_back_label": "OVUM Chapter I",
+        "campaign_back_url": "/"
+      }
+    }
+  },
+  "order": ["main"]
+}

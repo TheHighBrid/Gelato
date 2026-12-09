@@ -1,0 +1,1090 @@
+/* ==========================================================================
+   MELATO / OVUM CHAPTER I — FIRST SKIN
+   Campaign homepage and product-context surfaces.
+   Scoped to the OVUM campaign so legacy theme layers are not affected.
+   ========================================================================== */
+
+.ovum-campaign,
+.ovum-pdp-context {
+  --ovum-paper: #f1ede4;
+  --ovum-ink: #141210;
+  --ovum-accent: #6b1d27;
+  --ovum-line: #d7d0c3;
+  --ovum-muted: color-mix(in srgb, var(--ovum-ink) 64%, var(--ovum-paper));
+  --ovum-serif: var(--font-editorial, 'Cormorant Garamond', Georgia, serif);
+  --ovum-sans: var(--font-commerce, 'Plus Jakarta Sans', Arial, sans-serif);
+  --ovum-gutter: clamp(16px, 4vw, 64px);
+  --ovum-ease: cubic-bezier(.22, .61, .36, 1);
+  background: var(--ovum-paper);
+  color: var(--ovum-ink);
+  font-family: var(--ovum-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+.ovum-campaign *,
+.ovum-campaign *::before,
+.ovum-campaign *::after,
+.ovum-pdp-context *,
+.ovum-pdp-context *::before,
+.ovum-pdp-context *::after { box-sizing: border-box; }
+
+.ovum-campaign img,
+.ovum-pdp-context img { display: block; max-width: 100%; }
+
+.ovum-campaign :focus-visible,
+.ovum-pdp-context :focus-visible {
+  outline: 2px solid var(--ovum-accent);
+  outline-offset: 3px;
+}
+
+.ovum-campaign .visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Paper grain: a light optical layer, never a substitute for photography. */
+.ovum-campaign::before {
+  content: "";
+  display: block;
+  height: 0;
+  background-image:
+    radial-gradient(circle at 18% 22%, rgba(20, 18, 16, .035) 0 1px, transparent 1px),
+    radial-gradient(circle at 72% 64%, rgba(20, 18, 16, .025) 0 1px, transparent 1px);
+  background-size: 7px 7px, 11px 11px;
+}
+
+.ovum-campaign__frame {
+  width: min(1580px, calc(100% - 2 * var(--ovum-gutter)));
+  margin-inline: auto;
+}
+
+/* --------------------------------------------------------------------------
+   Masthead
+   -------------------------------------------------------------------------- */
+
+.ovum-masthead {
+  display: grid;
+  grid-template-columns: auto 1fr auto auto;
+  align-items: center;
+  gap: clamp(12px, 2.4vw, 32px);
+  padding-block: 18px;
+  border-bottom: 1px solid var(--ovum-line);
+  font-size: 10px;
+  letter-spacing: .22em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.ovum-masthead__house {
+  text-decoration: none;
+  font-weight: 600;
+  letter-spacing: .3em;
+}
+
+.ovum-masthead__rule {
+  height: 1px;
+  background: var(--ovum-line);
+}
+
+.ovum-masthead__chapter { margin: 0; color: var(--ovum-accent); }
+.ovum-masthead__season { margin: 0; color: var(--ovum-muted); }
+
+/* --------------------------------------------------------------------------
+   Hero
+   -------------------------------------------------------------------------- */
+
+.ovum-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.02fr) minmax(330px, .98fr);
+  align-items: center;
+  gap: clamp(28px, 5vw, 84px);
+  padding-block: clamp(40px, 6vw, 96px) clamp(32px, 5vw, 72px);
+  border-bottom: 1px solid var(--ovum-line);
+}
+
+.ovum-hero__copy { min-width: 0; padding-block: 8px; }
+
+.ovum-kicker {
+  margin: 0 0 clamp(14px, 2vw, 24px);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: .3em;
+  line-height: 1.4;
+  text-transform: uppercase;
+  color: var(--ovum-accent);
+}
+
+.ovum-hero__title {
+  margin: 0;
+  font-family: var(--ovum-serif);
+  font-size: clamp(98px, 15vw, 256px);
+  font-weight: 400;
+  line-height: .68;
+  letter-spacing: -.075em;
+  text-transform: uppercase;
+  color: var(--ovum-ink);
+  text-wrap: balance;
+}
+
+.ovum-hero__chapter {
+  margin: clamp(14px, 2vw, 24px) 0 0;
+  font-family: var(--ovum-serif);
+  font-size: clamp(31px, 4.6vw, 64px);
+  font-style: italic;
+  font-weight: 400;
+  line-height: .92;
+  letter-spacing: -.015em;
+  color: var(--ovum-accent);
+}
+
+.ovum-hero__subtitle {
+  max-width: 34ch;
+  margin: clamp(20px, 3vw, 32px) 0 0;
+  font-family: var(--ovum-serif);
+  font-size: clamp(21px, 2.4vw, 30px);
+  line-height: 1.18;
+  letter-spacing: -.01em;
+}
+
+.ovum-hero__body {
+  max-width: 48ch;
+  margin: 16px 0 0;
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--ovum-muted);
+}
+
+.ovum-hero__actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: clamp(24px, 3vw, 36px);
+}
+
+.ovum-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 48px;
+  padding: 0 20px;
+  border: 1px solid var(--ovum-ink);
+  border-radius: 0;
+  background: transparent;
+  color: var(--ovum-ink);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: .18em;
+  line-height: 1.2;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition: background var(--ovum-ease) 180ms, color var(--ovum-ease) 180ms, border-color var(--ovum-ease) 180ms;
+}
+
+.ovum-button svg { width: 14px; height: 14px; flex: none; }
+
+.ovum-button--solid {
+  background: var(--ovum-ink);
+  color: var(--ovum-paper);
+}
+
+.ovum-button:hover,
+.ovum-button:focus-visible {
+  background: var(--ovum-accent);
+  border-color: var(--ovum-accent);
+  color: var(--ovum-paper);
+}
+
+.ovum-hero__facts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0;
+  margin: clamp(30px, 4vw, 48px) 0 0;
+  border-top: 1px solid var(--ovum-line);
+}
+
+.ovum-hero__facts div {
+  padding: 14px 14px 0 0;
+  border-right: 1px solid var(--ovum-line);
+}
+
+.ovum-hero__facts div:last-child { border-right: 0; }
+
+.ovum-hero__facts dt {
+  margin: 0 0 5px;
+  font-size: 9px;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: var(--ovum-muted);
+}
+
+.ovum-hero__facts dd {
+  margin: 0;
+  font-family: var(--ovum-serif);
+  font-size: clamp(16px, 1.5vw, 20px);
+  line-height: 1.1;
+}
+
+.ovum-hero__media {
+  position: relative;
+  margin: 0;
+  padding: 9px;
+  border: 1px solid var(--ovum-line);
+  background: color-mix(in srgb, var(--ovum-line) 42%, var(--ovum-paper));
+}
+
+.ovum-hero__media::after {
+  content: "";
+  position: absolute;
+  inset: auto -1px -14px 14%;
+  height: 5px;
+  background: var(--ovum-accent);
+}
+
+.ovum-hero__media-inner {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 4 / 5;
+  background: color-mix(in srgb, var(--ovum-line) 55%, var(--ovum-paper));
+}
+
+.ovum-hero__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 36%;
+  filter: saturate(.82) contrast(1.03);
+}
+
+.ovum-hero__placeholder {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  min-height: 380px;
+  background:
+    linear-gradient(145deg, rgba(20, 18, 16, .08), transparent 52%),
+    repeating-linear-gradient(90deg, transparent 0 34px, rgba(20, 18, 16, .06) 34px 35px),
+    color-mix(in srgb, var(--ovum-line) 40%, var(--ovum-paper));
+}
+
+.ovum-hero__placeholder span {
+  font-family: var(--ovum-serif);
+  font-size: clamp(70px, 9vw, 150px);
+  line-height: .8;
+  letter-spacing: -.08em;
+  opacity: .28;
+}
+
+.ovum-hero__caption {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 18px;
+  margin: 10px 2px 0;
+  font-size: 9px;
+  letter-spacing: .16em;
+  line-height: 1.5;
+  text-transform: uppercase;
+  color: var(--ovum-muted);
+}
+
+.ovum-hero__caption span:last-child { flex: none; color: var(--ovum-accent); }
+
+/* --------------------------------------------------------------------------
+   Chapter index
+   -------------------------------------------------------------------------- */
+
+.ovum-index {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding-block: 16px;
+  border-bottom: 1px solid var(--ovum-line);
+}
+
+.ovum-index__line {
+  display: flex;
+  align-items: center;
+  gap: clamp(16px, 3vw, 38px);
+  min-width: 0;
+}
+
+.ovum-index a {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
+  min-height: 28px;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: .18em;
+  line-height: 1.3;
+  text-decoration: none;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.ovum-index a span { color: var(--ovum-accent); font-variant-numeric: tabular-nums; }
+
+.ovum-index a:hover,
+.ovum-index a:focus-visible { color: var(--ovum-accent); }
+
+.ovum-index__note {
+  margin: 0;
+  font-size: 9px;
+  letter-spacing: .17em;
+  text-transform: uppercase;
+  color: var(--ovum-muted);
+  white-space: nowrap;
+}
+
+/* --------------------------------------------------------------------------
+   Manifesto
+   -------------------------------------------------------------------------- */
+
+.ovum-manifesto {
+  display: grid;
+  grid-template-columns: minmax(150px, .32fr) minmax(0, 1fr);
+  gap: clamp(28px, 6vw, 100px);
+  padding-block: clamp(56px, 8vw, 126px);
+  border-bottom: 1px solid var(--ovum-line);
+}
+
+.ovum-manifesto__rail {
+  position: relative;
+  padding-top: 8px;
+}
+
+.ovum-manifesto__rail::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 38px;
+  height: 2px;
+  background: var(--ovum-accent);
+}
+
+.ovum-manifesto__rail p {
+  margin: 0;
+  font-size: 9px;
+  letter-spacing: .22em;
+  line-height: 1.6;
+  text-transform: uppercase;
+  color: var(--ovum-muted);
+}
+
+.ovum-manifesto__rail strong {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 600;
+  color: var(--ovum-ink);
+}
+
+.ovum-manifesto__heading {
+  max-width: 17ch;
+  margin: 0;
+  font-family: var(--ovum-serif);
+  font-size: clamp(44px, 7vw, 104px);
+  font-weight: 400;
+  line-height: .88;
+  letter-spacing: -.035em;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+.ovum-manifesto__body {
+  max-width: 58ch;
+  margin: clamp(22px, 3vw, 34px) 0 0;
+  font-size: clamp(14px, 1.5vw, 17px);
+  line-height: 1.75;
+  color: var(--ovum-muted);
+}
+
+.ovum-manifesto__body p { margin: 0 0 1em; }
+.ovum-manifesto__body p:last-child { margin-bottom: 0; }
+
+.ovum-manifesto__signature {
+  margin: clamp(24px, 3vw, 36px) 0 0;
+  font-family: var(--ovum-serif);
+  font-size: clamp(18px, 2vw, 24px);
+  font-style: italic;
+  line-height: 1.2;
+  color: var(--ovum-accent);
+}
+
+/* --------------------------------------------------------------------------
+   Product rail
+   -------------------------------------------------------------------------- */
+
+.ovum-products {
+  padding-block: clamp(54px, 7vw, 100px);
+  border-bottom: 1px solid var(--ovum-line);
+}
+
+.ovum-products__head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: clamp(22px, 3vw, 34px);
+}
+
+.ovum-products__head-copy { min-width: 0; }
+
+.ovum-products__eyebrow {
+  margin: 0 0 9px;
+  font-size: 9px;
+  letter-spacing: .24em;
+  text-transform: uppercase;
+  color: var(--ovum-accent);
+}
+
+.ovum-products__heading {
+  margin: 0;
+  font-family: var(--ovum-serif);
+  font-size: clamp(34px, 5vw, 68px);
+  font-weight: 400;
+  line-height: .9;
+  letter-spacing: -.03em;
+  text-transform: uppercase;
+}
+
+.ovum-products__link {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 44px;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: .18em;
+  text-decoration: none;
+  text-transform: uppercase;
+  border-bottom: 1px solid var(--ovum-ink);
+}
+
+.ovum-products__link:hover,
+.ovum-products__link:focus-visible { color: var(--ovum-accent); border-color: var(--ovum-accent); }
+
+.ovum-products__rail {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(14px, 2vw, 24px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ovum-products__item { min-width: 0; display: flex; }
+
+.ovum-product {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-width: 0;
+  border: 1px solid var(--ovum-line);
+  background: var(--ovum-paper);
+  color: var(--ovum-ink);
+}
+
+.ovum-product__media {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  aspect-ratio: 4 / 5;
+  background: color-mix(in srgb, var(--ovum-line) 35%, var(--ovum-paper));
+}
+
+.ovum-product__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 600ms var(--ovum-ease), filter 600ms var(--ovum-ease);
+}
+
+.ovum-product:hover .ovum-product__image { transform: scale(1.035); }
+
+.ovum-product__number {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  display: inline-grid;
+  place-items: center;
+  min-width: 30px;
+  min-height: 30px;
+  padding: 0 7px;
+  border: 1px solid var(--ovum-paper);
+  background: color-mix(in srgb, var(--ovum-ink) 90%, transparent);
+  color: var(--ovum-paper);
+  font-size: 9px;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: .08em;
+}
+
+.ovum-product__placeholder {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  font-family: var(--ovum-serif);
+  font-size: 52px;
+  color: color-mix(in srgb, var(--ovum-ink) 28%, var(--ovum-paper));
+}
+
+.ovum-product__body { padding: 14px 14px 16px; display: flex; flex-direction: column; flex: 1; }
+
+.ovum-product__eyebrow {
+  margin: 0 0 6px;
+  font-size: 8px;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: var(--ovum-muted);
+}
+
+.ovum-product__title {
+  margin: 0;
+  font-family: var(--ovum-serif);
+  font-size: clamp(20px, 2vw, 27px);
+  font-weight: 400;
+  line-height: 1.02;
+  letter-spacing: -.015em;
+  text-wrap: balance;
+}
+
+.ovum-product__title a { text-decoration: none; }
+.ovum-product__title a:hover,
+.ovum-product__title a:focus-visible { color: var(--ovum-accent); }
+
+.ovum-product__note {
+  margin: 7px 0 0;
+  font-size: 10px;
+  line-height: 1.5;
+  color: var(--ovum-muted);
+}
+
+.ovum-product__price-row {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+
+.ovum-product__price { font-weight: 600; }
+.ovum-product__compare { color: var(--ovum-muted); }
+.ovum-product__compare[hidden] { display: none; }
+
+.ovum-quick-add__form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 12px;
+  border-top: 1px solid var(--ovum-line);
+}
+
+.ovum-quick-add__select,
+.ovum-quick-add__button {
+  min-height: 42px;
+  border-radius: 0;
+  font-family: var(--ovum-sans);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: .13em;
+  text-transform: uppercase;
+}
+
+.ovum-quick-add__select {
+  width: 100%;
+  min-width: 0;
+  padding: 0 26px 0 9px;
+  border: 1px solid var(--ovum-line);
+  background-color: var(--ovum-paper);
+  color: var(--ovum-ink);
+  cursor: pointer;
+  appearance: none;
+  background-image:
+    linear-gradient(45deg, transparent 50%, var(--ovum-ink) 50%),
+    linear-gradient(135deg, var(--ovum-ink) 50%, transparent 50%);
+  background-position: calc(100% - 13px) 17px, calc(100% - 8px) 17px;
+  background-size: 5px 5px, 5px 5px;
+  background-repeat: no-repeat;
+}
+
+.ovum-quick-add__select:hover,
+.ovum-quick-add__select:focus { border-color: var(--ovum-ink); }
+
+.ovum-quick-add__button {
+  padding: 0 14px;
+  border: 1px solid var(--ovum-ink);
+  background: var(--ovum-ink);
+  color: var(--ovum-paper);
+  cursor: pointer;
+  transition: background 180ms var(--ovum-ease), border-color 180ms var(--ovum-ease);
+}
+
+.ovum-quick-add__button:hover:not(:disabled),
+.ovum-quick-add__button:focus-visible:not(:disabled) {
+  background: var(--ovum-accent);
+  border-color: var(--ovum-accent);
+}
+
+.ovum-quick-add__button:disabled {
+  background: transparent;
+  color: var(--ovum-muted);
+  border-color: var(--ovum-line);
+  cursor: not-allowed;
+}
+
+.ovum-quick-add__button.is-loading { opacity: .68; pointer-events: none; }
+
+.ovum-product__view {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 12px;
+  font-size: 9px;
+  letter-spacing: .14em;
+  text-decoration: none;
+  text-transform: uppercase;
+  color: var(--ovum-muted);
+}
+
+.ovum-product__view:hover,
+.ovum-product__view:focus-visible { color: var(--ovum-accent); }
+
+/* --------------------------------------------------------------------------
+   Editorial
+   -------------------------------------------------------------------------- */
+
+.ovum-editorial {
+  display: grid;
+  grid-template-columns: minmax(0, 1.02fr) minmax(0, .98fr);
+  align-items: stretch;
+  gap: 0;
+  border-bottom: 1px solid var(--ovum-line);
+}
+
+.ovum-editorial--image-right .ovum-editorial__media { order: 2; }
+.ovum-editorial--image-right .ovum-editorial__copy { order: 1; }
+
+.ovum-editorial__media {
+  position: relative;
+  min-height: clamp(380px, 52vw, 760px);
+  overflow: hidden;
+  background: color-mix(in srgb, var(--ovum-line) 38%, var(--ovum-paper));
+}
+
+.ovum-editorial__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 40%;
+}
+
+.ovum-editorial__placeholder {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  min-height: inherit;
+  background:
+    repeating-linear-gradient(135deg, transparent 0 42px, rgba(20, 18, 16, .045) 42px 43px),
+    color-mix(in srgb, var(--ovum-line) 38%, var(--ovum-paper));
+}
+
+.ovum-editorial__placeholder span {
+  font-family: var(--ovum-serif);
+  font-size: clamp(52px, 8vw, 120px);
+  letter-spacing: -.07em;
+  opacity: .35;
+}
+
+.ovum-editorial__caption {
+  position: absolute;
+  right: 14px;
+  bottom: 14px;
+  left: 14px;
+  margin: 0;
+  padding: 8px 10px;
+  background: color-mix(in srgb, var(--ovum-paper) 88%, transparent);
+  font-size: 9px;
+  letter-spacing: .14em;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+.ovum-editorial__copy {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(32px, 7vw, 110px);
+}
+
+.ovum-editorial__index {
+  margin: 0 0 20px;
+  font-size: 9px;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  color: var(--ovum-accent);
+}
+
+.ovum-editorial__heading {
+  max-width: 13ch;
+  margin: 0;
+  font-family: var(--ovum-serif);
+  font-size: clamp(38px, 5vw, 78px);
+  font-weight: 400;
+  line-height: .9;
+  letter-spacing: -.03em;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+.ovum-editorial__body {
+  max-width: 44ch;
+  margin: clamp(18px, 2vw, 26px) 0 0;
+  font-size: 14px;
+  line-height: 1.72;
+  color: var(--ovum-muted);
+}
+
+.ovum-editorial__body p { margin: 0 0 1em; }
+.ovum-editorial__body p:last-child { margin-bottom: 0; }
+
+.ovum-editorial__link {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  margin-top: 24px;
+  border-bottom: 1px solid var(--ovum-ink);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: .16em;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+.ovum-editorial__link:hover,
+.ovum-editorial__link:focus-visible { color: var(--ovum-accent); border-color: var(--ovum-accent); }
+
+/* --------------------------------------------------------------------------
+   Quote
+   -------------------------------------------------------------------------- */
+
+.ovum-quote {
+  padding-block: clamp(60px, 10vw, 150px);
+  border-bottom: 1px solid var(--ovum-line);
+  text-align: center;
+}
+
+.ovum-quote__mark {
+  display: block;
+  margin: 0 auto 18px;
+  font-family: var(--ovum-serif);
+  font-size: 46px;
+  line-height: .6;
+  color: var(--ovum-accent);
+}
+
+.ovum-quote__text {
+  max-width: 24ch;
+  margin: 0 auto;
+  font-family: var(--ovum-serif);
+  font-size: clamp(30px, 5vw, 72px);
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -.025em;
+  text-wrap: balance;
+}
+
+.ovum-quote__attribution {
+  margin: 22px 0 0;
+  font-size: 9px;
+  letter-spacing: .24em;
+  text-transform: uppercase;
+  color: var(--ovum-muted);
+}
+
+/* --------------------------------------------------------------------------
+   Collection call to action
+   -------------------------------------------------------------------------- */
+
+.ovum-collection-cta {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(48px, 8vw, 118px) clamp(24px, 7vw, 110px);
+  background: var(--ovum-ink);
+  color: var(--ovum-paper);
+}
+
+.ovum-collection-cta::after {
+  content: "";
+  position: absolute;
+  top: -80px;
+  right: -60px;
+  width: min(42vw, 520px);
+  aspect-ratio: 1;
+  border: 1px solid color-mix(in srgb, var(--ovum-paper) 18%, transparent);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.ovum-collection-cta__eyebrow {
+  margin: 0 0 18px;
+  font-size: 9px;
+  letter-spacing: .26em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--ovum-paper) 66%, transparent);
+}
+
+.ovum-collection-cta__heading {
+  max-width: 12ch;
+  margin: 0;
+  font-family: var(--ovum-serif);
+  font-size: clamp(46px, 8vw, 128px);
+  font-weight: 400;
+  line-height: .82;
+  letter-spacing: -.045em;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+.ovum-collection-cta__body {
+  max-width: 46ch;
+  margin: clamp(18px, 2.6vw, 28px) 0 0;
+  font-size: 14px;
+  line-height: 1.7;
+  color: color-mix(in srgb, var(--ovum-paper) 72%, transparent);
+}
+
+.ovum-collection-cta__link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 50px;
+  margin-top: clamp(24px, 3vw, 36px);
+  padding: 0 22px;
+  border: 1px solid var(--ovum-paper);
+  background: transparent;
+  color: var(--ovum-paper);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: .18em;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition: background 180ms var(--ovum-ease), color 180ms var(--ovum-ease);
+}
+
+.ovum-collection-cta__link:hover,
+.ovum-collection-cta__link:focus-visible {
+  background: var(--ovum-paper);
+  color: var(--ovum-ink);
+}
+
+/* --------------------------------------------------------------------------
+   PDP campaign context
+   -------------------------------------------------------------------------- */
+
+.ovum-pdp-context {
+  border-bottom: 1px solid var(--ovum-line);
+}
+
+.ovum-pdp-context__inner {
+  width: min(1440px, calc(100% - 2 * var(--ovum-gutter)));
+  margin-inline: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding-block: 12px;
+}
+
+.ovum-pdp-context__identity {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 10px 18px;
+  min-width: 0;
+}
+
+.ovum-pdp-context__eyebrow,
+.ovum-pdp-context__title {
+  margin: 0;
+  font-size: 9px;
+  letter-spacing: .22em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.ovum-pdp-context__eyebrow { color: var(--ovum-accent); }
+.ovum-pdp-context__title { font-family: var(--ovum-serif); font-size: 18px; letter-spacing: 0; text-transform: none; }
+
+.ovum-pdp-context__link {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: .16em;
+  text-decoration: none;
+  text-transform: uppercase;
+  border-bottom: 1px solid var(--ovum-ink);
+}
+
+.ovum-pdp-context__link:hover,
+.ovum-pdp-context__link:focus-visible { color: var(--ovum-accent); border-color: var(--ovum-accent); }
+
+/* --------------------------------------------------------------------------
+   Responsive
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 1023px) {
+  .ovum-hero {
+    grid-template-columns: 1fr;
+    gap: 34px;
+  }
+
+  .ovum-hero__media { max-width: 680px; width: 100%; }
+  .ovum-hero__title { font-size: clamp(96px, 19vw, 210px); }
+
+  .ovum-manifesto {
+    grid-template-columns: 1fr;
+    gap: 26px;
+  }
+
+  .ovum-manifesto__rail { max-width: 340px; }
+
+  .ovum-editorial { grid-template-columns: 1fr; }
+  .ovum-editorial--image-right .ovum-editorial__media,
+  .ovum-editorial--image-right .ovum-editorial__copy { order: initial; }
+
+  .ovum-editorial__media { min-height: 56vw; }
+  .ovum-editorial__copy { padding: clamp(28px, 6vw, 60px); }
+}
+
+@media (max-width: 749px) {
+  .ovum-campaign__frame { width: calc(100% - 28px); }
+
+  .ovum-masthead {
+    grid-template-columns: auto 1fr;
+    gap: 10px 16px;
+    padding-block: 14px;
+    font-size: 9px;
+  }
+
+  .ovum-masthead__rule { display: none; }
+  .ovum-masthead__season { grid-column: 2; text-align: right; }
+  .ovum-masthead__chapter { grid-column: 1; }
+
+  .ovum-hero { padding-block: 30px 38px; gap: 30px; }
+  .ovum-hero__copy { display: flex; flex-direction: column; }
+  .ovum-hero__title { font-size: clamp(94px, 31vw, 190px); line-height: .7; }
+  .ovum-hero__chapter { font-size: clamp(30px, 11vw, 54px); }
+  .ovum-hero__subtitle { max-width: 30ch; }
+  .ovum-hero__body { font-size: 13px; }
+  .ovum-hero__actions { display: grid; grid-template-columns: 1fr; }
+  .ovum-button { width: 100%; }
+  .ovum-hero__facts { grid-template-columns: 1fr 1fr; }
+  .ovum-hero__facts div:nth-child(2) { border-right: 0; }
+  .ovum-hero__facts div:nth-child(3) { display: none; }
+  .ovum-hero__media { padding: 6px; }
+  .ovum-hero__media::after { bottom: -10px; height: 4px; }
+  .ovum-hero__media-inner { aspect-ratio: 3 / 4; }
+  .ovum-hero__caption { font-size: 8px; }
+
+  .ovum-index {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 10px;
+    padding-block: 13px;
+  }
+
+  .ovum-index__line {
+    width: 100%;
+    flex-wrap: wrap;
+    gap: 8px 20px;
+    overflow: visible;
+  }
+
+  .ovum-index__line::-webkit-scrollbar { display: none; }
+  .ovum-index__note { display: none; }
+
+  .ovum-manifesto { padding-block: 46px; }
+  .ovum-manifesto__heading { font-size: clamp(40px, 13vw, 70px); }
+
+  .ovum-products { padding-block: 46px; }
+  .ovum-products__head { align-items: flex-start; flex-direction: column; gap: 16px; }
+  .ovum-products__heading { font-size: clamp(36px, 12vw, 60px); }
+
+  .ovum-products__rail {
+    display: flex;
+    gap: 12px;
+    overflow-x: auto;
+    margin-inline: -14px;
+    padding: 0 14px 10px;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    overscroll-behavior-inline: contain;
+  }
+
+  .ovum-products__rail::-webkit-scrollbar { display: none; }
+
+  .ovum-products__item {
+    flex: 0 0 78vw;
+    max-width: 330px;
+    scroll-snap-align: start;
+  }
+
+  .ovum-product { height: 100%; }
+
+  .ovum-quick-add__form { grid-template-columns: 1fr; }
+  .ovum-quick-add__button { width: 100%; }
+
+  .ovum-editorial__media { min-height: 82vw; }
+  .ovum-editorial__copy { padding: 30px 20px 40px; }
+  .ovum-editorial__heading { font-size: clamp(40px, 13vw, 64px); }
+  .ovum-editorial__caption { right: 10px; bottom: 10px; left: 10px; font-size: 8px; }
+
+  .ovum-quote { padding-block: 58px; }
+  .ovum-quote__text { font-size: clamp(28px, 10vw, 46px); }
+
+  .ovum-collection-cta { padding: 48px 22px 56px; }
+  .ovum-collection-cta::after { top: -40px; right: -70px; width: 70vw; }
+  .ovum-collection-cta__heading { font-size: clamp(42px, 15vw, 72px); }
+
+  .ovum-pdp-context__inner { padding-block: 10px; gap: 12px; align-items: flex-start; flex-direction: column; }
+  .ovum-pdp-context__link { min-height: 32px; }
+}
+
+@media (max-width: 374px) {
+  .ovum-products__item { flex-basis: 86vw; }
+  .ovum-hero__title { font-size: 90px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ovum-product__image,
+  .ovum-button,
+  .ovum-quick-add__button,
+  .ovum-collection-cta__link { transition: none !important; }
+  .ovum-product:hover .ovum-product__image { transform: none; }
+}

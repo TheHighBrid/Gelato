@@ -1,0 +1,111 @@
+{% comment %}
+  OVUM Chapter I product context.
+  A thin campaign band above the canonical Melato PDP. This section adds no
+  product facts and never replaces the Product Page Bible buybox.
+{% endcomment %}
+{%- liquid
+  assign campaign_collection = section.settings.collection
+  if campaign_collection == blank
+    assign campaign_collection = collections['ovum-before-the-world']
+  endif
+
+  assign tags_down = product.tags | join: '|' | downcase
+  assign is_ovum_product = false
+  if tags_down contains 'ovum' or tags_down contains 'first skin' or tags_down contains 'first_skin' or tags_down contains 'chapter i'
+    assign is_ovum_product = true
+  endif
+  if section.settings.show_for_all_products
+    assign is_ovum_product = true
+  endif
+
+  assign context_url = campaign_collection.url | default: '/collections/ovum-before-the-world'
+-%}
+{%- if product != blank and is_ovum_product -%}
+  {{ 'melato-ovum-chapter-01.css' | asset_url | stylesheet_tag }}
+  <section
+    class="ovum-pdp-context"
+    style="--ovum-paper: {{ section.settings.paper_color | default: '#f1ede4' }}; --ovum-ink: {{ section.settings.ink_color | default: '#141210' }}; --ovum-accent: {{ section.settings.accent_color | default: '#6b1d27' }}; --ovum-line: {{ section.settings.line_color | default: '#d7d0c3' }};"
+    {{ section.shopify_attributes }}
+  >
+    <div class="ovum-pdp-context__inner">
+      <div class="ovum-pdp-context__identity">
+        <p class="ovum-pdp-context__eyebrow">{{ section.settings.eyebrow | default: 'OVUM / CHAPTER I' }}</p>
+        <p class="ovum-pdp-context__title">{{ section.settings.title | default: 'First Skin' }}</p>
+      </div>
+      <a class="ovum-pdp-context__link" href="{{ context_url | escape }}">{{ section.settings.link_label | default: 'View the chapter' }} <span aria-hidden="true">↗</span></a>
+    </div>
+  </section>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "OVUM product context",
+  "tag": "section",
+  "class": "section-ovum-product-context",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "OVUM / CHAPTER I"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Chapter title",
+      "default": "First Skin"
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Campaign collection"
+    },
+    {
+      "type": "text",
+      "id": "link_label",
+      "label": "Link label",
+      "default": "View the chapter"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_for_all_products",
+      "label": "Show on every product",
+      "default": false,
+      "info": "Off by default. The band only appears when the product is tagged OVUM, First Skin or Chapter I."
+    },
+    {
+      "type": "header",
+      "content": "Palette"
+    },
+    {
+      "type": "color",
+      "id": "paper_color",
+      "label": "Paper",
+      "default": "#f1ede4"
+    },
+    {
+      "type": "color",
+      "id": "ink_color",
+      "label": "Ink",
+      "default": "#141210"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Accent",
+      "default": "#6b1d27"
+    },
+    {
+      "type": "color",
+      "id": "line_color",
+      "label": "Rule",
+      "default": "#d7d0c3"
+    }
+  ],
+  "presets": [
+    {
+      "name": "OVUM product context"
+    }
+  ]
+}
+{% endschema %}

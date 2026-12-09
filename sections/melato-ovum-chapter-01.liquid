@@ -1,0 +1,755 @@
+{% comment %}
+  MELATO / OVUM CHAPTER I — FIRST SKIN
+  Campaign homepage for the OVUM Chapter I release.
+
+  Commerce contract:
+  - Product blocks use the native Shopify product form.
+  - The existing Melato cart drawer intercepts the submit and owns cart adding.
+  - Collection links point at the real OVUM collection so the existing
+    main-collection filters and product grid remain the catalogue surface.
+{% endcomment %}
+
+{%- liquid
+  assign campaign_collection = section.settings.collection
+  if campaign_collection == blank
+    assign campaign_collection = collections['ovum-before-the-world']
+  endif
+
+  assign campaign_url = section.settings.primary_cta_url
+  if campaign_url == blank
+    if campaign_collection != blank
+      assign campaign_url = campaign_collection.url
+    else
+      assign campaign_url = '/collections/ovum-before-the-world'
+    endif
+  endif
+
+  assign secondary_url = section.settings.secondary_cta_url
+  if secondary_url == blank
+    assign secondary_url = '#OvumChapterNotes-' | append: section.id
+  endif
+
+  assign hero_image = section.settings.hero_image
+  if hero_image == blank and campaign_collection != blank
+    assign hero_image = campaign_collection.image
+  endif
+  if hero_image == blank and campaign_collection != blank and campaign_collection.products_count > 0
+    assign hero_image = campaign_collection.products.first.featured_image
+  endif
+
+  assign hero_alt = section.settings.hero_image_alt
+  if hero_alt == blank and hero_image != blank
+    assign hero_alt = hero_image.alt
+  endif
+  if hero_alt == blank
+    assign hero_alt = section.settings.title
+  endif
+
+  assign has_manifesto = false
+  assign has_product_blocks = false
+  for block in section.blocks
+    if block.type == 'manifesto'
+      assign has_manifesto = true
+    elsif block.type == 'product' and block.settings.product != blank
+      assign has_product_blocks = true
+    endif
+  endfor
+
+  assign show_secondary_cta = false
+  if section.settings.secondary_cta_label != blank
+    if has_manifesto or section.settings.secondary_cta_url != blank
+      assign show_secondary_cta = true
+    endif
+  endif
+-%}
+
+{{ 'melato-ovum-chapter-01.css' | asset_url | stylesheet_tag }}
+
+<section
+  id="OvumChapter-{{ section.id }}"
+  class="ovum-campaign"
+  style="--ovum-paper: {{ section.settings.paper_color | default: '#f1ede4' }}; --ovum-ink: {{ section.settings.ink_color | default: '#141210' }}; --ovum-accent: {{ section.settings.accent_color | default: '#6b1d27' }}; --ovum-line: {{ section.settings.line_color | default: '#d7d0c3' }};"
+  data-ovum-campaign
+>
+  <div class="ovum-campaign__frame">
+    <header class="ovum-masthead">
+      <a class="ovum-masthead__house" href="{{ routes.root_url | escape }}">{{ section.settings.house_label | default: 'MELATO' }}</a>
+      <span class="ovum-masthead__rule" aria-hidden="true"></span>
+      <p class="ovum-masthead__chapter">{{ section.settings.eyebrow | default: 'OVUM / CHAPTER I' }}</p>
+      <p class="ovum-masthead__season">{{ section.settings.season_label | default: 'FW26' }}</p>
+    </header>
+
+    <div class="ovum-hero">
+      <div class="ovum-hero__copy">
+        <p class="ovum-kicker">{{ section.settings.eyebrow | default: 'OVUM / CHAPTER I' }}</p>
+        <h1 class="ovum-hero__title">{{ section.settings.title | default: 'OVUM' }}</h1>
+        <p class="ovum-hero__chapter">{{ section.settings.chapter | default: 'FIRST SKIN' }}</p>
+        {%- if section.settings.subtitle != blank -%}<p class="ovum-hero__subtitle">{{ section.settings.subtitle }}</p>{%- endif -%}
+        {%- if section.settings.body != blank -%}<p class="ovum-hero__body">{{ section.settings.body }}</p>{%- endif -%}
+
+        <div class="ovum-hero__actions">
+          <a class="ovum-button ovum-button--solid" href="{{ campaign_url | escape }}">
+            {{ section.settings.primary_cta_label | default: 'Shop the chapter' }}
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          {%- if show_secondary_cta -%}
+            <a class="ovum-button" href="{{ secondary_url | escape }}">{{ section.settings.secondary_cta_label }}</a>
+          {%- endif -%}
+        </div>
+
+        <dl class="ovum-hero__facts">
+          <div>
+            <dt>Chapter</dt>
+            <dd>I / First Skin</dd>
+          </div>
+          <div>
+            <dt>House</dt>
+            <dd>{{ section.settings.house_fact | default: 'Ottawa' }}</dd>
+          </div>
+          <div>
+            <dt>Season</dt>
+            <dd>{{ section.settings.season_label | default: 'FW26' }}</dd>
+          </div>
+        </dl>
+      </div>
+
+      <figure class="ovum-hero__media">
+        <div class="ovum-hero__media-inner">
+          {%- if hero_image != blank -%}
+            <picture>
+              {%- if section.settings.hero_mobile_image != blank -%}
+                <source media="(max-width: 749px)" srcset="{{ section.settings.hero_mobile_image | image_url: width: 900 }}">
+              {%- endif -%}
+              <img
+                class="ovum-hero__image"
+                src="{{ hero_image | image_url: width: 1400 }}"
+                srcset="{{ hero_image | image_url: width: 600 }} 600w, {{ hero_image | image_url: width: 900 }} 900w, {{ hero_image | image_url: width: 1200 }} 1200w, {{ hero_image | image_url: width: 1400 }} 1400w"
+                sizes="(min-width: 1024px) 46vw, 100vw"
+                width="1400"
+                height="{{ 1400 | divided_by: hero_image.aspect_ratio | round }}"
+                loading="eager"
+                fetchpriority="high"
+                alt="{{ hero_alt | escape }}"
+              >
+            </picture>
+          {%- else -%}
+            <div class="ovum-hero__placeholder" role="img" aria-label="{{ hero_alt | escape }}">
+              <span aria-hidden="true">OVUM</span>
+            </div>
+          {%- endif -%}
+        </div>
+        <figcaption class="ovum-hero__caption">
+          <span>{{ section.settings.hero_caption | default: 'Chapter I campaign image' }}</span>
+          <span>{{ section.settings.hero_caption_index | default: 'Look 01' }}</span>
+        </figcaption>
+      </figure>
+    </div>
+
+    {%- if section.settings.show_index -%}
+      <nav class="ovum-index" aria-label="OVUM Chapter I index">
+        <div class="ovum-index__line">
+          {%- if has_manifesto -%}
+            <a href="#OvumChapterNotes-{{ section.id }}"><span>01</span>{{ section.settings.index_notes_label | default: 'The chapter' }}</a>
+          {%- endif -%}
+          {%- if has_product_blocks -%}
+            <a href="#OvumChapterPieces-{{ section.id }}"><span>02</span>{{ section.settings.index_pieces_label | default: 'The pieces' }}</a>
+          {%- endif -%}
+          <a href="{{ campaign_url | escape }}"><span>03</span>{{ section.settings.index_collection_label | default: 'The collection' }}</a>
+        </div>
+        <p class="ovum-index__note">{{ section.settings.index_note | default: 'Chapter I / First Skin' }}</p>
+      </nav>
+    {%- endif -%}
+  </div>
+
+  {%- liquid
+    assign notes_anchor_rendered = false
+    assign products_rendered = false
+    assign product_blocks = section.blocks | where: 'type', 'product'
+  -%}
+
+  {%- for block in section.blocks -%}
+    {%- case block.type -%}
+      {%- when 'product' -%}
+        {%- if has_product_blocks -%}
+          {%- unless products_rendered -%}
+            <section class="ovum-products" id="OvumChapterPieces-{{ section.id }}">
+              <div class="ovum-campaign__frame">
+                <header class="ovum-products__head">
+                  <div class="ovum-products__head-copy">
+                    <p class="ovum-products__eyebrow">{{ section.settings.products_eyebrow | default: 'The chapter / Selected pieces' }}</p>
+                    <h2 class="ovum-products__heading">{{ section.settings.products_heading | default: 'FIRST SKIN' }}</h2>
+                  </div>
+                  <a class="ovum-products__link" href="{{ campaign_url | escape }}">{{ section.settings.products_link_label | default: 'All pieces' }} <span aria-hidden="true">↗</span></a>
+                </header>
+                <ul class="ovum-products__rail" role="list">
+                  {%- for product_block in product_blocks -%}
+                    {%- if product_block.settings.product != blank -%}
+                      <li class="ovum-products__item" {{ product_block.shopify_attributes }}>
+                        {%- assign quick_form_id = 'OvumQuickAdd-' | append: section.id | append: '-' | append: product_block.id -%}
+                        {%- render 'melato-ovum-quick-add',
+                          product: product_block.settings.product,
+                          number: product_block.settings.number,
+                          eyebrow: product_block.settings.eyebrow,
+                          note: product_block.settings.note,
+                          form_id: quick_form_id
+                        -%}
+                      </li>
+                    {%- endif -%}
+                  {%- endfor -%}
+                </ul>
+              </div>
+            </section>
+            {%- assign products_rendered = true -%}
+          {%- endunless -%}
+        {%- endif -%}
+
+      {%- when 'manifesto' -%}
+        <div class="ovum-campaign__frame">
+          <section
+            class="ovum-manifesto"
+            {% if notes_anchor_rendered == false %}id="OvumChapterNotes-{{ section.id }}"{% assign notes_anchor_rendered = true %}{% endif %}
+            {{ block.shopify_attributes }}
+          >
+            <div class="ovum-manifesto__rail">
+              <p>
+                {%- if block.settings.rail_label != blank -%}<strong>{{ block.settings.rail_label }}</strong>{%- endif -%}
+                {%- if block.settings.rail_number != blank -%}<span>{{ block.settings.rail_number }}</span>{%- endif -%}
+              </p>
+            </div>
+            <div class="ovum-manifesto__copy">
+              {%- if block.settings.heading != blank -%}<h2 class="ovum-manifesto__heading">{{ block.settings.heading | escape | newline_to_br }}</h2>{%- endif -%}
+              {%- if block.settings.body != blank -%}<div class="ovum-manifesto__body">{{ block.settings.body }}</div>{%- endif -%}
+              {%- if block.settings.signature != blank -%}<p class="ovum-manifesto__signature">{{ block.settings.signature }}</p>{%- endif -%}
+            </div>
+          </section>
+        </div>
+
+      {%- when 'editorial' -%}
+        {%- liquid
+          assign editorial_image = block.settings.image
+          if editorial_image == blank and block.settings.product != blank
+            assign editorial_image = block.settings.product.featured_image
+          endif
+          if editorial_image == blank and campaign_collection != blank
+            assign editorial_image = campaign_collection.image
+          endif
+          if editorial_image == blank and campaign_collection != blank and campaign_collection.products_count > 0
+            assign editorial_image = campaign_collection.products.first.featured_image
+          endif
+
+          assign editorial_url = block.settings.cta_url
+          if editorial_url == blank and block.settings.product != blank
+            assign editorial_url = block.settings.product.url
+          endif
+          if editorial_url == blank and campaign_collection != blank
+            assign editorial_url = campaign_collection.url
+          endif
+
+          assign editorial_alt = block.settings.image_alt
+          if editorial_alt == blank and editorial_image != blank
+            assign editorial_alt = editorial_image.alt
+          endif
+          if editorial_alt == blank
+            assign editorial_alt = block.settings.heading
+          endif
+        -%}
+        <div class="ovum-campaign__frame">
+          <section class="ovum-editorial{% if block.settings.layout == 'image_right' %} ovum-editorial--image-right{% endif %}" {{ block.shopify_attributes }}>
+            <div class="ovum-editorial__media">
+              {%- if editorial_image != blank -%}
+                <picture>
+                  {%- if block.settings.mobile_image != blank -%}
+                    <source media="(max-width: 749px)" srcset="{{ block.settings.mobile_image | image_url: width: 900 }}">
+                  {%- endif -%}
+                  <img
+                    class="ovum-editorial__image"
+                    src="{{ editorial_image | image_url: width: 1400 }}"
+                    srcset="{{ editorial_image | image_url: width: 600 }} 600w, {{ editorial_image | image_url: width: 900 }} 900w, {{ editorial_image | image_url: width: 1200 }} 1200w, {{ editorial_image | image_url: width: 1400 }} 1400w"
+                    sizes="(min-width: 1024px) 50vw, 100vw"
+                    width="1400"
+                    height="{{ 1400 | divided_by: editorial_image.aspect_ratio | round }}"
+                    loading="lazy"
+                    decoding="async"
+                    alt="{{ editorial_alt | escape }}"
+                  >
+                </picture>
+              {%- else -%}
+                <div class="ovum-editorial__placeholder" role="img" aria-label="{{ editorial_alt | escape }}"><span aria-hidden="true">OVUM</span></div>
+              {%- endif -%}
+              {%- if block.settings.caption != blank -%}<figcaption class="ovum-editorial__caption">{{ block.settings.caption }}</figcaption>{%- endif -%}
+            </div>
+            <div class="ovum-editorial__copy">
+              {%- if block.settings.index != blank -%}<p class="ovum-editorial__index">{{ block.settings.index }}</p>{%- endif -%}
+              {%- if block.settings.heading != blank -%}<h2 class="ovum-editorial__heading">{{ block.settings.heading | escape | newline_to_br }}</h2>{%- endif -%}
+              {%- if block.settings.body != blank -%}<div class="ovum-editorial__body">{{ block.settings.body }}</div>{%- endif -%}
+              {%- if block.settings.cta_label != blank -%}
+                <a class="ovum-editorial__link" href="{{ editorial_url | escape }}">{{ block.settings.cta_label }} <span aria-hidden="true">↗</span></a>
+              {%- endif -%}
+            </div>
+          </section>
+        </div>
+
+      {%- when 'quote' -%}
+        <div class="ovum-campaign__frame">
+          <section class="ovum-quote" {{ block.shopify_attributes }}>
+            <span class="ovum-quote__mark" aria-hidden="true">“</span>
+            {%- if block.settings.quote != blank -%}<blockquote class="ovum-quote__text">{{ block.settings.quote }}</blockquote>{%- endif -%}
+            {%- if block.settings.attribution != blank -%}<p class="ovum-quote__attribution">{{ block.settings.attribution }}</p>{%- endif -%}
+          </section>
+        </div>
+
+      {%- when 'collection_cta' -%}
+        {%- liquid
+          assign cta_url = block.settings.cta_url
+          if cta_url == blank
+            assign cta_url = campaign_url
+          endif
+        -%}
+        <div class="ovum-campaign__frame">
+          <section class="ovum-collection-cta" {{ block.shopify_attributes }}>
+            <p class="ovum-collection-cta__eyebrow">{{ block.settings.eyebrow | default: 'OVUM / Chapter I' }}{% if campaign_collection != blank %} — {{ campaign_collection.products_count }} pieces{% endif %}</p>
+            <h2 class="ovum-collection-cta__heading">{{ block.settings.heading | default: 'THE COMPLETE CHAPTER' }}</h2>
+            {%- if block.settings.body != blank -%}<p class="ovum-collection-cta__body">{{ block.settings.body }}</p>{%- endif -%}
+            <a class="ovum-collection-cta__link" href="{{ cta_url | escape }}">{{ block.settings.cta_label | default: 'Enter the collection' }} <span aria-hidden="true">↗</span></a>
+          </section>
+        </div>
+    {%- endcase -%}
+  {%- endfor -%}
+</section>
+
+<script src="{{ 'melato-ovum-chapter-01.js' | asset_url }}" defer></script>
+<script>
+  (function () {
+    var root = document.getElementById('OvumChapter-{{ section.id }}');
+    if (root && window.MelatoOvumChapter && window.MelatoOvumChapter.init) {
+      window.MelatoOvumChapter.init(root);
+    }
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "OVUM Chapter I campaign",
+  "tag": "section",
+  "class": "section-ovum-chapter-01",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Campaign identity"
+    },
+    {
+      "type": "text",
+      "id": "house_label",
+      "label": "House label",
+      "default": "MELATO"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Campaign eyebrow",
+      "default": "OVUM / CHAPTER I"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Campaign title",
+      "default": "OVUM"
+    },
+    {
+      "type": "text",
+      "id": "chapter",
+      "label": "Chapter title",
+      "default": "FIRST SKIN"
+    },
+    {
+      "type": "textarea",
+      "id": "subtitle",
+      "label": "Subtitle",
+      "default": "A study in skin, surface and second nature."
+    },
+    {
+      "type": "textarea",
+      "id": "body",
+      "label": "Campaign introduction",
+      "default": "Chapter I of OVUM: a study in closeness, surface and self-definition. The wardrobe begins with the layer closest to the body."
+    },
+    {
+      "type": "text",
+      "id": "season_label",
+      "label": "Season label",
+      "default": "FW26"
+    },
+    {
+      "type": "text",
+      "id": "house_fact",
+      "label": "House fact",
+      "default": "Ottawa"
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Campaign collection",
+      "info": "The existing collection supplies the product grid, filters and collection-image fallback."
+    },
+    {
+      "type": "header",
+      "content": "Hero media"
+    },
+    {
+      "type": "image_picker",
+      "id": "hero_image",
+      "label": "Hero image",
+      "info": "Falls back to the campaign collection image, then the first product image."
+    },
+    {
+      "type": "image_picker",
+      "id": "hero_mobile_image",
+      "label": "Mobile hero image"
+    },
+    {
+      "type": "text",
+      "id": "hero_image_alt",
+      "label": "Hero image alt text",
+      "info": "Use a factual description. Leave blank to use the Shopify image alt text."
+    },
+    {
+      "type": "text",
+      "id": "hero_caption",
+      "label": "Hero caption",
+      "default": "Chapter I campaign image"
+    },
+    {
+      "type": "text",
+      "id": "hero_caption_index",
+      "label": "Hero caption index",
+      "default": "Look 01"
+    },
+    {
+      "type": "header",
+      "content": "Shopping path"
+    },
+    {
+      "type": "text",
+      "id": "primary_cta_label",
+      "label": "Primary CTA label",
+      "default": "Shop the chapter"
+    },
+    {
+      "type": "url",
+      "id": "primary_cta_url",
+      "label": "Primary CTA link",
+      "info": "Leave blank to use the campaign collection."
+    },
+    {
+      "type": "text",
+      "id": "secondary_cta_label",
+      "label": "Secondary CTA label",
+      "default": "The chapter notes"
+    },
+    {
+      "type": "url",
+      "id": "secondary_cta_url",
+      "label": "Secondary CTA link",
+      "info": "Leave blank to jump to the first chapter note."
+    },
+    {
+      "type": "header",
+      "content": "Chapter index"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_index",
+      "label": "Show chapter index",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "index_notes_label",
+      "label": "Notes link label",
+      "default": "The chapter"
+    },
+    {
+      "type": "text",
+      "id": "index_pieces_label",
+      "label": "Pieces link label",
+      "default": "The pieces"
+    },
+    {
+      "type": "text",
+      "id": "index_collection_label",
+      "label": "Collection link label",
+      "default": "The collection"
+    },
+    {
+      "type": "text",
+      "id": "index_note",
+      "label": "Index note",
+      "default": "Chapter I / First Skin"
+    },
+    {
+      "type": "header",
+      "content": "Product rail"
+    },
+    {
+      "type": "text",
+      "id": "products_eyebrow",
+      "label": "Product rail eyebrow",
+      "default": "The chapter / Selected pieces"
+    },
+    {
+      "type": "text",
+      "id": "products_heading",
+      "label": "Product rail heading",
+      "default": "FIRST SKIN"
+    },
+    {
+      "type": "text",
+      "id": "products_link_label",
+      "label": "Product rail link label",
+      "default": "All pieces"
+    },
+    {
+      "type": "header",
+      "content": "Campaign palette"
+    },
+    {
+      "type": "color",
+      "id": "paper_color",
+      "label": "Paper",
+      "default": "#f1ede4"
+    },
+    {
+      "type": "color",
+      "id": "ink_color",
+      "label": "Ink",
+      "default": "#141210"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Accent",
+      "default": "#6b1d27"
+    },
+    {
+      "type": "color",
+      "id": "line_color",
+      "label": "Rule",
+      "default": "#d7d0c3"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "product",
+      "name": "Campaign product",
+      "limit": 8,
+      "settings": [
+        {
+          "type": "product",
+          "id": "product",
+          "label": "Product"
+        },
+        {
+          "type": "text",
+          "id": "number",
+          "label": "Specimen number",
+          "default": "01"
+        },
+        {
+          "type": "text",
+          "id": "eyebrow",
+          "label": "Eyebrow",
+          "default": "OVUM / Chapter I"
+        },
+        {
+          "type": "text",
+          "id": "note",
+          "label": "Short note",
+          "info": "Optional. Do not add unverified specifications."
+        }
+      ]
+    },
+    {
+      "type": "manifesto",
+      "name": "Chapter manifesto",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "rail_label",
+          "label": "Rail label",
+          "default": "The premise"
+        },
+        {
+          "type": "text",
+          "id": "rail_number",
+          "label": "Rail number",
+          "default": "I / First Skin"
+        },
+        {
+          "type": "textarea",
+          "id": "heading",
+          "label": "Heading",
+          "default": "BEFORE THE WORLD,\nTHE SKIN."
+        },
+        {
+          "type": "richtext",
+          "id": "body",
+          "label": "Body",
+          "default": "<p>OVUM Chapter I begins with the layer closest to the body. Satin, velour and leather are treated as surfaces with a memory: photographed as evidence, worn as a first language.</p><p>The chapter is deliberately close. It is about presence before presentation, and the quiet architecture of a uniform that stays in the room after you leave it.</p>"
+        },
+        {
+          "type": "text",
+          "id": "signature",
+          "label": "Signature",
+          "default": "Melato / Chapter I"
+        }
+      ]
+    },
+    {
+      "type": "editorial",
+      "name": "Editorial panel",
+      "limit": 4,
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+        {
+          "type": "image_picker",
+          "id": "mobile_image",
+          "label": "Mobile image"
+        },
+        {
+          "type": "product",
+          "id": "product",
+          "label": "Image fallback product",
+          "info": "Used only when no campaign image is selected."
+        },
+        {
+          "type": "text",
+          "id": "image_alt",
+          "label": "Image alt text"
+        },
+        {
+          "type": "text",
+          "id": "index",
+          "label": "Index label",
+          "default": "Chapter I / Note"
+        },
+        {
+          "type": "textarea",
+          "id": "heading",
+          "label": "Heading",
+          "default": "THE FIRST LAYER"
+        },
+        {
+          "type": "richtext",
+          "id": "body",
+          "label": "Body",
+          "default": "<p>Campaign copy belongs here. Keep it specific to the chapter and free of unverified product claims.</p>"
+        },
+        {
+          "type": "text",
+          "id": "cta_label",
+          "label": "CTA label",
+          "default": "See the piece"
+        },
+        {
+          "type": "url",
+          "id": "cta_url",
+          "label": "CTA link",
+          "info": "Leave blank to use the fallback product, then the campaign collection."
+        },
+        {
+          "type": "text",
+          "id": "caption",
+          "label": "Image caption"
+        },
+        {
+          "type": "select",
+          "id": "layout",
+          "label": "Image position",
+          "default": "image_left",
+          "options": [
+            { "value": "image_left", "label": "Image left" },
+            { "value": "image_right", "label": "Image right" }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "quote",
+      "name": "Campaign quote",
+      "limit": 2,
+      "settings": [
+        {
+          "type": "textarea",
+          "id": "quote",
+          "label": "Quote",
+          "default": "Before the world, there is the skin."
+        },
+        {
+          "type": "text",
+          "id": "attribution",
+          "label": "Attribution",
+          "default": "OVUM / Chapter I"
+        }
+      ]
+    },
+    {
+      "type": "collection_cta",
+      "name": "Collection call to action",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "eyebrow",
+          "label": "Eyebrow",
+          "default": "OVUM / Chapter I"
+        },
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Heading",
+          "default": "THE COMPLETE CHAPTER"
+        },
+        {
+          "type": "textarea",
+          "id": "body",
+          "label": "Body",
+          "default": "The complete OVUM chapter, arranged for selection. Filter the collection by the attributes Shopify exposes for each piece."
+        },
+        {
+          "type": "text",
+          "id": "cta_label",
+          "label": "CTA label",
+          "default": "Enter the collection"
+        },
+        {
+          "type": "url",
+          "id": "cta_url",
+          "label": "CTA link",
+          "info": "Leave blank to use the campaign collection."
+        }
+      ]
+    }
+  ],
+  "max_blocks": 16,
+  "presets": [
+    {
+      "name": "OVUM Chapter I campaign",
+      "blocks": [
+        { "type": "manifesto" },
+        { "type": "product" },
+        { "type": "product" },
+        { "type": "product" },
+        { "type": "product" },
+        { "type": "editorial" },
+        { "type": "quote" },
+        { "type": "collection_cta" }
+      ]
+    }
+  ]
+}
+{% endschema %}

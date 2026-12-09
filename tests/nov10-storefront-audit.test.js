@@ -83,7 +83,9 @@ test('homepage Uniform destination and appointment contact are consistent',()=>{
  const index=parse('templates/index.json');
  assert.equal(index.sections.featured_collection.settings.collection,'tracksuits');
  const marquee=index.sections.announcement_marquee_VfV9At.settings;
- assert.equal(marquee.ticker_text,'Private previews by appointment. Tanger Outlets Ottawa.');
+ assert.match(marquee.ticker_text,/Private previews by appointment/);
+ assert.match(marquee.ticker_text,/Tanger Outlets Ottawa/);
+ assert.match(marquee.ticker_text,/support@melato\.ca/);
  assert.equal(marquee.contact_url,'/pages/contact');
 });
 test('French rack and SEO translations are complete for these interfaces',()=>{

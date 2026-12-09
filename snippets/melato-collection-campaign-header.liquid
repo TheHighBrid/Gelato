@@ -1,0 +1,43 @@
+{% comment %}
+  OVUM collection campaign masthead.
+  Renders above the canonical main-collection filters and grid.
+  Parameters: collection, title, copy, image, image_alt, image_caption,
+  back_url, back_label, eyebrow, is_fr
+{% endcomment %}
+{%- liquid
+  assign campaign_title = title | default: collection.title
+  assign campaign_copy = copy | default: collection.description
+  assign campaign_image = image
+  if campaign_image == blank
+    assign campaign_image = collection.image
+  endif
+  if campaign_image == blank and collection.products_count > 0
+    assign campaign_image = collection.products.first.featured_image
+  endif
+  assign campaign_alt = image_alt
+  if campaign_alt == blank and campaign_image != blank
+    assign campaign_alt = campaign_image.alt
+  endif
+  if campaign_alt == blank
+    assign campaign_alt = campaign_title
+  endif
+  assign campaign_back_url = back_url | default: '/'
+-%}
+<header class="melato-collection-campaign">
+  <div class="melato-collection-campaign__copy">
+    <a class="melato-collection-campaign__back" href="{{ campaign_back_url | escape }}">{{ back_label | default: 'OVUM Chapter I' | escape }} <span aria-hidden="true">↗</span></a>
+    <p class="melato-collection-campaign__eyebrow">{{ eyebrow | default: 'OVUM / CHAPTER I' | escape }}</p>
+    <h1 class="melato-collection-campaign__title">{{ campaign_title | escape }}</h1>
+    {%- if campaign_copy != blank -%}<p class="melato-collection-campaign__copy-text">{{ campaign_copy }}</p>{%- endif -%}
+    <div class="melato-collection-campaign__meta">
+      <span>{{ collection.products_count }} {% if is_fr %}{{ collection.products_count | pluralize: 'pièce', 'pièces' }}{% else %}{{ collection.products_count | pluralize: 'piece', 'pieces' }}{% endif %}</span>
+      <a href="#melato-product-grid">{% if is_fr %}Voir les pièces{% else %}View the pieces{% endif %} <span aria-hidden="true">↓</span></a>
+    </div>
+  </div>
+  {%- if campaign_image != blank -%}
+    <figure class="melato-collection-campaign__media">
+      {{ campaign_image | image_url: width: 1600 | image_tag: class: 'melato-collection-campaign__image', loading: 'eager', fetchpriority: 'high', widths: '600, 900, 1200, 1600', sizes: '(min-width: 1000px) 44vw, 100vw', alt: campaign_alt }}
+      {%- if image_caption != blank -%}<figcaption class="melato-collection-campaign__caption">{{ image_caption | escape }}</figcaption>{%- endif -%}
+    </figure>
+  {%- endif -%}
+</header>

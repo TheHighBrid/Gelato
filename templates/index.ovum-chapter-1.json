@@ -1,0 +1,146 @@
+/*
+ * ------------------------------------------------------------
+ * MELATO / OVUM CHAPTER I — FIRST SKIN
+ * Alternate homepage template for the Chapter I campaign.
+ *
+ * The campaign section is fully editable in the Shopify theme editor.
+ * Commerce links land on the real OVUM collection so the existing
+ * main-collection filters and canonical product template remain in use.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "ovum_chapter_01": {
+      "type": "melato-ovum-chapter-01",
+      "blocks": {
+        "manifesto_01": {
+          "type": "manifesto",
+          "settings": {
+            "rail_label": "The premise",
+            "rail_number": "I / First Skin",
+            "heading": "BEFORE THE WORLD,\nTHE SKIN.",
+            "body": "<p>OVUM Chapter I begins with the layer closest to the body. Satin, velour and leather are treated as surfaces with a memory: photographed as evidence, worn as a first language.</p><p>The chapter is deliberately close. It is about presence before presentation, and the quiet architecture of a uniform that stays in the room after you leave it.</p>",
+            "signature": "Melato / Chapter I"
+          }
+        },
+        "product_01": {
+          "type": "product",
+          "settings": {
+            "product": "public-f1-leather-jacket",
+            "number": "01",
+            "eyebrow": "OVUM / Chapter I",
+            "note": ""
+          }
+        },
+        "product_02": {
+          "type": "product",
+          "settings": {
+            "product": "nwar-velour-track-jacket",
+            "number": "02",
+            "eyebrow": "OVUM / Chapter I",
+            "note": ""
+          }
+        },
+        "product_03": {
+          "type": "product",
+          "settings": {
+            "product": "bent-nass-velour-track-pant",
+            "number": "03",
+            "eyebrow": "OVUM / Chapter I",
+            "note": ""
+          }
+        },
+        "product_04": {
+          "type": "product",
+          "settings": {
+            "product": "ovum-satin-track-jacket-pearl",
+            "number": "04",
+            "eyebrow": "OVUM / Chapter I",
+            "note": ""
+          }
+        },
+        "editorial_01": {
+          "type": "editorial",
+          "settings": {
+            "index": "Chapter I / Surface",
+            "heading": "THE FIRST LAYER",
+            "body": "<p>The first layer carries the chapter. It is the piece that meets the body before the silhouette is completed, and the one that keeps its shape after the room has emptied.</p>",
+            "cta_label": "See the piece",
+            "caption": "Public F1 Leather Jacket",
+            "layout": "image_left",
+            "product": "public-f1-leather-jacket"
+          }
+        },
+        "editorial_02": {
+          "type": "editorial",
+          "settings": {
+            "index": "Chapter I / Movement",
+            "heading": "A CLOSER FIT",
+            "body": "<p>Chapter I is cut for movement without loosening its intent. The pieces are built to be selected, worn together, and returned to as a complete language rather than a single statement.</p>",
+            "cta_label": "See the piece",
+            "caption": "Bent Nass Velour Track Pant",
+            "layout": "image_right",
+            "product": "bent-nass-velour-track-pant"
+          }
+        },
+        "quote_01": {
+          "type": "quote",
+          "settings": {
+            "quote": "Before the world, there is the skin.",
+            "attribution": "OVUM / Chapter I"
+          }
+        },
+        "collection_cta_01": {
+          "type": "collection_cta",
+          "settings": {
+            "eyebrow": "OVUM / Chapter I",
+            "heading": "THE COMPLETE CHAPTER",
+            "body": "The full OVUM chapter, arranged for selection. Filter the collection by the attributes Shopify exposes for each piece.",
+            "cta_label": "Enter the collection",
+            "cta_url": "/collections/ovum-before-the-world"
+          }
+        }
+      },
+      "block_order": [
+        "manifesto_01",
+        "product_01",
+        "product_02",
+        "product_03",
+        "product_04",
+        "editorial_01",
+        "editorial_02",
+        "quote_01",
+        "collection_cta_01"
+      ],
+      "settings": {
+        "house_label": "MELATO",
+        "eyebrow": "OVUM / CHAPTER I",
+        "title": "OVUM",
+        "chapter": "FIRST SKIN",
+        "subtitle": "A study in skin, surface and second nature.",
+        "body": "Chapter I of OVUM: a study in closeness, surface and self-definition. The wardrobe begins with the layer closest to the body.",
+        "season_label": "FW26",
+        "house_fact": "Ottawa",
+        "collection": "ovum-before-the-world",
+        "hero_caption": "OVUM Chapter I campaign image",
+        "hero_caption_index": "Look 01",
+        "primary_cta_label": "Shop the chapter",
+        "primary_cta_url": "/collections/ovum-before-the-world",
+        "secondary_cta_label": "The chapter notes",
+        "show_index": true,
+        "index_notes_label": "The chapter",
+        "index_pieces_label": "The pieces",
+        "index_collection_label": "The collection",
+        "index_note": "Chapter I / First Skin",
+        "products_eyebrow": "The chapter / Selected pieces",
+        "products_heading": "FIRST SKIN",
+        "products_link_label": "All pieces",
+        "paper_color": "#f1ede4",
+        "ink_color": "#141210",
+        "accent_color": "#6b1d27",
+        "line_color": "#d7d0c3"
+      }
+    }
+  },
+  "order": ["ovum_chapter_01"]
+}
