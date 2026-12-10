@@ -780,6 +780,29 @@
   text-transform: uppercase;
 }
 
+/* The editorial names the Shopify product it shops, so the campaign image and
+   the purchasable piece are one connection instead of a generic link. */
+.ovum-editorial__piece {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  margin: clamp(18px, 2vw, 26px) 0 0;
+  padding-top: 14px;
+  border-top: 1px solid var(--ovum-line);
+  font-size: 10px;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+
+.ovum-editorial__piece-title { color: var(--ovum-ink); }
+
+.ovum-editorial__piece-price { color: var(--ovum-muted); }
+
+.ovum-editorial__piece-state { color: var(--ovum-accent); }
+
+.ovum-editorial__piece + .ovum-editorial__link { margin-top: 14px; }
+
 .ovum-editorial__link:hover,
 .ovum-editorial__link:focus-visible { color: var(--ovum-accent); border-color: var(--ovum-accent); }
 

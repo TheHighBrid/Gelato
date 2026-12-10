@@ -59,9 +59,38 @@
       assign card_is_limited = true
     endif
   endfor
+
+  comment
+    Availability comparison. Only tracked Shopify inventory is trusted; variants
+    with unspecified or continue-selling inventory leave the card in the neutral
+    state instead of guessing a stock level.
+  endcomment
+  assign card_tracked_units = 0
+  assign card_inventory_known = true
+  for variant in product.variants
+    if variant.inventory_management == 'shopify' and variant.inventory_policy != 'continue'
+      if variant.inventory_quantity > 0
+        assign card_tracked_units = card_tracked_units | plus: variant.inventory_quantity
+      endif
+    else
+      assign card_inventory_known = false
+    endif
+  endfor
+
+  assign card_is_low = false
+  if sold_out == false and card_inventory_known and card_tracked_units > 0 and card_tracked_units <= 4
+    assign card_is_low = true
+  endif
+
+  assign card_availability = 'in'
+  if sold_out
+    assign card_availability = 'out'
+  elsif card_is_low
+    assign card_availability = 'low'
+  endif
 -%}
 {%- capture card_price_label -%}{{ card_price | money_with_currency }}{%- if on_sale -%}, previously {{ card_compare_at_price | money_with_currency }}{%- endif -%}{%- endcapture -%}
-<article class="product-card product-card--{{ card_image_ratio }}{% if sold_out %} product-card--sold-out{% endif %}" data-product-card data-product-handle="{{ product.handle }}" data-product-price="{{ card_price }}" data-product-colour-count="{{ card_color_count }}">
+<article class="product-card product-card--{{ card_image_ratio }}{% if sold_out %} product-card--sold-out{% endif %}" data-product-card data-product-handle="{{ product.handle }}" data-product-price="{{ card_price }}" data-product-colour-count="{{ card_color_count }}" data-product-availability="{{ card_availability }}">
   <div class="product-card__media">
     <a href="{{ product.url }}" aria-label="View {{ product.title | escape }}" tabindex="-1">
       {%- if product.featured_image != blank -%}
@@ -119,6 +148,15 @@
         <span class="price{% if sold_out %} price--muted{% endif %}">{{ card_price | money_with_currency }}</span>
       {%- endif -%}
     </div>
+    {%- comment -%}
+      Every card states availability in the same slot so a row of OVUM pieces can
+      be compared without opening each product. The state comes from
+      product.available and Shopify's tracked inventory above.
+    {%- endcomment -%}
+    <p class="product-card__availability product-card__availability--{{ card_availability }}">
+      <span class="product-card__availability-dot" aria-hidden="true"></span>
+      <span>{%- case card_availability -%}{%- when 'out' -%}{{ 'products.sold_out' | t }}{%- when 'low' -%}{{ 'products.last_pieces' | t }}{%- else -%}{{ 'products.in_stock' | t }}{%- endcase -%}</span>
+    </p>
     {%- if swatch_style != 'none' and color_option -%}
       <div class="product-card__swatches" aria-label="Available colors">
         {%- for value in color_option.values limit:6 -%}

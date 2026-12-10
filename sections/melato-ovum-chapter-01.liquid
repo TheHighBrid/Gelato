@@ -282,6 +282,17 @@
               {%- if block.settings.index != blank -%}<p class="ovum-editorial__index">{{ block.settings.index }}</p>{%- endif -%}
               {%- if block.settings.heading != blank -%}<h2 class="ovum-editorial__heading">{{ block.settings.heading | escape | newline_to_br }}</h2>{%- endif -%}
               {%- if block.settings.body != blank -%}<div class="ovum-editorial__body">{{ block.settings.body }}</div>{%- endif -%}
+              {%- if block.settings.product != blank -%}
+                {%- assign editorial_piece = block.settings.product -%}
+                {%- assign editorial_piece_variant = editorial_piece.selected_or_first_available_variant -%}
+                <p class="ovum-editorial__piece">
+                  <span class="ovum-editorial__piece-title">{{ editorial_piece.title | escape }}</span>
+                  <span class="ovum-editorial__piece-price">{{ editorial_piece_variant.price | default: editorial_piece.price | money }}</span>
+                  {%- unless editorial_piece.available -%}
+                    <span class="ovum-editorial__piece-state">{{ 'products.sold_out' | t }}</span>
+                  {%- endunless -%}
+                </p>
+              {%- endif -%}
               {%- if block.settings.cta_label != blank -%}
                 <a class="ovum-editorial__link" href="{{ editorial_url | escape }}">{{ block.settings.cta_label }} <span aria-hidden="true">↗</span></a>
               {%- endif -%}

@@ -49,6 +49,8 @@
     "sold_out": "Sold Out",
     "unavailable": "Unavailable",
     "out_of_stock": "Out of stock",
+    "last_pieces": "Last pieces",
+    "in_stock": "In stock",
     "only_left": "Only {{ count }} left",
     "low_stock": "Low stock - only {{ count }} left",
     "select_size": "Select size",

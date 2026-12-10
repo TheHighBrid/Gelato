@@ -12,9 +12,17 @@
 {% endcomment %}
 
 <div id="MelatoVariantMediaSync-{{ section.id }}" hidden>
+  {%- liquid
+    assign media_view_is_fr = false
+    if request.locale.iso_code == 'fr'
+      assign media_view_is_fr = true
+    endif
+  -%}
   <template data-melato-variant-media-template>
+    {%- assign media_image_position = 0 -%}
     {%- for media in product.media -%}
       {%- if media.media_type == 'image' -%}
+        {%- assign media_image_position = media_image_position | plus: 1 -%}
         {%- liquid
           assign media_alt = media.alt | strip
           assign media_color = blank
@@ -22,6 +30,11 @@
           if alt_parts.size >= 3 and alt_parts[0] == product.title
             assign media_color = alt_parts[1] | strip
           endif
+
+          capture media_view_raw
+            render 'melato-media-view-label', media: media, index: media_image_position, is_fr: media_view_is_fr
+          endcapture
+          assign media_view_label = media_view_raw | split: '|' | last | strip
         -%}
         {%- if media_color != blank -%}
           <button
@@ -31,16 +44,19 @@
             data-color-key="{{ media_color | handleize }}"
             data-media-src="{{ media | image_url: width: 1800 }}"
             data-media-alt="{{ media_alt | escape }}"
-            aria-label="Show {{ media_alt | escape }}"
-            role="listitem"
+            data-media-label="{{ media_view_label | escape }}"
+            aria-label="{% if media_view_label != blank %}Show {{ media_view_label | escape }}: {% endif %}{{ media_alt | escape }}"
           >
-            {{ media | image_url: width: 220 | image_tag:
-              class: 'pdp-thumb-image',
-              loading: 'lazy',
-              widths: '110, 160, 220',
-              sizes: '110px',
-              alt: media_alt
-            }}
+            <span class="pdp-thumb__frame">
+              {{ media | image_url: width: 220 | image_tag:
+                class: 'pdp-thumb-image',
+                loading: 'lazy',
+                widths: '110, 160, 220',
+                sizes: '110px',
+                alt: media_alt
+              }}
+            </span>
+            {%- if media_view_label != blank -%}<span class="pdp-thumb__label">{{ media_view_label }}</span>{%- endif -%}
           </button>
         {%- endif -%}
       {%- endif -%}
@@ -79,15 +95,23 @@
     return null;
   }
 
+  function galleryView(button) {
+    if (typeof window.MelatoPDPGalleryView === 'function') {
+      window.MelatoPDPGalleryView(button);
+      return;
+    }
+    thumbs.querySelectorAll('[data-pdp-thumb]').forEach(function (item) {
+      item.classList.remove('is-active');
+    });
+    button.classList.add('is-active');
+    mainImage.src = button.getAttribute('data-media-src');
+    mainImage.alt = button.getAttribute('data-media-alt') || mainImage.alt;
+    mainImage.removeAttribute('srcset');
+  }
+
   function bindThumb(button) {
     button.addEventListener('click', function () {
-      thumbs.querySelectorAll('[data-pdp-thumb]').forEach(function (item) {
-        item.classList.remove('is-active');
-      });
-      button.classList.add('is-active');
-      mainImage.src = button.getAttribute('data-media-src');
-      mainImage.alt = button.getAttribute('data-media-alt') || mainImage.alt;
-      mainImage.removeAttribute('srcset');
+      galleryView(button);
     });
   }
 
@@ -113,11 +137,9 @@
     });
     thumbs.setAttribute('data-variant-media-scoped', 'true');
 
-    var first = sources[0];
+    var first = thumbs.querySelector('[data-pdp-thumb]');
     if (first) {
-      mainImage.src = first.getAttribute('data-media-src');
-      mainImage.alt = first.getAttribute('data-media-alt') || mainImage.alt;
-      mainImage.removeAttribute('srcset');
+      galleryView(first);
     }
 
     var setHeading = root.querySelector('[id^="PDPSet-"]');

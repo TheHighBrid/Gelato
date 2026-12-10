@@ -1,0 +1,134 @@
+{% doc %}
+  Returns a canonical product-media view token for the PDP gallery.
+
+  Output format: "<key>|<localized label>", for example "front|Front" or
+  "detail|Détail". The key is used by gallery JavaScript; the label is the
+  visible view name. Both are empty when the position has no known view.
+
+  Source of truth is the media alt text, which the Product Page Bible formats as
+  "[Product Name] - [View Type] - [Colorway]". The variant media sync layer uses
+  "[Product Name], [Color], [View Type]", so both separators are understood and
+  only the view segment is inspected. When the alt names no view, the media
+  filename is checked, then the conventional gallery order is applied:
+
+  1 Front, 2 Back, 3 Macro/Close-up, 4 Side, 5 Inside Look, 6 Model Posing.
+
+  That order is the Product Page Bible approved style order. Nothing is invented
+  beyond the position in the product's own gallery, and positions past six stay
+  unlabelled rather than claiming a view the image may not show.
+
+  @param {media} media - Product media drop.
+  @param {number} index - 1-based image position among the product's image media.
+  @param {boolean} is_fr - French storefront flag.
+{% enddoc %}
+{%- liquid
+  assign view_key = ''
+  assign view_label = ''
+
+  assign media_alt = media.alt | default: '' | strip
+  assign media_alt_down = media_alt | downcase
+  assign media_src_down = media.preview_image.src | default: media.src | default: '' | downcase
+  assign media_src_down = media_src_down | replace: '_', '-'
+
+  assign view_haystack = ''
+
+  assign alt_dash_parts = media_alt | split: ' - '
+  assign alt_comma_parts = media_alt | split: ','
+
+  if alt_dash_parts.size >= 2
+    assign view_haystack = alt_dash_parts[1] | downcase | strip
+  elsif alt_comma_parts.size >= 3
+    assign view_haystack = alt_comma_parts[2] | downcase | strip
+  endif
+
+  if view_haystack == blank
+    assign view_haystack = media_alt_down
+  endif
+
+  if view_haystack contains 'back'
+    assign view_key = 'back'
+  elsif view_haystack contains 'inside' or view_haystack contains 'lining'
+    assign view_key = 'inside'
+  elsif view_haystack contains 'side' or view_haystack contains 'profile' or view_haystack contains '45' or view_haystack contains 'three quarter'
+    assign view_key = 'side'
+  elsif view_haystack contains 'detail' or view_haystack contains 'macro' or view_haystack contains 'close' or view_haystack contains 'texture' or view_haystack contains 'fabric' or view_haystack contains 'hardware'
+    assign view_key = 'detail'
+  elsif view_haystack contains 'model' or view_haystack contains 'editorial' or view_haystack contains 'worn' or view_haystack contains 'campaign' or view_haystack contains 'look'
+    assign view_key = 'model'
+  elsif view_haystack contains 'front'
+    assign view_key = 'front'
+  endif
+
+  if view_key == ''
+    if media_src_down contains '-back'
+      assign view_key = 'back'
+    elsif media_src_down contains '-inside'
+      assign view_key = 'inside'
+    elsif media_src_down contains '-side' or media_src_down contains '-profile' or media_src_down contains '-45'
+      assign view_key = 'side'
+    elsif media_src_down contains '-detail' or media_src_down contains '-macro' or media_src_down contains '-close'
+      assign view_key = 'detail'
+    elsif media_src_down contains '-model' or media_src_down contains '-editorial'
+      assign view_key = 'model'
+    elsif media_src_down contains '-front'
+      assign view_key = 'front'
+    endif
+  endif
+
+  if view_key == ''
+    case index
+      when 1
+        assign view_key = 'front'
+      when 2
+        assign view_key = 'back'
+      when 3
+        assign view_key = 'detail'
+      when 4
+        assign view_key = 'side'
+      when 5
+        assign view_key = 'inside'
+      when 6
+        assign view_key = 'model'
+    endcase
+  endif
+
+  case view_key
+    when 'front'
+      if is_fr
+        assign view_label = 'Avant'
+      else
+        assign view_label = 'Front'
+      endif
+    when 'back'
+      if is_fr
+        assign view_label = 'Dos'
+      else
+        assign view_label = 'Back'
+      endif
+    when 'detail'
+      if is_fr
+        assign view_label = 'Détail'
+      else
+        assign view_label = 'Detail'
+      endif
+    when 'side'
+      if is_fr
+        assign view_label = 'Côté'
+      else
+        assign view_label = 'Side'
+      endif
+    when 'inside'
+      if is_fr
+        assign view_label = 'Intérieur'
+      else
+        assign view_label = 'Inside'
+      endif
+    when 'model'
+      if is_fr
+        assign view_label = 'Sur le modèle'
+      else
+        assign view_label = 'On model'
+      endif
+  endcase
+-%}
+{{- view_key -}}|{{- view_label -}}

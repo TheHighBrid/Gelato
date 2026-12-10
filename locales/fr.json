@@ -51,6 +51,8 @@
     "out_of_stock": "Rupture de stock",
     "only_left": "Plus que {{ count }}",
     "low_stock": "Stock limité - {{ count }} restants",
+    "last_pieces": "Dernières pièces",
+    "in_stock": "En stock",
     "select_size": "Choisir la taille",
     "select_color": "Choisir la couleur",
     "size_guide": "Guide des tailles",

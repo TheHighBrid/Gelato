@@ -316,6 +316,11 @@
   data-surface="{{ section.settings.surface | escape }}"
 >
   {%- liquid
+    assign is_fr = false
+    if request.locale.iso_code == 'fr'
+      assign is_fr = true
+    endif
+
     assign crumb_collection = collection
     if crumb_collection == blank
       assign crumb_collection = product.collections.first
@@ -342,22 +347,127 @@
 
   <div class="pdp-shell">
     <div class="pdp-hero">
-      <div class="pdp-gallery" aria-label="{{ product.title | escape }} product gallery">
+      {%- liquid
+        assign gallery_color_option = product.options_by_name['Color'] | default: product.options_by_name['Colour'] | default: product.options_by_name['Couleur']
+        assign gallery_colorway = ''
+        if gallery_color_option
+          if gallery_color_option.position == 1
+            assign gallery_colorway = current_variant.option1
+          elsif gallery_color_option.position == 2
+            assign gallery_colorway = current_variant.option2
+          elsif gallery_color_option.position == 3
+            assign gallery_colorway = current_variant.option3
+          endif
+        endif
+
+        assign gallery_total = 0
+        assign gallery_image_position = 0
+        assign featured_position = 1
+        assign featured_image_position = 0
+        assign featured_is_image = false
+        for media in product.media limit: 12
+          assign gallery_total = gallery_total | plus: 1
+          if media.media_type == 'image' or media.media_type == blank
+            assign gallery_image_position = gallery_image_position | plus: 1
+          endif
+          if featured_media and media.id == featured_media.id
+            assign featured_position = gallery_total
+            if media.media_type == 'image' or media.media_type == blank
+              assign featured_is_image = true
+              assign featured_image_position = gallery_image_position
+            endif
+          endif
+        endfor
+        if gallery_total == 0
+          assign gallery_total = 1
+        endif
+
+        capture featured_view_raw
+          render 'melato-media-view-label', media: featured_media, index: featured_image_position, is_fr: is_fr
+        endcapture
+        assign featured_view_label = featured_view_raw | split: '|' | last | strip
+
+        assign featured_alt = featured_media.alt | strip
+        if featured_alt == blank
+          capture featured_alt
+            echo product.title
+            echo ' - '
+            if featured_view_label != blank
+              echo featured_view_label
+            else
+              echo 'Product view'
+            endif
+            if gallery_colorway != blank
+              echo ' - '
+              echo gallery_colorway
+            endif
+          endcapture
+          assign featured_alt = featured_alt | strip
+        endif
+      -%}
+      <div class="pdp-gallery" aria-label="{{ product.title | escape }}{% if is_fr %} — galerie produit{% else %} product gallery{% endif %}" data-pdp-gallery>
         {%- if featured_media -%}
-          {%- assign featured_alt = featured_media.alt | strip -%}
-          {%- if featured_alt == blank -%}{%- assign featured_alt = product.title | append: ' - Front - Product view' -%}{%- endif -%}
-          <div class="pdp-main-media">
+          <figure class="pdp-main-media" data-pdp-stage>
             {{ featured_media | image_url: width: 1800 | image_tag: class: 'pdp-main-image', loading: 'eager', fetchpriority: 'high', widths: '600, 900, 1200, 1500, 1800', sizes: '(min-width: 1000px) 55vw, 100vw', alt: featured_alt }}
-          </div>
+            <figcaption class="pdp-stage-meta">
+              <span class="pdp-view-tag" data-pdp-view-tag{% if featured_view_label == blank %} hidden{% endif %}>{{ featured_view_label }}</span>
+              <span class="pdp-view-count" data-pdp-view-count aria-hidden="true">{{ featured_position }} / {{ gallery_total }}</span>
+            </figcaption>
+          </figure>
         {%- endif -%}
 
         {%- if product.media.size > 1 -%}
-          <div class="pdp-thumbs" role="list" aria-label="Product image views">
-            {%- for media in product.media limit: 10 -%}
-              {%- assign media_alt = media.alt | strip -%}
-              {%- if media_alt == blank -%}{%- assign media_alt = product.title | append: ' - Product view ' | append: forloop.index -%}{%- endif -%}
-              <button class="pdp-thumb{% if media.id == featured_media.id %} is-active{% endif %}" type="button" data-pdp-thumb data-media-src="{{ media | image_url: width: 1800 }}" data-media-alt="{{ media_alt | escape }}" aria-label="Show {{ media_alt | escape }}" role="listitem">
-                {{ media | image_url: width: 220 | image_tag: class: 'pdp-thumb-image', loading: 'lazy', widths: '110, 160, 220', sizes: '110px', alt: media_alt }}
+          <div class="pdp-thumbs" role="group" aria-label="{% if is_fr %}Vues du produit{% else %}Product image views{% endif %}">
+            {%- assign media_image_index = 0 -%}
+            {%- for media in product.media limit: 12 -%}
+              {%- liquid
+                assign media_image = media.preview_image | default: media
+                assign media_label_index = 0
+                if media.media_type == 'image' or media.media_type == blank
+                  assign media_image_index = media_image_index | plus: 1
+                  assign media_label_index = media_image_index
+                endif
+
+                capture media_view_raw
+                  render 'melato-media-view-label', media: media, index: media_label_index, is_fr: is_fr
+                endcapture
+                assign media_view_key = media_view_raw | split: '|' | first | strip
+                assign media_view_label = media_view_raw | split: '|' | last | strip
+
+                assign media_alt = media.alt | strip
+                if media_alt == blank
+                  capture media_alt
+                    echo product.title
+                    echo ' - '
+                    if media_view_label != blank
+                      echo media_view_label
+                    else
+                      echo 'Product view '
+                      echo forloop.index
+                    endif
+                    if gallery_colorway != blank
+                      echo ' - '
+                      echo gallery_colorway
+                    endif
+                  endcapture
+                  assign media_alt = media_alt | strip
+                endif
+              -%}
+              <button
+                class="pdp-thumb{% if media.id == featured_media.id %} is-active{% endif %}"
+                type="button"
+                data-pdp-thumb
+                data-media-src="{{ media_image | image_url: width: 1800 }}"
+                data-media-alt="{{ media_alt | escape }}"
+                data-media-view="{{ media_view_key | escape }}"
+                data-media-label="{{ media_view_label | escape }}"
+                aria-label="{% if media_view_label != blank %}{% if is_fr %}Afficher {{ media_view_label | escape }} :{% else %}Show {{ media_view_label | escape }}:{% endif %} {% endif %}{{ media_alt | escape }}"
+                aria-pressed="{% if media.id == featured_media.id %}true{% else %}false{% endif %}"
+              >
+                <span class="pdp-thumb__frame">
+                  {{ media_image | image_url: width: 220 | image_tag: class: 'pdp-thumb-image', loading: 'lazy', widths: '110, 160, 220', sizes: '110px', alt: media_alt }}
+                </span>
+                {%- if media_view_label != blank -%}<span class="pdp-thumb__label">{{ media_view_label }}</span>{%- endif -%}
               </button>
             {%- endfor -%}
           </div>
@@ -366,10 +476,6 @@
 
       <div class="pdp-buybox">
         {%- liquid
-          assign is_fr = false
-          if request.locale.iso_code == 'fr'
-            assign is_fr = true
-          endif
           assign pdp_eyebrow = section.settings.eyebrow
           if is_fr and pdp_eyebrow == 'Product focus'
             assign pdp_eyebrow = 'Focus produit'
@@ -385,6 +491,59 @@
           <span class="pdp-price">{{ current_variant.price | money_with_currency }}</span>
           {%- if current_variant.compare_at_price > current_variant.price -%}<s class="pdp-compare">{{ current_variant.compare_at_price | money_with_currency }}</s>{%- endif -%}
         </div>
+
+        {%- liquid
+          assign stock_state = 'in'
+          assign stock_label = 'In stock'
+          assign available_variant_count = 0
+          for variant in product.variants
+            if variant.available
+              assign available_variant_count = available_variant_count | plus: 1
+            endif
+          endfor
+
+          if product.available == false
+            assign stock_state = 'out'
+          elsif current_variant.available == false
+            assign stock_state = 'out'
+          elsif current_variant.inventory_management == 'shopify' and current_variant.inventory_policy != 'continue' and current_variant.inventory_quantity > 0 and current_variant.inventory_quantity <= 4
+            assign stock_state = 'low'
+          endif
+
+          case stock_state
+            when 'out'
+              if available_variant_count > 0
+                if is_fr
+                  assign stock_label = 'Épuisé dans cette taille'
+                else
+                  assign stock_label = 'Sold out in this size'
+                endif
+              else
+                if is_fr
+                  assign stock_label = 'Épuisé'
+                else
+                  assign stock_label = 'Sold out'
+                endif
+              endif
+              assign stock_state = 'out'
+            when 'low'
+              if is_fr
+                assign stock_label = 'Plus que ' | append: current_variant.inventory_quantity | append: ' en stock'
+              else
+                assign stock_label = 'Only ' | append: current_variant.inventory_quantity | append: ' left'
+              endif
+            else
+              if is_fr
+                assign stock_label = 'En stock'
+              else
+                assign stock_label = 'In stock'
+              endif
+          endcase
+        -%}
+        <p class="pdp-availability" data-pdp-availability data-stock-state="{{ stock_state }}" role="status">
+          <span class="pdp-availability__dot" aria-hidden="true"></span>
+          <span data-pdp-availability-label>{{ stock_label }}</span>
+        </p>
 
         {%- assign has_inline_size_guide_link = false -%}
         {% form 'product', product, id: product_form_id, class: 'pdp-form' %}
@@ -638,13 +797,42 @@
     }catch(error){}
   }
 
+  function galleryView(button){
+    if(!button)return;
+    var thumbList=Array.prototype.slice.call(section.querySelectorAll('[data-pdp-thumb]'));
+    thumbList.forEach(function(item){item.classList.remove('is-active');item.setAttribute('aria-pressed','false')});
+    button.classList.add('is-active');
+    button.setAttribute('aria-pressed','true');
+
+    var viewTag=section.querySelector('[data-pdp-view-tag]');
+    var viewLabel=button.getAttribute('data-media-label')||'';
+    if(viewTag){viewTag.textContent=viewLabel;viewTag.hidden=!viewLabel}
+
+    var viewCount=section.querySelector('[data-pdp-view-count]');
+    if(viewCount&&thumbList.length){viewCount.textContent=(thumbList.indexOf(button)+1)+' / '+thumbList.length}
+
+    if(mainImage){mainImage.src=button.getAttribute('data-media-src');mainImage.alt=button.getAttribute('data-media-alt')||mainImage.alt;mainImage.removeAttribute('srcset')}
+  }
+  window.MelatoPDPGalleryView=galleryView;
   section.querySelectorAll('[data-pdp-thumb]').forEach(function(button){
-    button.addEventListener('click',function(){
-      section.querySelectorAll('[data-pdp-thumb]').forEach(function(item){item.classList.remove('is-active')});
-      button.classList.add('is-active');
-      if(mainImage){mainImage.src=button.getAttribute('data-media-src');mainImage.alt=button.getAttribute('data-media-alt')||mainImage.alt;mainImage.removeAttribute('srcset')}
-    });
+    button.addEventListener('click',function(){galleryView(button)});
   });
+
+  function availabilityInfo(variant){
+    var french={{ request.locale.iso_code | json }}==='fr';
+    if(!variant||!variant.available){return{state:'out',label:french?'Épuisé':'Sold out'}}
+    if(variant.inventory_management==='shopify'&&variant.inventory_policy!=='continue'&&variant.inventory_quantity>0&&variant.inventory_quantity<=4){
+      return{state:'low',label:(french?'Plus que ':'Only ')+variant.inventory_quantity+(french?' en stock':' left')}
+    }
+    return{state:'in',label:french?'En stock':'In stock'}
+  }
+  function updateAvailability(info){
+    var host=section.querySelector('[data-pdp-availability]');
+    if(!host||!info)return;
+    host.setAttribute('data-stock-state',info.state);
+    var label=host.querySelector('[data-pdp-availability-label]');
+    if(label)label.textContent=info.label;
+  }
 
   function formatMoney(cents){if(window.Shopify&&Shopify.formatMoney)return Shopify.formatMoney(cents,{{ shop.money_format | json }});return '$'+(cents/100).toFixed(2)}
   function selections(){return Array.prototype.map.call(section.querySelectorAll('.pdp-option'),function(fieldset){var selected=fieldset.querySelector('input:checked');return selected?selected.value:null})}
@@ -661,6 +849,7 @@
         button.textContent=unavailableText;
         button.classList.add('pdp-atc--oos');
       });
+      updateAvailability({state:'out',label:unavailableText});
       return;
     }
     var idInput=form.querySelector('[data-variant-id]');if(idInput)idInput.value=variant.id;
@@ -669,6 +858,7 @@
     var isFr = {{ request.locale.iso_code | json }} === 'fr';
     var atcText = variant.available ? (isFr ? 'Ajouter au panier' : 'Add to cart') : (isFr ? 'Rupture de stock' : 'Out of stock');
     [section.querySelector('[data-pdp-atc]'),section.querySelector('[data-pdp-sticky-button]')].forEach(function(button){if(!button)return;button.disabled=!variant.available;button.textContent=atcText;button.classList.toggle('pdp-atc--oos',!variant.available)});
+    updateAvailability(availabilityInfo(variant));
     if(variant.featured_image&&mainImage){mainImage.src=variant.featured_image.src;mainImage.removeAttribute('srcset')}
     var url=new URL(window.location.href);url.searchParams.set('variant',variant.id);window.history.replaceState({},'',url.toString());
     document.dispatchEvent(new CustomEvent('variant:change',{detail:{variant:variant}}));
@@ -724,12 +914,25 @@
 #MelatoPDP-{{ section.id }} .pdp-crumb__current{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--pdp-text);letter-spacing:.06em;text-transform:none;font-size:12px}
 #MelatoPDP-{{ section.id }} .pdp-hero{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(360px,.92fr);gap:28px;align-items:start}
 #MelatoPDP-{{ section.id }} .pdp-main-media,#MelatoPDP-{{ section.id }} .pdp-buybox,#MelatoPDP-{{ section.id }} .pdp-panel,#MelatoPDP-{{ section.id }} .pdp-spec,#MelatoPDP-{{ section.id }} .pdp-set-card{background:var(--pdp-surface);border:1px solid var(--border-subtle);border-radius:0;box-shadow:none}
-#MelatoPDP-{{ section.id }} .pdp-main-media{overflow:hidden;padding:12px}
+#MelatoPDP-{{ section.id }} .pdp-main-media{position:relative;overflow:hidden;padding:12px;margin:0}
 #MelatoPDP-{{ section.id }} .pdp-main-image{display:block;width:100%;height:auto;border-radius:18px}
+#MelatoPDP-{{ section.id }} .pdp-stage-meta{position:absolute;right:22px;bottom:22px;left:22px;display:flex;align-items:center;justify-content:space-between;gap:10px;pointer-events:none}
+#MelatoPDP-{{ section.id }} .pdp-view-tag{display:inline-flex;align-items:center;min-height:24px;padding:0 10px;background:color-mix(in srgb,var(--pdp-text) 88%,transparent);color:var(--pdp-bg);font-size:10px;letter-spacing:.18em;text-transform:uppercase;line-height:1}
+#MelatoPDP-{{ section.id }} .pdp-view-tag[hidden]{display:none}
+#MelatoPDP-{{ section.id }} .pdp-view-count{padding:4px 8px;background:color-mix(in srgb,var(--pdp-bg) 82%,transparent);color:var(--pdp-text);font-size:10px;letter-spacing:.14em;font-variant-numeric:tabular-nums}
 #MelatoPDP-{{ section.id }} .pdp-thumbs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:12px}
-#MelatoPDP-{{ section.id }} .pdp-thumb{background:var(--pdp-surface);border:1px solid var(--border-subtle);border-radius:0;padding:7px;cursor:pointer}
-#MelatoPDP-{{ section.id }} .pdp-thumb.is-active{border-color:var(--melato-pdp-section-title)}
-#MelatoPDP-{{ section.id }} .pdp-thumb-image{display:block;width:100%;height:auto;border-radius:12px}
+#MelatoPDP-{{ section.id }} .pdp-thumb{display:flex;flex-direction:column;gap:6px;align-items:stretch;background:var(--pdp-surface);border:1px solid var(--border-subtle);border-radius:0;padding:6px;cursor:pointer;text-align:center}
+#MelatoPDP-{{ section.id }} .pdp-thumb:hover{border-color:color-mix(in srgb,var(--pdp-text) 45%,transparent)}
+#MelatoPDP-{{ section.id }} .pdp-thumb.is-active{border-color:var(--melato-pdp-section-title);box-shadow:inset 0 0 0 1px var(--melato-pdp-section-title)}
+#MelatoPDP-{{ section.id }} .pdp-thumb__frame{display:block;overflow:hidden}
+#MelatoPDP-{{ section.id }} .pdp-thumb-image{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:12px}
+#MelatoPDP-{{ section.id }} .pdp-thumb__label{display:block;overflow:hidden;color:var(--pdp-muted);font-size:9px;letter-spacing:.14em;line-height:1.3;text-overflow:ellipsis;text-transform:uppercase;white-space:nowrap}
+#MelatoPDP-{{ section.id }} .pdp-thumb.is-active .pdp-thumb__label{color:var(--pdp-text)}
+#MelatoPDP-{{ section.id }} .pdp-availability{display:flex;align-items:center;gap:8px;margin:-6px 0 18px;color:var(--pdp-muted);font-size:11px;letter-spacing:.12em;text-transform:uppercase}
+#MelatoPDP-{{ section.id }} .pdp-availability__dot{width:7px;height:7px;border-radius:50%;background:currentColor;flex:0 0 auto}
+#MelatoPDP-{{ section.id }} .pdp-availability[data-stock-state="in"]{color:#2f6b46}
+#MelatoPDP-{{ section.id }} .pdp-availability[data-stock-state="low"]{color:#8a5a12}
+#MelatoPDP-{{ section.id }} .pdp-availability[data-stock-state="out"]{color:#8a2a2a}
 #MelatoPDP-{{ section.id }} .pdp-buybox{position:sticky;top:22px;padding:28px}
 #MelatoPDP-{{ section.id }} .pdp-eyebrow{margin:0 0 12px;color:var(--melato-pdp-section-title);font-size:11px;letter-spacing:.24em;text-transform:uppercase;font-weight:500}
 #MelatoPDP-{{ section.id }} .pdp-title{margin:0 0 14px;font-size:clamp(34px,5vw,66px);line-height:.92;letter-spacing:-.045em;text-transform:uppercase}
@@ -793,7 +996,7 @@
 #MelatoPDP-{{ section.id }} .pdp-sticky-atc button{min-height:46px;padding:0 18px}
 html .melato-product-header-tint{background:color-mix(in srgb,var(--surface-page) 90%,var(--melato-pdp-header-tint,var(--surface-page)) 10%)!important;transition:background-color .8s ease,border-color .8s ease!important;border-bottom-color:color-mix(in srgb,var(--melato-pdp-header-tint,#fff) 24%,transparent)!important;backdrop-filter:blur(14px)}
 @media(max-width:1000px){#MelatoPDP-{{ section.id }} .pdp-hero{grid-template-columns:1fr}#MelatoPDP-{{ section.id }} .pdp-buybox{position:static}#MelatoPDP-{{ section.id }} .pdp-spec-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:749px){#MelatoPDP-{{ section.id }}{padding-top:18px;padding-bottom:84px}#MelatoPDP-{{ section.id }} .pdp-crumb{padding-top:14px}#MelatoPDP-{{ section.id }} .pdp-crumb__inner{width:min(100% - 24px,1440px)}#MelatoPDP-{{ section.id }} .pdp-crumb__current{display:none}#MelatoPDP-{{ section.id }} .pdp-crumb__trail{font-size:10px}#MelatoPDP-{{ section.id }} .pdp-shell{width:min(100% - 24px,1440px)}#MelatoPDP-{{ section.id }} .pdp-buybox,#MelatoPDP-{{ section.id }} .pdp-panel{padding:20px;border-radius:22px}#MelatoPDP-{{ section.id }} .pdp-title{font-size:38px}#MelatoPDP-{{ section.id }} .pdp-spec-grid,#MelatoPDP-{{ section.id }} .pdp-set-grid{grid-template-columns:1fr}#MelatoPDP-{{ section.id }} .pdp-thumbs{grid-template-columns:repeat(4,minmax(0,1fr))}#MelatoPDP-{{ section.id }} .pdp-sticky-atc.is-visible{display:flex}}
+@media(max-width:749px){#MelatoPDP-{{ section.id }}{padding-top:18px;padding-bottom:84px}#MelatoPDP-{{ section.id }} .pdp-crumb{padding-top:14px}#MelatoPDP-{{ section.id }} .pdp-crumb__inner{width:min(100% - 24px,1440px)}#MelatoPDP-{{ section.id }} .pdp-crumb__current{display:none}#MelatoPDP-{{ section.id }} .pdp-crumb__trail{font-size:10px}#MelatoPDP-{{ section.id }} .pdp-shell{width:min(100% - 24px,1440px)}#MelatoPDP-{{ section.id }} .pdp-buybox,#MelatoPDP-{{ section.id }} .pdp-panel{padding:20px;border-radius:22px}#MelatoPDP-{{ section.id }} .pdp-title{font-size:38px}#MelatoPDP-{{ section.id }} .pdp-spec-grid,#MelatoPDP-{{ section.id }} .pdp-set-grid{grid-template-columns:1fr}#MelatoPDP-{{ section.id }} .pdp-thumbs{grid-template-columns:repeat(3,minmax(0,1fr))}#MelatoPDP-{{ section.id }} .pdp-sticky-atc.is-visible{display:flex}}
 @media(prefers-reduced-motion:reduce){#MelatoPDP-{{ section.id }} .melato-pdp-bible-section-title,html .melato-product-header-tint{transition:none!important}}
 #MelatoPDP-{{ section.id }} .pdp-buybox{border:0;box-shadow:none;padding:28px 0;background:transparent}
 </style>

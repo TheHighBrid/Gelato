@@ -2227,3 +2227,62 @@ h1,
     background-color: var(--surface-studio) !important;
   }
 }
+
+/* ===== Milestone 3 — collection merchandising =====
+   Card-level availability so a shopper can compare the OVUM grid without
+   opening each product. Sold-out pieces keep the existing badge; the text line
+   adds the same signal in the information column, where it lines up with price.
+   "Last pieces" only appears when Shopify reports real tracked inventory of
+   four units or fewer across the product's variants. */
+.product-card__availability {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  font-family: var(--font-commerce, inherit);
+  font-size: 11px;
+  line-height: 1.4;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--text-secondary, #595959);
+}
+
+.product-card__availability-dot {
+  flex: 0 0 auto;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.product-card__availability--in { color: var(--text-secondary, #6a655c); }
+.product-card__availability--out { color: #8a2a2a; }
+.product-card__availability--low { color: #8a5a12; }
+
+/* Comparable grid rhythm: two-line titles keep price and availability on the
+   same baseline row across the visible products. */
+.melato-collection .product-card {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 100%;
+}
+
+.melato-collection .product-card__heading {
+  min-height: calc(2 * 1.25em);
+  margin: 0;
+}
+
+.melato-collection .product-card__title {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  line-height: 1.25;
+  text-overflow: ellipsis;
+}
+
+.melato-collection .product-card__info { gap: 4px; }
+
+.melato-collection .product-card__price { margin-top: 2px; }
+
+.melato-collection .melato-product-grid__item { display: flex; }
