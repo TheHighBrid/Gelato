@@ -1,0 +1,48 @@
+{% comment %}
+  Cart line identity: the selected size and colour for one cart line.
+
+  Inputs:
+    item  - a Shopify cart line item
+    is_fr - true on the French storefront
+
+  Prefers the line item's own option/value pairs so two sizes of one product
+  read as separate, named lines. Falls back to the variant title split on
+  Shopify's " / " separator, and then to the product option names so the
+  fallback still labels each value. Prints nothing when the line has no
+  meaningful options, which keeps one-size accessories clean.
+{% endcomment %}
+{%- liquid
+  assign line_option_pairs = item.options_with_values
+  assign line_option_count = 0
+-%}
+{%- capture line_option_markup -%}
+  {%- if line_option_pairs != blank -%}
+    {%- for option in line_option_pairs -%}
+      {%- liquid
+        assign option_value = option.value | default: option.selected_value | strip
+        assign value_down = option_value | downcase
+      -%}
+      {%- if option_value != blank and value_down != 'default title' -%}
+        {%- if line_option_count > 0 -%}<span class="cart-item__option-sep" aria-hidden="true">·</span>{%- endif -%}
+        {%- render 'melato-cart-option', name: option.name, value: option_value, is_fr: is_fr -%}
+        {%- assign line_option_count = line_option_count | plus: 1 -%}
+      {%- endif -%}
+    {%- endfor -%}
+  {%- elsif item.variant.title != blank and item.variant.title != 'Default Title' -%}
+    {%- assign fallback_values = item.variant.title | split: ' / ' -%}
+    {%- assign fallback_names = item.product.options -%}
+    {%- for fallback_value in fallback_values -%}
+      {%- liquid
+        assign option_value = fallback_value | strip
+        assign value_down = option_value | downcase
+        assign option_name = fallback_names[forloop.index0] | default: '' | strip
+      -%}
+      {%- if option_value != blank and value_down != 'default title' -%}
+        {%- if line_option_count > 0 -%}<span class="cart-item__option-sep" aria-hidden="true">·</span>{%- endif -%}
+        {%- render 'melato-cart-option', name: option_name, value: option_value, is_fr: is_fr -%}
+        {%- assign line_option_count = line_option_count | plus: 1 -%}
+      {%- endif -%}
+    {%- endfor -%}
+  {%- endif -%}
+{%- endcapture -%}
+{%- if line_option_count > 0 -%}<span class="cart-item__variant" data-line-options>{{ line_option_markup }}</span>{%- endif -%}

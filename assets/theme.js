@@ -395,6 +395,9 @@ const Cart = {
   bindCartEvents() {
     // Qty steppers
     document.addEventListener('click', async e => {
+      // The drawer and the full cart are owned by assets/melato-cart-drawer.js,
+      // which keeps both surfaces in sync and reports rejected quantities.
+      if (e.target.closest('.cart-drawer, [data-main-cart-section]')) return;
       const btn = e.target.closest('[data-qty-change]');
       if (!btn) return;
       const line  = btn.dataset.line;
@@ -409,6 +412,7 @@ const Cart = {
 
     // Qty input direct edit
     document.addEventListener('change', async e => {
+      if (e.target.closest('.cart-drawer, [data-main-cart-section]')) return;
       const input = e.target.closest('.qty-stepper__value');
       if (!input) return;
       const line = input.dataset.line;

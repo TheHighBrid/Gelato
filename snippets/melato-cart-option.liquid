@@ -1,0 +1,45 @@
+{% comment %}
+  One cart line option, rendered for people rather than machines.
+
+  Inputs:
+    name  - the product option name (for example Size, Color, Title)
+    value - the selected value for this line (for example M, Blackmail, One Size)
+    is_fr - true on the French storefront
+
+  A one-size line reads as "One size" / "Taille unique" instead of
+  "Size One Size", and a default-title line prints nothing at all so the bag
+  never shows an empty size label.
+{% endcomment %}
+{%- liquid
+  assign option_name = name | default: '' | strip
+  assign option_value = value | default: '' | strip
+  assign name_down = option_name | downcase
+  assign value_down = option_value | downcase
+  assign suppress_name = false
+
+  if value_down == 'one size'
+    assign suppress_name = true
+    if is_fr
+      assign option_value = 'Taille unique'
+    else
+      assign option_value = 'One size'
+    endif
+  endif
+
+  if name_down == 'title'
+    assign suppress_name = true
+  endif
+
+  if is_fr and suppress_name == false
+    if name_down == 'size'
+      assign option_name = 'Taille'
+    elsif name_down == 'color' or name_down == 'colour'
+      assign option_name = 'Couleur'
+    endif
+  endif
+-%}
+{%- if suppress_name -%}
+  <span class="cart-item__option cart-item__option--single"><span class="cart-item__option-value">{{ option_value | escape }}</span></span>
+{%- else -%}
+  <span class="cart-item__option"><span class="cart-item__option-name">{{ option_name | escape }}</span> <span class="cart-item__option-value">{{ option_value | escape }}</span></span>
+{%- endif -%}
