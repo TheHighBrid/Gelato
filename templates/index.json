@@ -21,9 +21,9 @@
         "secondary_link": "/pages/living-lookbook",
         "heading": "THUNDERSTORM AMBER ALERT",
         "center_heading": true,
-        "video_url": "https://cdn.shopify.com/videos/c/vp/b3a58df4e13d4a868b5e6411972adab7/b3a58df4e13d4a868b5e6411972adab7.HD-1080p-7.2Mbps-93650307.mp4",
-        "mobile_video_url": "https://cdn.shopify.com/videos/c/vp/b3a58df4e13d4a868b5e6411972adab7/b3a58df4e13d4a868b5e6411972adab7.SD-480p-1.5Mbps-95096030.mp4",
-        "cover_image": "shopify://shop_images/Melato.ca__EL_TLL_FRAME_100_AP.png",
+        "video_url": "https://cdn.shopify.com/videos/c/vp/cd91e195072e400bbf088f4ddb44503f/cd91e195072e400bbf088f4ddb44503f.SD-480p-1.5Mbps-104713725.mp4",
+        "mobile_video_url": "https://cdn.shopify.com/videos/c/vp/cd91e195072e400bbf088f4ddb44503f/cd91e195072e400bbf088f4ddb44503f.SD-480p-1.5Mbps-104713725.mp4",
+        "cover_image": "shopify://shop_images/1000030088.jpg",
         "autoplay": true,
         "full_width": true,
         "aspect_ratio": "1/1"
@@ -178,8 +178,8 @@
       "type": "announcement-marquee",
       "name": "Announcement Marquee",
       "settings": {
-        "ticker_text": "Private previews by appointment · Tanger Outlets Ottawa, Suite 305 · Book via support@melato.ca",
         "contact_url": "/pages/contact",
+        "ticker_text": "Private previews by appointment · Tanger Outlets Ottawa, Suite 305 · Book via support@melato.ca",
         "divider_char": "✦",
         "scroll_speed": 60,
         "bar_height": 38,
