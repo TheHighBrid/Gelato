@@ -12,180 +12,10 @@
     "melato_editorial_Bq6dnr": {
       "type": "melato-editorial",
       "blocks": {
-        "scene_teGiaC": {
-          "type": "scene",
-          "settings": {
-            "image": "shopify://shop_images/Woman_putting_on_stockings_fdfebb46_2K.jpg",
-            "codename": "EXHIBIT-00",
-            "alt": "",
-            "act": "THE SCENE",
-            "product": ""
-          }
-        },
-        "scene_UbTDMT": {
-          "type": "scene",
-          "settings": {
-            "image": "shopify://shop_images/Man_crouching_in_denim_outfit_aa8fc392_2K.jpg",
-            "codename": "EXHIBIT-00",
-            "alt": "",
-            "act": "THE SCENE",
-            "product": "nwar-velour-track-jacket"
-          }
-        },
-        "scene_3xy3jD": {
-          "type": "scene",
-          "settings": {
-            "image": "shopify://shop_images/file_00000000d15c81f592840e315ab5b4a9.png",
-            "codename": "EXHIBIT-00",
-            "alt": "",
-            "act": "THE SCENE",
-            "product": ""
-          }
-        },
-        "scene_KdjDPC": {
-          "type": "scene",
-          "settings": {
-            "image": "shopify://shop_images/Two_young_men_outdoors_0523273a_2K.jpg",
-            "codename": "EXHIBIT-00",
-            "alt": "",
-            "act": "THE SCENE",
-            "product": ""
-          }
-        },
-        "scene_UNpJ8n": {
-          "type": "scene",
-          "settings": {
-            "image": "shopify://shop_images/file_000000006e3881f5a46943b6e4b56905.png",
-            "codename": "EXHIBIT-00",
-            "alt": "",
-            "act": "THE SCENE",
-            "product": ""
-          }
-        },
-        "scene_xgAbfa": {
-          "type": "scene",
-          "settings": {
-            "image": "shopify://shop_images/file_00000000cc5481f598158baf6a049d00.png",
-            "codename": "EXHIBIT-00",
-            "alt": "",
-            "act": "THE SCENE",
-            "product": ""
-          }
-        },
-        "scene_q9YpA9": {
-          "type": "scene",
-          "settings": {
-            "image": "shopify://shop_images/87596250_1791654018122133_5c6358c0-3e0a-4e66-9163-1f86f9138830.jpg",
-            "codename": "EXHIBIT-00",
-            "alt": "",
-            "act": "THE SCENE",
-            "product": ""
-          }
-        },
-        "scene_RfhWVT": {
-          "type": "scene",
-          "settings": {
-            "image": "shopify://shop_images/998918794_1796451729317720.jpg",
-            "codename": "EXHIBIT-00",
-            "alt": "",
-            "act": "THE SCENE",
-            "product": ""
-          }
-        },
-        "scene_KkYGiz": {
-          "type": "scene",
-          "settings": {
-            "image": "shopify://shop_images/file_00000000bbf481f5933d9031f45ed0da.png",
-            "codename": "EXHIBIT-00",
-            "alt": "",
-            "act": "THE SCENE",
-            "product": ""
-          }
-        },
-        "scene_fknQCE": {
-          "type": "scene",
-          "settings": {
-            "image": "shopify://shop_images/file_00000000e27c81f5888030b77079fc4c.png",
-            "codename": "EXHIBIT-00",
-            "alt": "",
-            "act": "THE SCENE",
-            "product": ""
-          }
-        },
-        "scene_BLxqVf": {
-          "type": "scene",
-          "settings": {
-            "image": "shopify://shop_images/my-project-page-1_15.jpg",
-            "codename": "EXHIBIT-00",
-            "alt": "",
-            "act": "THE SCENE",
-            "product": ""
-          }
-        },
-        "scene_qrrfAr": {
-          "type": "scene",
-          "disabled": true,
-          "settings": {
-            "image": "shopify://shop_images/1010833538_1795681896094317_c9b93e9d-a31b-4ad0-a5e4-8281136bd9cf.png",
-            "codename": "EXHIBIT-00",
-            "alt": "",
-            "act": "THE SCENE",
-            "product": ""
-          }
-        },
-        "scene_JEeGPq": {
-          "type": "scene",
-          "settings": {
-            "image": "shopify://shop_images/Macro_photography_of_image_detail_b0d0e35d_2K.jpg",
-            "codename": "EXHIBIT-00",
-            "alt": "",
-            "act": "THE SCENE",
-            "product": ""
-          }
-        },
-        "scene_xRHz7X": {
-          "type": "scene",
-          "settings": {
-            "codename": "EXHIBIT-00",
-            "alt": "",
-            "act": "THE SCENE",
-            "product": ""
-          }
-        },
-        "scene_qXckAk": {
-          "type": "scene",
-          "settings": {
-            "image": "shopify://shop_images/file_000000003bf081f5ab3955ceec7c730c.png",
-            "codename": "EXHIBIT-00",
-            "alt": "",
-            "act": "THE SCENE",
-            "product": ""
-          }
-        },
-        "scene_UKAaMP": {
-          "type": "scene",
-          "settings": {
-            "image": "shopify://shop_images/390648978_1795319655605563.png",
-            "codename": "EXHIBIT-00",
-            "alt": "",
-            "act": "THE SCENE",
-            "product": ""
-          }
-        },
-        "scene_8pqg88": {
-          "type": "scene",
-          "settings": {
-            "image": "shopify://shop_images/Woman_adjusting_television_antenna_8e0a4109_2K.jpg",
-            "codename": "EXHIBIT-00",
-            "alt": "",
-            "act": "THE WITNESSES",
-            "product": ""
-          }
-        },
         "scene_tp6Ahp": {
           "type": "scene",
           "settings": {
-            "image": "shopify://shop_images/1000022886.jpg",
+            "image": "shopify://shop_images/file_00000000394881f594415fa3c79a2776.png",
             "codename": "EXHIBIT-03",
             "alt": "",
             "act": "THE WITNESSES",
@@ -195,21 +25,21 @@
         "scene_Fd3WUE": {
           "type": "scene",
           "settings": {
-            "image": "shopify://shop_images/1000024466.jpg",
+            "image": "shopify://shop_images/file_00000000155881f5996cc1a4df606c50.png",
             "codename": "EXHIBIT-00",
             "alt": "",
             "act": "THE SCENE",
-            "product": "chu-velour-track-jacket"
+            "product": ""
           }
         },
         "scene_rrkTbn": {
           "type": "scene",
           "settings": {
-            "image": "shopify://shop_images/1000024349.png",
+            "image": "shopify://shop_images/495471036_1792504120423097.jpg",
             "codename": "EXHIBIT-00",
             "alt": "",
             "act": "THE SCENE",
-            "product": "blacklist-sunglasses-1"
+            "product": ""
           }
         },
         "scene_LxzbCe": {
@@ -255,11 +85,11 @@
         "scene_QpHBkj": {
           "type": "scene",
           "settings": {
-            "image": "shopify://shop_images/1000023580.png",
+            "image": "shopify://shop_images/644513553_1792504130606817_2.jpg",
             "codename": "EXHIBIT-03",
             "alt": "",
             "act": "THE WITNESSES",
-            "product": "pinkognito-sunglasses"
+            "product": "coat-of-silence-gloss-trench"
           }
         },
         "scene_FacxaG": {
@@ -275,27 +105,27 @@
         "scene_TWteYY": {
           "type": "scene",
           "settings": {
-            "image": "shopify://shop_images/1000024450.png",
+            "image": "shopify://shop_images/file_00000000fafc81f5869c86f44445d69c.png",
             "codename": "EXHIBIT-02",
             "alt": "",
             "act": "THE SCENE",
-            "product": "crush-theory-velour-track-jacket"
+            "product": ""
           }
         },
         "scene_tGrJpT": {
           "type": "scene",
           "settings": {
-            "image": "shopify://shop_images/1000017640.png",
+            "image": "shopify://shop_images/file_00000000b0bc81f5a7299b504f2e0fe7.png",
             "codename": "EXHIBIT-03",
             "alt": "",
             "act": "THE SCENE",
-            "product": "brow-sunglasses"
+            "product": ""
           }
         },
         "scene_cdcWYf": {
           "type": "scene",
           "settings": {
-            "image": "shopify://shop_images/Meloto_Editorial_Shot_0473_Melato.ca.png",
+            "image": "shopify://shop_images/file_000000007958720c8981597dfd26896a.png",
             "codename": "EXHIBIT-03",
             "alt": "",
             "act": "THE EVIDENCE",
@@ -305,7 +135,7 @@
         "scene_LtmnCm": {
           "type": "scene",
           "settings": {
-            "image": "shopify://shop_images/file_00000000394881f594415fa3c79a2776.png",
+            "image": "shopify://shop_images/cobalt_editorial_reclining.png",
             "codename": "EXHIBIT-03",
             "alt": "",
             "act": "THE SCENE",
@@ -325,31 +155,41 @@
         "scene_7j7KJy": {
           "type": "scene",
           "settings": {
-            "image": "shopify://shop_images/1000024396.jpg",
+            "image": "shopify://shop_images/893573318_1792080381022191.jpg",
             "codename": "EXHIBIT-03",
             "alt": "",
             "act": "THE SCENE",
-            "product": "clockout-velour-track-jacket"
+            "product": ""
           }
         },
         "scene_UiYjVT": {
           "type": "scene",
           "settings": {
-            "image": "shopify://shop_images/file_000000006cb481f592566e6a01fc5d57.jpg",
+            "image": "shopify://shop_images/217719321_1792504183681997_1.jpg",
             "codename": "EXHIBIT-03",
             "alt": "",
             "act": "THE SCENE",
-            "product": "detour-tee"
+            "product": ""
+          }
+        },
+        "scene_a3NT9W": {
+          "type": "scene",
+          "settings": {
+            "image": "shopify://shop_images/1058352147_1792753406461918.jpg",
+            "codename": "EXHIBIT-03",
+            "alt": "",
+            "act": "THE WITNESSES",
+            "product": ""
           }
         },
         "scene_XTNrnr": {
           "type": "scene",
           "settings": {
-            "image": "shopify://shop_images/978369049_1792435461615090.jpg",
+            "image": "shopify://shop_images/131647733_1792504141764646.jpg",
             "codename": "EXHIBIT-03",
             "alt": "",
             "act": "THE WITNESSES",
-            "product": "conquista-velour-track-jacket"
+            "product": ""
           }
         },
         "scene_cVmAzy": {
@@ -365,11 +205,11 @@
         "scene_KribXK": {
           "type": "scene",
           "settings": {
-            "image": "shopify://shop_images/The-Living-Lookbook-Editorial-Photoshoot-Frames-by-Melato_4_1.jpg",
+            "image": "shopify://shop_images/421367034_1792072396171770.jpg",
             "codename": "EXHIBIT-03",
             "alt": "",
             "act": "THE SCENE",
-            "product": "ojos-velour-track-jacket"
+            "product": ""
           }
         },
         "scene_dmbFNz": {
@@ -409,7 +249,7 @@
             "codename": "EXHIBIT-03",
             "alt": "",
             "act": "THE SCENE",
-            "product": "coat-of-silence-gloss-trench"
+            "product": ""
           }
         },
         "scene_nUtwwq": {
@@ -419,7 +259,7 @@
             "codename": "EXHIBIT-03",
             "alt": "",
             "act": "THE SCENE",
-            "product": "rossoneiri-satin-track-jacket"
+            "product": ""
           }
         },
         "scene_TCXXQJ": {
@@ -464,23 +304,6 @@
         }
       },
       "block_order": [
-        "scene_teGiaC",
-        "scene_UbTDMT",
-        "scene_3xy3jD",
-        "scene_KdjDPC",
-        "scene_UNpJ8n",
-        "scene_xgAbfa",
-        "scene_q9YpA9",
-        "scene_RfhWVT",
-        "scene_KkYGiz",
-        "scene_fknQCE",
-        "scene_BLxqVf",
-        "scene_qrrfAr",
-        "scene_JEeGPq",
-        "scene_xRHz7X",
-        "scene_qXckAk",
-        "scene_UKAaMP",
-        "scene_8pqg88",
         "scene_tp6Ahp",
         "scene_Fd3WUE",
         "scene_rrkTbn",
@@ -497,6 +320,7 @@
         "scene_bjWiLE",
         "scene_7j7KJy",
         "scene_UiYjVT",
+        "scene_a3NT9W",
         "scene_XTNrnr",
         "scene_cVmAzy",
         "scene_KribXK",
@@ -518,16 +342,6 @@
     "main": {
       "type": "melato-editorial",
       "blocks": {
-        "scene_pFDKAM": {
-          "type": "scene",
-          "settings": {
-            "image": "shopify://shop_images/24942293_1796427296655822_1.jpg",
-            "codename": "EXHIBIT-00",
-            "alt": "",
-            "act": "THE SCENE",
-            "product": ""
-          }
-        },
         "scene_BTqmHU": {
           "type": "scene",
           "settings": {
@@ -545,7 +359,27 @@
             "codename": "EXHIBIT-00",
             "alt": "",
             "act": "THE EVIDENCE",
-            "product": "blacklist-sunglasses-1"
+            "product": ""
+          }
+        },
+        "scene_HB9qRn": {
+          "type": "scene",
+          "settings": {
+            "image": "shopify://shop_images/1000018700.jpg",
+            "codename": "EXHIBIT-00",
+            "alt": "",
+            "act": "THE EVIDENCE",
+            "product": ""
+          }
+        },
+        "scene_EpmqYg": {
+          "type": "scene",
+          "settings": {
+            "image": "shopify://shop_images/1000018482.jpg",
+            "codename": "EXHIBIT-00",
+            "alt": "",
+            "act": "THE WITNESSES",
+            "product": "hot-pursuit-panel-track-jacket"
           }
         },
         "scene_fcJtTe": {
@@ -561,7 +395,7 @@
         "scene_idVTFz": {
           "type": "scene",
           "settings": {
-            "image": "shopify://shop_images/Woman_in_maroon_headscarf_ec89b552_2K_2.jpg",
+            "image": "shopify://shop_images/1000018769.jpg",
             "codename": "EXHIBIT-01",
             "alt": "",
             "act": "THE EVIDENCE",
@@ -571,7 +405,7 @@
         "scene_ELCpJE": {
           "type": "scene",
           "settings": {
-            "image": "shopify://shop_images/file_000000008f7881f5bde173d37f7b57ef.png",
+            "image": "shopify://shop_images/rn-image_picker_lib_temp_e3cdf115-0d0c-4e63-b27f-7cf2556bb6f8.webp",
             "codename": "EXHIBIT-00",
             "alt": "",
             "act": "THE SCENE",
@@ -581,7 +415,7 @@
         "scene_PihxmB": {
           "type": "scene",
           "settings": {
-            "image": "shopify://shop_images/Man_wearing_white_jacket_27f60680_2K.jpg",
+            "image": "shopify://shop_images/rn-image_picker_lib_temp_f99c6d28-981b-461e-856d-18faef8f5588.png",
             "codename": "EXHIBIT-00",
             "alt": "",
             "act": "THE SCENE",
@@ -591,7 +425,7 @@
         "scene_frPEPD": {
           "type": "scene",
           "settings": {
-            "image": "shopify://shop_images/Narrow_blue_alleyway_with_stairs_0378fafd_2K.jpg",
+            "image": "shopify://shop_images/rn-image_picker_lib_temp_f29b8ba3-5b10-4fef-82ee-eccb597535df.png",
             "codename": "EXHIBIT-00",
             "alt": "",
             "act": "THE SCENE",
@@ -601,7 +435,7 @@
         "scene_Vdzpip": {
           "type": "scene",
           "settings": {
-            "image": "shopify://shop_images/file_000000002c2c81f5af5bffcde90cc602.png",
+            "image": "shopify://shop_images/The_Living_Lookbook_Melato_Editorial_Lookbook_ACT_3_SHOT_7_www.melato.ca.jpg",
             "codename": "EXHIBIT-00",
             "alt": "",
             "act": "THE SCENE",
@@ -615,7 +449,7 @@
             "codename": "EXHIBIT-00",
             "alt": "",
             "act": "THE DOSSIER",
-            "product": "sunset-deposition-corset-dress"
+            "product": ""
           }
         },
         "scene_UKBXDB": {
@@ -625,7 +459,7 @@
             "codename": "EXHIBIT-00",
             "alt": "",
             "act": "THE SCENE",
-            "product": "emerald-solstice-tile-geometric-tie"
+            "product": ""
           }
         },
         "scene_PgGi6Y": {
@@ -635,13 +469,13 @@
             "codename": "EXHIBIT-00",
             "alt": "",
             "act": "THE WITNESSES",
-            "product": "wine-breaker-panel-jacket"
+            "product": ""
           }
         },
         "scene_rtU7wq": {
           "type": "scene",
           "settings": {
-            "image": "shopify://shop_images/Woman_holding_martini_glass_7a5c60a2_2K.png",
+            "image": "shopify://shop_images/rn-image_picker_lib_temp_c08bbb51-c3c7-468f-8ee2-d71c701fac85.jpg",
             "codename": "EXHIBIT-00",
             "alt": "",
             "act": "THE SCENE",
@@ -651,7 +485,7 @@
         "scene_dpkJ8q": {
           "type": "scene",
           "settings": {
-            "image": "shopify://shop_images/542738993_1792638082546091.jpg",
+            "image": "shopify://shop_images/rn-image_picker_lib_temp_f2caa49a-a33a-4670-8ba3-a731d2f377cb.png",
             "codename": "EXHIBIT-00",
             "alt": "",
             "act": "THE SCENE",
@@ -661,7 +495,7 @@
         "scene_7meGJh": {
           "type": "scene",
           "settings": {
-            "image": "shopify://shop_images/MELATO_ENROUTE26_TLB_OTTAWA_001.png",
+            "image": "shopify://shop_images/rn-image_picker_lib_temp_6902d00a-5e48-4c4b-bd7a-b3f8bba0f9e5.png",
             "codename": "EXHIBIT-00",
             "alt": "",
             "act": "THE SCENE",
@@ -685,13 +519,13 @@
             "codename": "EXHIBIT-00",
             "alt": "",
             "act": "THE EVIDENCE",
-            "product": "bordeaux-line-pleated-mini-skirt"
+            "product": ""
           }
         },
         "scene_BBT6tg": {
           "type": "scene",
           "settings": {
-            "image": "shopify://shop_images/file_0000000027b481f590374ecf77288fdd.png",
+            "image": "shopify://shop_images/Melato.ca_EL_TLL_FRAME_116.jpg",
             "codename": "EXHIBIT-00",
             "alt": "",
             "act": "THE SCENE",
@@ -715,7 +549,7 @@
             "codename": "EXHIBIT-00",
             "alt": "",
             "act": "THE SCENE",
-            "product": "ruby-labyrinth-geometric-tie"
+            "product": ""
           }
         },
         "scene_QAWfxg": {
@@ -725,7 +559,7 @@
             "codename": "EXHIBIT-00",
             "alt": "",
             "act": "THE SCENE",
-            "product": "rex-x-fur-jacket-1"
+            "product": ""
           }
         },
         "scene_wyMhtk": {
@@ -751,7 +585,7 @@
         "scene_tztirX": {
           "type": "scene",
           "settings": {
-            "image": "shopify://shop_images/Shot_-___extreme_detail_cc23084f.jpg",
+            "image": "shopify://shop_images/rn-image_picker_lib_temp_c3f8a453-e89f-49bb-a921-fd36edf5beed.png",
             "codename": "EXHIBIT-00",
             "alt": "",
             "act": "THE SCENE",
@@ -761,7 +595,7 @@
         "scene_aJLwk9": {
           "type": "scene",
           "settings": {
-            "image": "shopify://shop_images/Shot_-___extreme_detail_fe83387d.jpg",
+            "image": "shopify://shop_images/Melato.ca__EL_TLL_FRAME_60__AP.jpg",
             "codename": "EXHIBIT-00",
             "alt": "",
             "act": "THE SCENE",
@@ -785,7 +619,7 @@
             "codename": "EXHIBIT-00",
             "alt": "",
             "act": "THE SCENE",
-            "product": "cold-shoulder-mockneck-top"
+            "product": ""
           }
         },
         "scene_rfxKkh": {
@@ -801,11 +635,11 @@
         "scene_7kMEFA": {
           "type": "scene",
           "settings": {
-            "image": "shopify://shop_images/1000003609.jpg",
+            "image": "shopify://shop_images/Melato.ca__EL_TLL_FRAME_41.jpg",
             "codename": "EXHIBIT-00",
             "alt": "",
             "act": "THE SCENE",
-            "product": "bordeaux-line-knit-polo"
+            "product": ""
           }
         },
         "scene_PGqAgh": {
@@ -825,7 +659,7 @@
             "codename": "EXHIBIT-00",
             "alt": "",
             "act": "THE SCENE",
-            "product": "sunlit-atrium-geometric-tie"
+            "product": ""
           }
         },
         "scene_GBTa3A": {
@@ -835,7 +669,7 @@
             "codename": "EXHIBIT-00",
             "alt": "",
             "act": "THE SCENE",
-            "product": "moula-caramel-cable-knit-polo"
+            "product": ""
           }
         },
         "scene_8NwjDJ": {
@@ -855,7 +689,7 @@
             "codename": "EXHIBIT-00",
             "alt": "",
             "act": "THE SCENE",
-            "product": "bordeaux-line-pleated-mini-skirt"
+            "product": ""
           }
         },
         "scene_NjgGMt": {
@@ -875,7 +709,7 @@
             "codename": "EXHIBIT-00",
             "alt": "",
             "act": "THE SCENE",
-            "product": "bordeaux-line-pleated-mini-skirt"
+            "product": ""
           }
         },
         "scene_YEPr9N": {
@@ -891,7 +725,7 @@
         "scene_44MKM8": {
           "type": "scene",
           "settings": {
-            "image": "shopify://shop_images/Shot_-___extreme_detail_1466b5f3.jpg",
+            "image": "shopify://shop_images/Melato.ca__EL_TLL_FRAME_77.jpg",
             "codename": "EXHIBIT-00",
             "alt": "",
             "act": "THE SCENE",
@@ -925,13 +759,13 @@
             "codename": "EXHIBIT-00",
             "alt": "",
             "act": "THE SCENE",
-            "product": "smoke-signal-spray-tee"
+            "product": ""
           }
         },
         "scene_RFtD3m": {
           "type": "scene",
           "settings": {
-            "image": "shopify://shop_images/Melato.ca-_EL_TLB_-FRAME_261.jpg",
+            "image": "shopify://shop_images/Melato.ca__EL_TLL_FRAME_84.jpg",
             "codename": "EXHIBIT-00",
             "alt": "",
             "act": "THE SCENE",
@@ -955,7 +789,7 @@
             "codename": "EXHIBIT-00",
             "alt": "",
             "act": "THE SCENE",
-            "product": "ivy-trellis-harness-suspenders"
+            "product": ""
           }
         },
         "scene_TNDdyd": {
@@ -965,7 +799,7 @@
             "codename": "EXHIBIT-00",
             "alt": "",
             "act": "THE SCENE",
-            "product": "bordeaux-line-knit-polo"
+            "product": ""
           }
         },
         "scene_P9YDRF": {
@@ -975,7 +809,17 @@
             "codename": "EXHIBIT-00",
             "alt": "",
             "act": "THE SCENE",
-            "product": "dress-code-rib-knit-zip-mini-dress"
+            "product": ""
+          }
+        },
+        "scene_LCpt97": {
+          "type": "scene",
+          "settings": {
+            "image": "shopify://shop_images/rn-image_picker_lib_temp_7b8f9b5c-9495-4535-a6ca-49cf9f8264d6.png",
+            "codename": "EXHIBIT-00",
+            "alt": "",
+            "act": "THE SCENE",
+            "product": ""
           }
         },
         "scene_WpiB4b": {
@@ -985,7 +829,7 @@
             "codename": "EXHIBIT-00",
             "alt": "",
             "act": "THE SCENE",
-            "product": "coat-of-silence-gloss-trench"
+            "product": ""
           }
         },
         "scene_XpgKgw": {
@@ -1000,9 +844,10 @@
         }
       },
       "block_order": [
-        "scene_pFDKAM",
         "scene_BTqmHU",
         "scene_n4L6GB",
+        "scene_HB9qRn",
+        "scene_EpmqYg",
         "scene_fcJtTe",
         "scene_idVTFz",
         "scene_ELCpJE",
@@ -1046,6 +891,7 @@
         "scene_RV9DPc",
         "scene_TNDdyd",
         "scene_P9YDRF",
+        "scene_LCpt97",
         "scene_WpiB4b",
         "scene_XpgKgw"
       ],
@@ -1055,268 +901,13 @@
     },
     "melato_living_lookbook_20260901_H4YgXB": {
       "type": "melato-living-lookbook-20260901",
-      "disabled": true,
       "name": "Living Lookbook Sep 01",
       "settings": {}
     },
     "melato_living_book_director_BE7DPm": {
       "type": "melato-living-book-director",
-      "disabled": true,
       "name": "Living Book Case Director",
       "settings": {}
-    },
-    "melato_editorial_mQTgd6": {
-      "type": "melato-editorial",
-      "blocks": {
-        "scene_7YemDQ": {
-          "type": "scene",
-          "settings": {
-            "image": "shopify://shop_images/311645922_1796451849701930.jpg",
-            "codename": "EXHIBIT-00",
-            "alt": "",
-            "act": "THE SCENE",
-            "product": ""
-          }
-        },
-        "scene_WyGpqE": {
-          "type": "scene",
-          "settings": {
-            "image": "shopify://shop_images/226634643_1791568657061491.jpg",
-            "codename": "EXHIBIT-00",
-            "alt": "",
-            "act": "THE SCENE",
-            "product": ""
-          }
-        },
-        "scene_g4cnQk": {
-          "type": "scene",
-          "settings": {
-            "image": "shopify://shop_images/Man_wearing_leather_jacket_24b59f78_2K.jpg",
-            "codename": "EXHIBIT-00",
-            "alt": "",
-            "act": "THE SCENE",
-            "product": ""
-          }
-        },
-        "scene_eLmbgn": {
-          "type": "scene",
-          "settings": {
-            "image": "shopify://shop_images/98585565_1795944418889351.png",
-            "codename": "EXHIBIT-00",
-            "alt": "",
-            "act": "THE SCENE",
-            "product": ""
-          }
-        },
-        "scene_i7mrjG": {
-          "type": "scene",
-          "settings": {
-            "image": "shopify://shop_images/548770906_1791572662513520.jpg",
-            "codename": "EXHIBIT-00",
-            "alt": "",
-            "act": "THE SCENE",
-            "product": ""
-          }
-        },
-        "scene_qwUJPY": {
-          "type": "scene",
-          "settings": {
-            "image": "shopify://shop_images/356389018_1796428091471330_1.jpg",
-            "codename": "EXHIBIT-00",
-            "alt": "",
-            "act": "THE SCENE",
-            "product": ""
-          }
-        },
-        "scene_TKwpRX": {
-          "type": "scene",
-          "settings": {
-            "image": "shopify://shop_images/580073393_1795945416131840.png",
-            "codename": "EXHIBIT-00",
-            "alt": "",
-            "act": "THE SCENE",
-            "product": ""
-          }
-        },
-        "scene_wzrQeX": {
-          "type": "scene",
-          "settings": {
-            "image": "shopify://shop_images/311645922_1796451849701930.jpg",
-            "codename": "EXHIBIT-00",
-            "alt": "",
-            "act": "THE SCENE",
-            "product": ""
-          }
-        },
-        "scene_gFqBAF": {
-          "type": "scene",
-          "settings": {
-            "image": "shopify://shop_images/402952005_1796428100817464_3.jpg",
-            "codename": "EXHIBIT-00",
-            "alt": "",
-            "act": "THE SCENE",
-            "product": ""
-          }
-        },
-        "scene_UNNF9j": {
-          "type": "scene",
-          "settings": {
-            "image": "shopify://shop_images/345275503_1795944915942612.png",
-            "codename": "EXHIBIT-00",
-            "alt": "",
-            "act": "THE SCENE",
-            "product": ""
-          }
-        },
-        "scene_LNeBPc": {
-          "type": "scene",
-          "settings": {
-            "image": "shopify://shop_images/402952005_1796428100817464_3.jpg",
-            "codename": "EXHIBIT-00",
-            "alt": "",
-            "act": "THE SCENE",
-            "product": ""
-          }
-        },
-        "scene_yDzqHC": {
-          "type": "scene",
-          "settings": {
-            "image": "shopify://shop_images/Two_young_men_outdoors_30db929e_2K.jpg",
-            "codename": "EXHIBIT-00",
-            "alt": "",
-            "act": "THE SCENE",
-            "product": "nwar-velour-track-jacket"
-          }
-        },
-        "scene_Wb3NxD": {
-          "type": "scene",
-          "settings": {
-            "image": "shopify://shop_images/108556880_1796003567768601.png",
-            "codename": "EXHIBIT-00",
-            "alt": "",
-            "act": "THE SCENE",
-            "product": ""
-          }
-        },
-        "scene_AdF6rf": {
-          "type": "scene",
-          "settings": {
-            "image": "shopify://shop_images/325237822_1796004216566982.png",
-            "codename": "EXHIBIT-00",
-            "alt": "",
-            "act": "THE SCENE",
-            "product": ""
-          }
-        },
-        "scene_4EJEfa": {
-          "type": "scene",
-          "settings": {
-            "image": "shopify://shop_images/Person_hiding_face_behind_book_c457cab5_2K.png",
-            "codename": "EXHIBIT-00",
-            "alt": "",
-            "act": "THE SCENE",
-            "product": ""
-          }
-        },
-        "scene_JjrFpr": {
-          "type": "scene",
-          "settings": {
-            "image": "shopify://shop_images/697086012_1796004241391325.png",
-            "codename": "EXHIBIT-00",
-            "alt": "",
-            "act": "THE SCENE",
-            "product": ""
-          }
-        },
-        "scene_tgwJrh": {
-          "type": "scene",
-          "settings": {
-            "image": "shopify://shop_images/Man_wearing_leather_jacket_d0e45608_2K.jpg",
-            "codename": "EXHIBIT-00",
-            "alt": "",
-            "act": "THE SCENE",
-            "product": ""
-          }
-        },
-        "scene_ArxaJX": {
-          "type": "scene",
-          "settings": {
-            "image": "shopify://shop_images/Woman_wearing_patterned_jacket_a7360535_2K_6ae46810-5e0a-4211-9cae-d35b107e1672.png",
-            "codename": "EXHIBIT-00",
-            "alt": "",
-            "act": "THE SCENE",
-            "product": ""
-          }
-        },
-        "scene_BnVUQA": {
-          "type": "scene",
-          "settings": {
-            "image": "shopify://shop_images/Man_illuminated_by_red_light_b54a5b07_2K.png",
-            "codename": "EXHIBIT-00",
-            "alt": "",
-            "act": "THE SCENE",
-            "product": ""
-          }
-        },
-        "scene_Yhw8cj": {
-          "type": "scene",
-          "settings": {
-            "image": "shopify://shop_images/593451617_1796023164206326.png",
-            "codename": "EXHIBIT-00",
-            "alt": "",
-            "act": "THE SCENE",
-            "product": ""
-          }
-        },
-        "scene_FnGAhq": {
-          "type": "scene",
-          "settings": {
-            "image": "shopify://shop_images/69548358_1796427276290417.jpg",
-            "codename": "EXHIBIT-00",
-            "alt": "",
-            "act": "THE SCENE",
-            "product": ""
-          }
-        },
-        "scene_3Dm7MJ": {
-          "type": "scene",
-          "settings": {
-            "image": "shopify://shop_images/36464021_1796426973470535.jpg",
-            "codename": "EXHIBIT-00",
-            "alt": "",
-            "act": "THE SCENE",
-            "product": "rex-x-fur-jacket-1"
-          }
-        }
-      },
-      "block_order": [
-        "scene_7YemDQ",
-        "scene_WyGpqE",
-        "scene_g4cnQk",
-        "scene_eLmbgn",
-        "scene_i7mrjG",
-        "scene_qwUJPY",
-        "scene_TKwpRX",
-        "scene_wzrQeX",
-        "scene_gFqBAF",
-        "scene_UNNF9j",
-        "scene_LNeBPc",
-        "scene_yDzqHC",
-        "scene_Wb3NxD",
-        "scene_AdF6rf",
-        "scene_4EJEfa",
-        "scene_JjrFpr",
-        "scene_tgwJrh",
-        "scene_ArxaJX",
-        "scene_BnVUQA",
-        "scene_Yhw8cj",
-        "scene_FnGAhq",
-        "scene_3Dm7MJ"
-      ],
-      "name": "Melato Editorial",
-      "settings": {
-        "intro_enabled": true
-      }
     },
     "melato_living_book_casefile_fzqJRa": {
       "type": "melato-living-book-casefile",
@@ -1331,207 +922,6 @@
         "filed_date": "18 AUG 2026",
         "include_case03": true
       }
-    },
-    "melato_living_book_vol01_e8eU3f": {
-      "type": "melato-living-book-vol01",
-      "disabled": true,
-      "name": "Living Book Vol. 01",
-      "settings": {
-        "hide_store_chrome": true
-      }
-    },
-    "melato_living_lookbook_wT6q7F": {
-      "type": "melato-living-lookbook",
-      "blocks": {
-        "scene_rcBe3h": {
-          "type": "scene",
-          "settings": {
-            "product": "shell-company-technical-track-jacket",
-            "image": "shopify://shop_images/rn-image_picker_lib_temp_7b8f9b5c-9495-4535-a6ca-49cf9f8264d6.png",
-            "chapter": "Scene 01",
-            "title": "Worn like a memory",
-            "text": "Tap the image to move from editorial mood into the exact product page."
-          }
-        },
-        "scene_WVNqyN": {
-          "type": "scene",
-          "settings": {
-            "product": "piccolo-sunglasses",
-            "image": "shopify://shop_images/1000022886.jpg",
-            "chapter": "Scene 01",
-            "title": "Worn like a memory",
-            "text": "Tap the image to move from editorial mood into the exact product page."
-          }
-        },
-        "scene_VK8QrR": {
-          "type": "scene",
-          "settings": {
-            "product": "black-cherry-velour-track-jacket",
-            "image": "shopify://shop_images/818201848_1787922410387977.jpg",
-            "chapter": "Scene 01",
-            "title": "Worn like a memory",
-            "text": "Tap the image to move from editorial mood into the exact product page."
-          }
-        },
-        "scene_gCqRky": {
-          "type": "scene",
-          "settings": {
-            "product": "cold-shoulder-mockneck-top",
-            "image": "shopify://shop_images/my-project-page-1_-_2026-08-02T224015.302_1.jpg",
-            "chapter": "Scene 01",
-            "title": "Worn like a memory",
-            "text": "Tap the image to move from editorial mood into the exact product page."
-          }
-        },
-        "scene_RTGNrN": {
-          "type": "scene",
-          "settings": {
-            "product": "pinkognito-sunglasses",
-            "image": "shopify://shop_images/1000015803.jpg",
-            "chapter": "Scene 01",
-            "title": "Worn like a memory",
-            "text": "Tap the image to move from editorial mood into the exact product page."
-          }
-        },
-        "scene_AxiUeV": {
-          "type": "scene",
-          "settings": {
-            "product": "agape-velour-track-jacket",
-            "image": "shopify://shop_images/1000024350.jpg",
-            "chapter": "Scene 01",
-            "title": "Worn like a memory",
-            "text": "Tap the image to move from editorial mood into the exact product page."
-          }
-        },
-        "scene_jjADMh": {
-          "type": "scene",
-          "settings": {
-            "product": "amber-alibi-sunglasses",
-            "image": "shopify://shop_images/1000023581.png",
-            "chapter": "Scene 01",
-            "title": "Worn like a memory",
-            "text": "Tap the image to move from editorial mood into the exact product page."
-          }
-        },
-        "scene_rRMBWc": {
-          "type": "scene",
-          "settings": {
-            "product": "bent-nass-silk-velvet-track-jacket",
-            "image": "shopify://shop_images/738538800_1794808948461874.jpg",
-            "chapter": "Scene 01",
-            "title": "Worn like a memory",
-            "text": "Tap the image to move from editorial mood into the exact product page."
-          }
-        },
-        "scene_Eymzti": {
-          "type": "scene",
-          "settings": {
-            "product": "piccolo-sunglasses",
-            "image": "shopify://shop_images/1000018676_25151404-041d-4693-9198-9053a6846e74.png",
-            "chapter": "Scene 01",
-            "title": "Worn like a memory",
-            "text": "Tap the image to move from editorial mood into the exact product page."
-          }
-        },
-        "scene_cWNbVE": {
-          "type": "scene",
-          "settings": {
-            "product": "blacklist-sunglasses-1",
-            "image": "shopify://shop_images/1000023576.webp",
-            "chapter": "Scene 01",
-            "title": "Worn like a memory",
-            "text": "Tap the image to move from editorial mood into the exact product page."
-          }
-        },
-        "scene_Wga3NY": {
-          "type": "scene",
-          "settings": {
-            "product": "pocket-change-top-handle-bag",
-            "image": "shopify://shop_images/1000017594.jpg",
-            "chapter": "Scene 01",
-            "title": "Worn like a memory",
-            "text": "Tap the image to move from editorial mood into the exact product page."
-          }
-        },
-        "scene_YQiGtq": {
-          "type": "scene",
-          "settings": {
-            "product": "hendrix-flare-jean",
-            "image": "shopify://shop_images/my-project-page-1_133.jpg",
-            "chapter": "Scene 01",
-            "title": "Worn like a memory",
-            "text": "Tap the image to move from editorial mood into the exact product page."
-          }
-        },
-        "scene_KmkDTN": {
-          "type": "scene",
-          "settings": {
-            "product": "bent-nass-silk-velvet-track-jacket",
-            "image": "shopify://shop_images/Shot_-___up_7c691d7d.jpg",
-            "chapter": "Scene 01",
-            "title": "Worn like a memory",
-            "text": "Tap the image to move from editorial mood into the exact product page."
-          }
-        },
-        "scene_wwULW7": {
-          "type": "scene",
-          "settings": {
-            "product": "dress-code-rib-knit-zip-mini-dress",
-            "image": "shopify://shop_images/MELATO_ORIGINS26_DRESS_CODE_VIOLATION_RIB_KNIT_POLO_MINI_DRESS_TLB_MEKNES_SALON_001.jpg",
-            "chapter": "Scene 01",
-            "title": "Motion study",
-            "text": "A product-linked frame for your strongest campaign image."
-          }
-        },
-        "scene_zEPwXA": {
-          "type": "scene",
-          "settings": {
-            "product": "",
-            "chapter": "Scene 02",
-            "title": "Soft signal",
-            "text": "Every displayed photo opens the product it features."
-          }
-        },
-        "scene_gafTNK": {
-          "type": "scene",
-          "settings": {
-            "product": "",
-            "chapter": "Scene 03",
-            "title": "After-hours uniform",
-            "text": "Build a living editorial grid from real products, not dead inspiration."
-          }
-        }
-      },
-      "block_order": [
-        "scene_rcBe3h",
-        "scene_WVNqyN",
-        "scene_VK8QrR",
-        "scene_gCqRky",
-        "scene_RTGNrN",
-        "scene_AxiUeV",
-        "scene_jjADMh",
-        "scene_rRMBWc",
-        "scene_Eymzti",
-        "scene_cWNbVE",
-        "scene_Wga3NY",
-        "scene_YQiGtq",
-        "scene_KmkDTN",
-        "scene_wwULW7",
-        "scene_zEPwXA",
-        "scene_gafTNK"
-      ],
-      "name": "Melato Living Lookbook",
-      "settings": {
-        "section_anchor": "living-lookbook",
-        "kicker": "Editorial commerce",
-        "title": "The Living Lookbook",
-        "copy": "A cinematic lookbook that behaves like a shop floor: every editorial photo is a direct doorway to the exact Melato piece it shows.",
-        "max_width": 1360,
-        "bg_color": "#080706",
-        "text_color": "#f7efe2",
-        "muted_color": "#b9aa96",
-        "accent_color": "#c9974a"
-      }
     }
   },
   "order": [
@@ -1539,9 +929,6 @@
     "main",
     "melato_living_lookbook_20260901_H4YgXB",
     "melato_living_book_director_BE7DPm",
-    "melato_editorial_mQTgd6",
-    "melato_living_book_casefile_fzqJRa",
-    "melato_living_book_vol01_e8eU3f",
-    "melato_living_lookbook_wT6q7F"
+    "melato_living_book_casefile_fzqJRa"
   ]
 }
