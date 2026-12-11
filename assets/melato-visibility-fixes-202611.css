@@ -145,22 +145,65 @@ body .melato-footer .melato-footer__column a {
   letter-spacing: .14em;
 }
 
-/* ---------- 6. Ask Melato clears the mobile sticky ATC bar ---------- */
+/* ---------- 6. Floating chat launchers: never overlap each other, sticky ATC, or drawers ---------- */
+body:has(#bv-chat-frame) #melato-ai-concierge,
+body.melato-bv-chat-present #melato-ai-concierge {
+  bottom: 112px;
+}
+
+body:has(.cart-drawer.is-open) #melato-ai-concierge,
+body:has(.cart-drawer.is-open) #bv-chat-frame,
+body:has(.melato-filter-drawer.is-open) #melato-ai-concierge,
+body:has(.melato-filter-drawer.is-open) #bv-chat-frame,
+body:has(.mxh__drawer.is-open) #melato-ai-concierge,
+body:has(.mxh__drawer.is-open) #bv-chat-frame,
+body:has(.mxh__search.is-open) #melato-ai-concierge,
+body:has(.mxh__search.is-open) #bv-chat-frame,
+body.melato-cart-open #melato-ai-concierge,
+body.melato-cart-open #bv-chat-frame,
+body.melato-filter-drawer-open #melato-ai-concierge,
+body.melato-filter-drawer-open #bv-chat-frame,
+body.mxh-lock #melato-ai-concierge,
+body.mxh-lock #bv-chat-frame {
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+  z-index: 1 !important;
+}
+
 @media (max-width: 749px) {
   /* sticky bar ≈ 12 + 46 + 12 + 2 (border) = 72px, bottom offset 12px => 84px; +12px gap */
-  body.template-product:has(.pdp-sticky-atc.is-visible) #melato-ai-concierge {
+  body.template-product:has(.pdp-sticky-atc.is-visible) #bv-chat-frame,
+  body.template-product.melato-sticky-atc-visible #bv-chat-frame {
+    bottom: calc(96px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+
+  body.template-product:has(.pdp-sticky-atc.is-visible) #melato-ai-concierge,
+  body.template-product.melato-sticky-atc-visible #melato-ai-concierge {
     bottom: calc(96px + env(safe-area-inset-bottom, 0px));
   }
 
-  body.template-product:has(.pdp-sticky-atc.is-visible) #melato-ai-concierge .melato-ai-panel {
+  body.template-product:has(.pdp-sticky-atc.is-visible):has(#bv-chat-frame) #melato-ai-concierge,
+  body.template-product.melato-sticky-atc-visible.melato-bv-chat-present #melato-ai-concierge {
+    bottom: calc(188px + env(safe-area-inset-bottom, 0px));
+  }
+
+  body.template-product:has(.pdp-sticky-atc.is-visible) #melato-ai-concierge .melato-ai-panel,
+  body.template-product.melato-sticky-atc-visible #melato-ai-concierge .melato-ai-panel {
     max-height: calc(100dvh - 190px);
   }
 }
 
 @supports not selector(:has(*)) {
   @media (max-width: 749px) {
+    body.template-product #bv-chat-frame {
+      bottom: calc(96px + env(safe-area-inset-bottom, 0px)) !important;
+    }
     body.template-product #melato-ai-concierge {
       bottom: calc(96px + env(safe-area-inset-bottom, 0px));
+    }
+    body.template-product.melato-bv-chat-present #melato-ai-concierge {
+      bottom: calc(188px + env(safe-area-inset-bottom, 0px));
     }
   }
 }

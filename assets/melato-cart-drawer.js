@@ -89,6 +89,7 @@
     drawer.removeAttribute('inert');
     drawer.classList.add('is-open');
     drawer.setAttribute('aria-hidden','false');
+    document.body.classList.add('melato-cart-open');
     overlay?.classList.add('is-visible');
     overlay?.setAttribute('aria-hidden','false');
     document.body.style.overflow = 'hidden';
@@ -99,6 +100,7 @@
     drawer.classList.remove('is-open');
     drawer.setAttribute('aria-hidden','true');
     drawer.setAttribute('inert','');
+    document.body.classList.remove('melato-cart-open');
     overlay?.classList.remove('is-visible');
     overlay?.setAttribute('aria-hidden','true');
     document.body.style.overflow = '';
