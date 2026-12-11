@@ -89,6 +89,7 @@
     drawer.removeAttribute('inert');
     drawer.classList.add('is-open');
     drawer.setAttribute('aria-hidden','false');
+    document.body.classList.add('melato-cart-open');
     overlay?.classList.add('is-visible');
     overlay?.setAttribute('aria-hidden','false');
     document.body.style.overflow = 'hidden';
@@ -99,6 +100,7 @@
     drawer.classList.remove('is-open');
     drawer.setAttribute('aria-hidden','true');
     drawer.setAttribute('inert','');
+    document.body.classList.remove('melato-cart-open');
     overlay?.classList.remove('is-visible');
     overlay?.setAttribute('aria-hidden','true');
     document.body.style.overflow = '';
@@ -140,6 +142,19 @@
     ? '<div class="cart-drawer__empty"><p class="cart-drawer__empty-text">Votre panier est vide.</p><a href="/fr/collections/new-arrivals" class="melato-cart-cta">Découvrir les nouveautés</a></div>'
     : '<div class="cart-drawer__empty"><p class="cart-drawer__empty-text">Your cart is empty.</p><a href="/collections/new-arrivals" class="melato-cart-cta">Explore new arrivals</a></div>');
 
+  function sizedCartImageUrl(rawUrl, width = 240) {
+    const raw = String(rawUrl || '').trim();
+    if (!raw) return '';
+    try {
+      const parsed = new URL(raw, window.location.origin);
+      if (parsed.hostname.includes('cdn.shopify.com') || parsed.pathname.includes('/cdn/shop/')) {
+        parsed.searchParams.set('width', String(width));
+        return parsed.toString();
+      }
+    } catch { /* fallback to raw URL */ }
+    return raw;
+  }
+
   function renderItems(cart) {
     const host = drawer.querySelector('[data-cart-items],.cart-drawer__items');
     if (!host) return;
@@ -152,7 +167,7 @@
     host.innerHTML = cart.items.map(item => {
       const title = escapeHtml(item.product_title || item.title || (isFr ? 'Article' : 'Product'));
       const url = escapeHtml(item.url || '#');
-      const imageUrl = escapeHtml(item.image || item.featured_image?.url || '');
+      const imageUrl = escapeHtml(sizedCartImageUrl(item.image || item.featured_image?.url || '', 240));
       const image = imageUrl ? `<img class="cart-item__img" src="${imageUrl}" alt="${title}" width="88" height="110" loading="lazy" decoding="async">` : '';
       const variant = item.variant_title && item.variant_title !== 'Default Title' ? `<span class="cart-item__variant">${escapeHtml(item.variant_title)}</span>` : '';
       const key = escapeHtml(item.key || '');

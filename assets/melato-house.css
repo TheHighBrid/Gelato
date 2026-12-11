@@ -134,7 +134,7 @@ html.melato-product-palette-ready body.template-product .melato-house-header {
 .melato-house-header__left { justify-content: flex-start; }
 .melato-house-header__right { justify-content: flex-end; gap: clamp(14px, 2vw, 30px); }
 
-.melato-house-header__word,
+.melato-house-header .mxh__word,
 .melato-house-header__utility,
 .melato-house-header .mxh__bag {
   appearance: none;
@@ -143,10 +143,12 @@ html.melato-product-palette-ready body.template-product .melato-house-header {
   background: transparent;
   padding: 0;
   margin: 0;
+  width: auto;
   min-height: 32px;
   display: inline-flex;
   align-items: center;
   gap: 6px;
+  white-space: nowrap;
   font-family: var(--melato-ui);
   font-size: 11px;
   line-height: 1;
