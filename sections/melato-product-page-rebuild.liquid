@@ -125,11 +125,11 @@
         if care_copy == blank and care_details == blank
           assign care_copy = legacy_body
         endif
-      when 'fit', 'fit notes', 'fit and use', 'fit & construction', 'fit &amp; construction'
+      when 'fit', 'fit notes', 'fit and use', 'fit & construction', 'fit &amp; construction', 'fit & size', 'fit &amp; size', 'fit and size', 'fit & sizing', 'fit &amp; sizing', 'fit & dimensions', 'fit &amp; dimensions', 'fit and dimensions', 'coupe et dimensions', 'coupe et taille'
         if fit_copy == blank and fit_details == blank
           assign fit_copy = legacy_body
         endif
-      when 'construction'
+      when 'construction', 'technical details', 'technical specifications', 'détails techniques'
         if construction_details == blank and construction_paragraph == blank
           assign construction_paragraph = legacy_body | replace: '</p>', '</p> ' | replace: '</li>', '</li> ' | replace: '<br>', ' ' | replace: '<br/>', ' ' | replace: '<br />', ' ' | strip_html | replace: '  ', ' ' | strip
         endif

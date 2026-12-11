@@ -181,24 +181,111 @@ html body.template-product .melato-pdp-merchandising .melato-pdp-merchandising__
   color: #bdb6ab !important;
 }
 
-/* Melato homepage audit: contrast, card controls and mobile layout. */
-html body.template-index .melato-home-clean .melato-home-clean__header :is(h2,.melato-home-clean__copy,.melato-home-clean__eyebrow){color:#fff!important;text-shadow:0 1px 6px #000}
-html body.template-index .melato-home-clean .melato-home-clean__shade{background:linear-gradient(to top,rgba(0,0,0,.92) 0%,rgba(0,0,0,.64) 48%,transparent 90%)!important}
-html body.template-index .melato-home-clean .melato-home-clean__actions .melato-home-clean__cta{min-height:48px;border-radius:0!important;text-transform:none!important;letter-spacing:.04em!important}
-html body.template-index .melato-home-clean .melato-home-clean__actions .melato-home-clean__cta:not(.melato-home-clean__cta--primary){border-color:#f5f1e8;background:rgba(0,0,0,.36)}
-html body.template-index .melato-home-clean .product-card__price :is(.price,.money){color:#252525!important;opacity:1!important}
-html body.template-index .melato-home-clean .product-card__price .price--sale{color:#8b2331!important}
-html body.template-index .melato-home-clean .product-card__price .price--was{color:#54504a!important}
-html body.template-index .product-card .product-card__media .product-card__wishlist{position:absolute!important;inset:8px 8px auto auto!important;display:grid!important;place-items:center;width:44px!important;height:44px!important;min-width:44px!important;padding:0!important;border:1px solid #1117!important;border-radius:50%!important;background:#ffffffeb!important;color:#111!important;opacity:1!important}
-html body.template-index .product-card .product-card__wishlist svg{width:18px;height:18px;stroke:currentColor!important}
-html body.template-index .product-card .product-card__wishlist:is(.is-wishlisted,[aria-pressed=true]) svg{fill:currentColor}
-html body.template-index .product-card .product-card__wishlist:focus-visible{outline:2px solid #111;outline-offset:2px}
-html body.template-index .product-card .product-card__swatches .swatch{border-color:#777}
-@media(max-width:749px){
- html body.template-index #mxh-melato-header .mxh__bar{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)!important}
- html body.template-index #mxh-melato-header .mxh__logo-img{width:min(var(--mxh-logo-width),clamp(94px,calc(100vw - 260px),120px))!important}
- html body.template-index .melato-home-clean #melato-ai-concierge{position:static;display:flex;justify-content:flex-end;padding-top:12px;margin-bottom:16px}
- html body.template-index .melato-home-clean #melato-ai-concierge .melato-ai-toggle{min-height:44px;box-shadow:none}
- html body.template-index .melato-home-clean #melato-ai-concierge .melato-ai-panel{position:fixed;z-index:2147483000;right:10px;bottom:max(10px,env(safe-area-inset-bottom));margin:0}
- html body.template-index:has(.melato-home-clean #melato-ai-concierge) #bv-chat-frame{display:none!important}
+/* Homepage campaign, featured cards, and mobile controls. */
+body.template-index .melato-home-clean .melato-home-clean__header h2,
+body.template-index .melato-home-clean .melato-home-clean__header .melato-home-clean__copy {
+  color: #fff !important;
+  text-shadow: 0 1px 6px #000;
+}
+
+body.template-index .melato-home-clean .melato-home-clean__shade {
+  background: linear-gradient(to top, rgba(0, 0, 0, .92), rgba(0, 0, 0, .64) 48%, transparent 85%) !important;
+}
+
+body.template-index .melato-home-clean .melato-home-clean__actions .melato-home-clean__cta {
+  min-height: 48px;
+  border-radius: 0 !important;
+  text-transform: none !important;
+  letter-spacing: .04em !important;
+}
+
+body.template-index .melato-home-clean .melato-home-clean__cta:not(.melato-home-clean__cta--primary) {
+  border-color: #f5f1e8;
+  background: rgba(0, 0, 0, .36);
+}
+
+body.template-index .melato-home-clean .product-card__price > .price {
+  color: #252525 !important;
+  opacity: 1 !important;
+}
+
+body.template-index .melato-home-clean .product-card__price > .price--sale {
+  color: #8b2331 !important;
+}
+
+body.template-index .melato-home-clean .product-card__price > .price--was {
+  color: #54504a !important;
+}
+
+body.template-index .product-card .product-card__media .product-card__wishlist {
+  position: absolute !important;
+  inset: 8px 8px auto auto !important;
+  display: grid !important;
+  place-items: center;
+  width: 44px !important;
+  height: 44px !important;
+  min-width: 44px !important;
+  min-height: 44px !important;
+  padding: 0 !important;
+  border: 1px solid rgba(17, 17, 17, .42) !important;
+  border-radius: 50% !important;
+  background: rgba(255, 255, 255, .86) !important;
+  color: #111 !important;
+  opacity: 1 !important;
+}
+
+body.template-index .product-card .product-card__wishlist svg {
+  width: 18px;
+  height: 18px;
+  stroke: currentColor !important;
+}
+
+body.template-index .product-card .product-card__wishlist:is(.is-wishlisted, [aria-pressed="true"]) svg {
+  fill: currentColor;
+}
+
+body.template-index .product-card .product-card__wishlist:focus-visible {
+  outline: 2px solid #111;
+  outline-offset: 2px;
+}
+
+body.template-index .product-card .product-card__swatches .swatch {
+  border-color: #777;
+  cursor: default;
+}
+
+@media (max-width: 749px) {
+  body.template-index #mxh-melato-header .mxh__bar {
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) !important;
+  }
+
+  body.template-index #mxh-melato-header .mxh__logo-img {
+    width: min(var(--mxh-logo-width), clamp(102px, calc(100vw - 260px), 120px)) !important;
+  }
+
+  body.template-index .melato-home-clean #melato-ai-concierge {
+    position: static;
+    display: flex;
+    justify-content: flex-end;
+    padding-top: 12px;
+    margin-bottom: 16px;
+  }
+
+  body.template-index .melato-home-clean #melato-ai-concierge .melato-ai-toggle {
+    min-height: 44px;
+    box-shadow: none;
+  }
+
+  body.template-index .melato-home-clean #melato-ai-concierge .melato-ai-panel {
+    position: fixed;
+    z-index: 2147483000;
+    right: 10px;
+    bottom: max(10px, env(safe-area-inset-bottom));
+    margin: 0;
+  }
+
+  /* Keep the inline support entry point clear of the featured product grid. */
+  body.template-index:has(.melato-home-clean) #bv-chat-frame {
+    display: none !important;
+  }
 }

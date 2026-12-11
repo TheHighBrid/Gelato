@@ -21,17 +21,17 @@
     "zoom_out": "Zoom out",
     "open_menu": "Open navigation menu",
     "close_menu": "Close navigation menu",
-    "open_cart": "Open cart",
-    "close_cart": "Close cart",
+    "open_cart": "Open bag",
+    "close_cart": "Close bag",
     "open_search": "Open search",
     "close_search": "Close search",
     "change_image": "Change image to {{ position }}"
   },
   "cart": {
     "title": "Bag",
-    "empty": "Your cart is empty",
+    "empty": "Your bag is empty",
     "empty_cta": "Continue Shopping",
-    "added": "Added to cart",
+    "added": "Added to bag",
     "remove": "Remove",
     "update": "Update",
     "checkout": "Checkout",
@@ -45,7 +45,7 @@
     "upsell_heading": "You might also want"
   },
   "products": {
-    "add_to_cart": "Add to Cart",
+    "add_to_cart": "Add to Bag",
     "sold_out": "Sold Out",
     "unavailable": "Unavailable",
     "out_of_stock": "Out of stock",
@@ -58,7 +58,7 @@
     "sale": "Sale",
     "new": "New",
     "limited": "Limited",
-    "drop_live": "Release is live",
+    "drop_live": "The release is live",
     "drop_soon": "Release in",
     "drop_ended": "Release ended",
     "notify_me": "Notify Me",
@@ -158,16 +158,16 @@
     "unavailable": "This variant is unavailable",
     "invalid_email": "Please enter a valid email",
     "required": "This field is required",
-    "add_to_cart_error": "Something went wrong adding to cart"
+    "add_to_cart_error": "Something went wrong adding to your bag"
   },
   "drop": {
     "countdown_title": "Release goes live in",
     "waitlist_heading": "Get early access",
-    "waitlist_subheading": "Be the first to know when this is released",
+    "waitlist_subheading": "Be the first to know when this release is available",
     "waitlist_success": "You're on the list! We'll hit you when it's live.",
     "locked": "Release not live yet",
     "coming_soon": "Coming Soon",
-    "drop_calendar": "Upcoming Releases"
+    "drop_calendar": "Upcoming releases"
   },
   "melato_rack": {
     "eyebrow": "The Melato wardrobe",
@@ -227,14 +227,15 @@
   },
   "melato_seo": {
     "home_title": "Melato | Designer Apparel, Accessories & Fragrance",
-    "home_description": "Discover Melato clothing, accessories and fragrance. Explore considered silhouettes, distinctive details and limited collections. Complimentary standard delivery.",
+    "home_description": "Discover Melato clothing, accessories and fragrance. Explore considered silhouettes, distinctive details and seasonal collections. Complimentary standard delivery.",
     "all_title": "All products",
-    "cart_title": "Your bag",
+    "cart_title": "Your Bag",
     "cart_description": "Review your Melato bag, update quantities, and continue to checkout."
   },
   "melato_ui": {
     "account": "Account",
     "bag": "Bag",
+    "wordmark_alt": "MELATO — Designer Fashion House wordmark",
     "navigation": "Melato / Navigation",
     "collection": "Collection",
     "search_archive": "Search the archive",

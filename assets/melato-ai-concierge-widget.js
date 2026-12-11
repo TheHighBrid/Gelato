@@ -83,16 +83,16 @@
   }
 
   function answer(message, options = {}) {
-    const normalized = normalize(message);
-    const french = options.locale?.startsWith('fr') || (typeof document !== 'undefined' && document.documentElement.lang.startsWith('fr'));
-    const damaged = /\b(damag(?:ed|e)|defective|broken|crushed|abime[es]?|endommage[es]?|defectueu[xs]|casse[es]?)\b/.test(normalized);
-    const jacket = /\bgrand\s+prixv?e\b/.test(normalized) && /\b(jacket|veste|blouson)\b/.test(normalized);
-    if (damaged || jacket) {
+    const text = normalize(message);
+    const french = options.locale?.startsWith("fr") || (typeof document !== "undefined" && document.documentElement.lang.startsWith("fr"));
+    const damaged = /\b(damag(?:ed|e)|defective|broken|crushed|abime[es]?|endommage[es]?|defectueu[xs]|casse[es]?)\b/.test(text);
+    const grandJacket = /\bgrand\s+pri[xv]+e\b/.test(text) && /\b(jacket|veste|blouson)\b/.test(text);
+    if (damaged || grandJacket) {
       const answer = damaged
-        ? (french ? 'Écrivez à support@melato.ca avec votre numéro de commande et des photos du colis et de l’article. Conservez l’emballage. MELATO examinera le dossier et communiquera avec le transporteur au besoin.' : 'Email MELATO Client Care at support@melato.ca with your order number and photos of the packaging and item. Keep the packaging. MELATO will review your case and contact the carrier if needed.')
-        : (french ? 'La fiche de la veste Grand Prixvé a déjà affiché des mesures du pantalon. Consultez la fiche corrigée ou écrivez à support@melato.ca si les données divergent.' : 'The Grand Prixvé Track Jacket listing previously showed pant measurements. Check the corrected jacket page or email support@melato.ca if you see conflicting specifications.');
-      const cta = { label: french ? 'Écrire au service à la clientèle' : 'Email client care', href: 'mailto:' + CONFIG.supportEmail };
-      return { intent: damaged ? 'damaged_delivery' : 'product_data_review', answer, cta, quickReplies: CONFIG.quickReplies };
+        ? (french ? "Contactez le service à la clientèle de MELATO à support@melato.ca avec votre numéro de commande et des photos du colis et de l’article. Conservez l’emballage. MELATO examinera votre dossier et communiquera avec le transporteur au besoin." : "Please email MELATO Client Care at support@melato.ca with your order number and photos of the packaging and item. Keep the packaging. MELATO will review your case and contact the carrier if needed.")
+        : (french ? "La fiche de la veste Grand Prixvé a contenu des données du pantalon. Le service à la clientèle de MELATO peut confirmer les mesures et le code exacts à support@melato.ca." : "The Grand Prixvé Track Jacket listing contained pant details. MELATO Client Care can verify the jacket measurements and product code at support@melato.ca.");
+      const cta = { label: french ? "Écrire au service à la clientèle" : "Email client care", href: `mailto:${CONFIG.supportEmail}` };
+      return { intent: damaged ? "damaged_delivery" : "product_data_review", answer, cta, quickReplies: CONFIG.quickReplies };
     }
     const intent = detectIntent(message);
     const matches = productMatch(message);
