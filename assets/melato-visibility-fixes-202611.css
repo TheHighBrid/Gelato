@@ -145,23 +145,183 @@ body .melato-footer .melato-footer__column a {
   letter-spacing: .14em;
 }
 
-/* ---------- 6. Ask Melato clears the mobile sticky ATC bar ---------- */
+/* ---------- 6. Floating chat launchers: single visible launcher, clear of sticky ATC & drawers ---------- */
+body:has(#bv-chat-frame, #ShopifyChat, inbox-online-store-chat, iframe[id*="shopify-chat"]) #melato-ai-concierge,
+body.melato-bv-chat-present #melato-ai-concierge,
+body.melato-external-chat-present #melato-ai-concierge {
+  display: none !important;
+  pointer-events: none !important;
+}
+
+body:has(.cart-drawer.is-open) #melato-ai-concierge,
+body:has(.cart-drawer.is-open) #bv-chat-frame,
+body:has(.cart-drawer.is-open) #ShopifyChat,
+body:has(.cart-drawer.is-open) inbox-online-store-chat,
+body:has(.melato-filter-drawer.is-open) #melato-ai-concierge,
+body:has(.melato-filter-drawer.is-open) #bv-chat-frame,
+body:has(.melato-filter-drawer.is-open) #ShopifyChat,
+body:has(.melato-filter-drawer.is-open) inbox-online-store-chat,
+body:has(.mxh__drawer.is-open) #melato-ai-concierge,
+body:has(.mxh__drawer.is-open) #bv-chat-frame,
+body:has(.mxh__drawer.is-open) #ShopifyChat,
+body:has(.mxh__drawer.is-open) inbox-online-store-chat,
+body:has(.mxh__search.is-open) #melato-ai-concierge,
+body:has(.mxh__search.is-open) #bv-chat-frame,
+body:has(.mxh__search.is-open) #ShopifyChat,
+body:has(.mxh__search.is-open) inbox-online-store-chat,
+body:has(.melato-pdp-zoom.is-open) #melato-ai-concierge,
+body:has(.melato-pdp-zoom.is-open) #bv-chat-frame,
+body:has(.melato-pdp-zoom.is-open) #ShopifyChat,
+body:has(.melato-pdp-zoom.is-open) inbox-online-store-chat,
+body:has(.size-guide-modal.is-open) #melato-ai-concierge,
+body:has(.size-guide-modal.is-open) #bv-chat-frame,
+body:has(.size-guide-modal.is-open) #ShopifyChat,
+body:has(.size-guide-modal.is-open) inbox-online-store-chat,
+body.melato-cart-open #melato-ai-concierge,
+body.melato-cart-open #bv-chat-frame,
+body.melato-cart-open #ShopifyChat,
+body.melato-cart-open inbox-online-store-chat,
+body.melato-filter-drawer-open #melato-ai-concierge,
+body.melato-filter-drawer-open #bv-chat-frame,
+body.melato-filter-drawer-open #ShopifyChat,
+body.melato-filter-drawer-open inbox-online-store-chat,
+body.mxh-lock #melato-ai-concierge,
+body.mxh-lock #bv-chat-frame,
+body.mxh-lock #ShopifyChat,
+body.mxh-lock inbox-online-store-chat {
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+  z-index: 1 !important;
+}
+
 @media (max-width: 749px) {
   /* sticky bar ≈ 12 + 46 + 12 + 2 (border) = 72px, bottom offset 12px => 84px; +12px gap */
-  body.template-product:has(.pdp-sticky-atc.is-visible) #melato-ai-concierge {
-    bottom: calc(96px + env(safe-area-inset-bottom, 0px));
+  body.template-product:has(.pdp-sticky-atc.is-visible) #bv-chat-frame,
+  body.template-product:has(.pdp-sticky-atc.is-visible) #ShopifyChat,
+  body.template-product:has(.pdp-sticky-atc.is-visible) inbox-online-store-chat,
+  body.template-product:has(.pdp-sticky-atc.is-visible) iframe[id*="shopify-chat"],
+  body.template-product:has(.pdp-sticky-atc.is-visible) #melato-ai-concierge,
+  body.template-product.melato-sticky-atc-visible #bv-chat-frame,
+  body.template-product.melato-sticky-atc-visible #ShopifyChat,
+  body.template-product.melato-sticky-atc-visible inbox-online-store-chat,
+  body.template-product.melato-sticky-atc-visible iframe[id*="shopify-chat"],
+  body.template-product.melato-sticky-atc-visible #melato-ai-concierge {
+    bottom: calc(96px + env(safe-area-inset-bottom, 0px)) !important;
+    top: auto !important;
   }
 
-  body.template-product:has(.pdp-sticky-atc.is-visible) #melato-ai-concierge .melato-ai-panel {
+  body.template-product:has(.pdp-sticky-atc.is-visible) #melato-ai-concierge .melato-ai-panel,
+  body.template-product.melato-sticky-atc-visible #melato-ai-concierge .melato-ai-panel {
     max-height: calc(100dvh - 190px);
   }
+
+  body.template-cart [data-main-cart-section] {
+    padding-bottom: calc(88px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+}
+
+body.template-product .melato-trust-strip {
+  padding-bottom: 64px;
 }
 
 @supports not selector(:has(*)) {
   @media (max-width: 749px) {
+    body.template-product #bv-chat-frame,
+    body.template-product #ShopifyChat,
+    body.template-product inbox-online-store-chat,
+    body.template-product iframe[id*="shopify-chat"],
     body.template-product #melato-ai-concierge {
-      bottom: calc(96px + env(safe-area-inset-bottom, 0px));
+      bottom: calc(96px + env(safe-area-inset-bottom, 0px)) !important;
+      top: auto !important;
     }
+  }
+}
+
+/* ---------- 7. Collection filter drawer sits cleanly above #drip-overlay ---------- */
+body.melato-filter-drawer-open .melato-utility-layer {
+  z-index: 2147482000 !important;
+}
+
+.mx-collection-tabs a {
+  padding: 0 6px !important;
+}
+
+/* ---------- 8. Homepage Arabic hero contrast & wishlist button legibility ---------- */
+.melato-home-clean .melato-home-clean__header h2,
+.melato-home-clean .melato-home-clean__eyebrow {
+  color: #f5f1e8 !important;
+}
+
+html body .product-card__wishlist {
+  background: rgba(8, 8, 8, 0.78) !important;
+  color: #f5f1e8 !important;
+  border: 1px solid rgba(245, 241, 232, 0.28) !important;
+}
+
+html body .product-card__wishlist:hover,
+html body .product-card__wishlist:focus-visible {
+  background: rgba(8, 8, 8, 0.94) !important;
+  color: #ffffff !important;
+}
+
+html body .product-card__wishlist.is-wishlisted,
+html body .product-card__wishlist[aria-pressed="true"] {
+  color: #d6b678 !important;
+}
+
+/* ---------- 9. Sitewide mobile announcement bar: unclipped active item ---------- */
+@media (max-width: 749px) {
+  #melato-announcement-bar {
+    height: auto !important;
+    min-height: 48px !important;
+    padding: 0 14px !important;
+  }
+  #melato-announcement-bar .melato-ann__viewport {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 100% !important;
+    overflow: visible !important;
+    mask-image: none !important;
+    -webkit-mask-image: none !important;
+  }
+  #melato-announcement-bar .melato-ann__track {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 100% !important;
+    animation: none !important;
+    transform: none !important;
+  }
+  #melato-announcement-bar .melato-ann__group {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 100% !important;
+    gap: 0 !important;
+    padding: 0 !important;
+  }
+  #melato-announcement-bar .melato-ann__group[aria-hidden="true"],
+  #melato-announcement-bar .melato-ann__item[hidden],
+  #melato-announcement-bar .melato-ann__item[aria-hidden="true"] {
+    display: none !important;
+  }
+  #melato-announcement-bar .melato-ann__group:not([aria-hidden="true"]) .melato-ann__item:not([hidden]):not([aria-hidden="true"]) {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    padding: 8px 0 !important;
+    text-align: center !important;
+    white-space: normal !important;
+    font-size: 11px !important;
+    line-height: 1.25 !important;
+    letter-spacing: .11em !important;
+  }
+  #melato-announcement-bar .melato-ann__dot {
+    display: none !important;
   }
 }
 

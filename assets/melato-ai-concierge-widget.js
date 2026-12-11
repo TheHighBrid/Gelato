@@ -386,6 +386,24 @@
     });
 
     add(CONFIG.greeting, 'bot');
+
+    function syncExternalChatState() {
+      if (typeof document === 'undefined' || !document.body) return;
+      const hasBvChat = Boolean(document.getElementById('bv-chat-frame') || document.querySelector('iframe[id*="bv-chat"]'));
+      const hasShopifyInbox = Boolean(
+        document.getElementById('ShopifyChat') ||
+        document.querySelector('inbox-online-store-chat, iframe[id*="shopify-chat"], [id*="ShopifyChat"]')
+      );
+      const hasExternalChat = hasBvChat || hasShopifyInbox;
+      document.body.classList.toggle('melato-bv-chat-present', hasBvChat);
+      document.body.classList.toggle('melato-external-chat-present', hasExternalChat);
+    }
+    syncExternalChatState();
+    if (typeof MutationObserver !== 'undefined' && document.body) {
+      const chatObserver = new MutationObserver(syncExternalChatState);
+      chatObserver.observe(document.body, { childList: true });
+      window.addEventListener('pagehide', () => chatObserver.disconnect(), { once: true });
+    }
   }
 
   window.MelatoAI = { config: CONFIG, ask: answer, draftEmail, createServicePlan, buildFitProfile, createOrderLookupRequest, speak, createWidget };

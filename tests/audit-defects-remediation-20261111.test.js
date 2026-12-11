@@ -267,7 +267,7 @@ test('F-P02 / Codex P2: category adapter in melato-pdp-product-type-semantics pr
   assert.match(semantics, /Dimensions et capacité/);
 });
 
-test('F-P01-SLUG-DIRTY: cloned product handles are sanitized in melato-rendered-output-filters', async () => {
+test('COL-WOMENS-DEADLINK-01: live product handles without Shopify redirects are preserved without creating 404 links', async () => {
   const engine = createEngine();
   const rawHtml = `
     <a href="/products/sunset-deposition-corset-dress-copy">Sunset Deposition</a>
@@ -280,12 +280,12 @@ test('F-P01-SLUG-DIRTY: cloned product handles are sanitized in melato-rendered-
     template: { name: 'product' },
     product: { title: 'Test', type: 'Apparel', metafields: { custom: {} } }
   });
-  assert.doesNotMatch(filtered, /sunset-deposition-corset-dress-copy/);
-  assert.doesNotMatch(filtered, /rex-x-fur-jacket-1/);
-  assert.doesNotMatch(filtered, /\/products\/blacklist-sunglasses"/);
-  assert.match(filtered, /\/products\/sunset-deposition-corset-dress"/);
-  assert.match(filtered, /\/products\/rex-x-fur-jacket"/);
+  assert.match(filtered, /\/products\/sunset-deposition-corset-dress-copy"/);
+  assert.match(filtered, /\/products\/rex-x-fur-jacket-1"/);
   assert.match(filtered, /\/products\/blacklist-sunglasses-1"/);
+  assert.doesNotMatch(filtered, /\/products\/sunset-deposition-corset-dress"/);
+  assert.doesNotMatch(filtered, /\/products\/rex-x-fur-jacket"/);
+  assert.doesNotMatch(filtered, /\/products\/blacklist-sunglasses"/);
 });
 
 
