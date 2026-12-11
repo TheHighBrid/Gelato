@@ -21,6 +21,14 @@
     assign first_alt = card_product.title | append: ' by Melato, ' | append: card_type_down | append: ' product image'
   endif
 
+  assign first_ratio = first_image.aspect_ratio | default: 1
+  if first_ratio <= 0
+    assign first_ratio = 1
+  endif
+  assign second_ratio = second_image.aspect_ratio | default: 1
+  if second_ratio <= 0
+    assign second_ratio = 1
+  endif
   assign second_alt = second_image.alt | strip
   if second_alt == blank or second_alt == card_product.title
     assign second_alt = card_product.title | append: ' by Melato, alternate ' | append: card_type_down | append: ' product image'
@@ -39,7 +47,7 @@
         src="{{ first_image | image_url: width: 800 }}"
         alt="{{ first_alt | escape }}"
         width="800"
-        height="{{ 800 | divided_by: first_image.aspect_ratio | round }}"
+        height="{{ 800 | divided_by: first_ratio | round }}"
         loading="lazy"
         class="m-card__img m-card__img--primary"
       >
@@ -48,7 +56,7 @@
           src="{{ second_image | image_url: width: 800 }}"
           alt="{{ second_alt | escape }}"
           width="800"
-          height="{{ 800 | divided_by: second_image.aspect_ratio | round }}"
+          height="{{ 800 | divided_by: second_ratio | round }}"
           loading="lazy"
           class="m-card__img m-card__img--hover"
         >
