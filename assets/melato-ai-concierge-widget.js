@@ -171,32 +171,36 @@
     return { ok: true, endpoint: '/api/order-lookup', payload: { orderNumber, email } };
   }
 
+  function servicePlanContext(intent, details) {
+    return {
+      type: ['fit', 'order', 'returns', 'delivery', 'care', 'products'].includes(intent) ? intent : 'general',
+      orderNumber: cleanDetail(details.orderNumber, 80) || 'Not provided',
+      email: cleanDetail(details.email, 120) || 'Not provided',
+      need: cleanDetail(details.need, 80) || 'general guidance'
+    };
+  }
+
+  function fitServicePlan(details) {
+    const usualSize = cleanDetail(details.usualSize, 12).toUpperCase() || 'your usual size';
+    const preference = cleanDetail(details.preference, 32).toLowerCase() || 'true to size';
+    const item = cleanDetail(details.item, 60) || 'piece';
+    const sizeOrder = ['XXS', 'XS', 'S', 'M', 'L', 'XL', 'XXL'];
+    const currentIndex = sizeOrder.indexOf(usualSize);
+    const suggestedSize = preference === 'relaxed' && currentIndex >= 0 && currentIndex < sizeOrder.length - 1 ? sizeOrder[currentIndex + 1] : usualSize;
+    const direction = preference === 'relaxed' ? 'a relaxed profile' : preference === 'closer' ? 'a closer profile' : 'the intended profile';
+    return {
+      intent: 'fit', title: 'Your fit direction',
+      summary: `For ${direction} in this ${item}, start with ${suggestedSize}. Fit is personal, so use the garment measurements when available before checkout.`,
+      checklist: ['Compare a favorite garment with the product measurements.', 'Confirm chest and shoulder comfort before removing tags.', 'Keep the item clean and tagged while you assess the fit.'],
+      draft: `Fit request\nItem: ${item}\nUsual size: ${usualSize}\nPreferred silhouette: ${preference}`,
+      cta: { label: 'Ask a fit question', href: `mailto:${CONFIG.supportEmail}?subject=${encodeURIComponent('Melato fit question')}` }
+    };
+  }
+
   function createServicePlan(intent, details = {}) {
-    const type = ['fit', 'order', 'returns', 'delivery', 'care', 'products'].includes(intent) ? intent : 'general';
-    const orderNumber = cleanDetail(details.orderNumber, 80) || 'Not provided';
-    const email = cleanDetail(details.email, 120) || 'Not provided';
-    const need = cleanDetail(details.need, 80) || 'general guidance';
-
-    if (type === 'fit') {
-      const usualSize = cleanDetail(details.usualSize, 12).toUpperCase() || 'your usual size';
-      const preference = cleanDetail(details.preference, 32).toLowerCase() || 'true to size';
-      const item = cleanDetail(details.item, 60) || 'piece';
-      const sizeOrder = ['XXS', 'XS', 'S', 'M', 'L', 'XL', 'XXL'];
-      const currentIndex = sizeOrder.indexOf(usualSize);
-      const suggestedSize = preference === 'relaxed' && currentIndex >= 0 && currentIndex < sizeOrder.length - 1
-        ? sizeOrder[currentIndex + 1]
-        : usualSize;
-      const direction = preference === 'relaxed' ? 'a relaxed profile' : preference === 'closer' ? 'a closer profile' : 'the intended profile';
-      return {
-        intent: type,
-        title: 'Your fit direction',
-        summary: `For ${direction} in this ${item}, start with ${suggestedSize}. Fit is personal, so use the garment measurements when available before checkout.`,
-        checklist: ['Compare a favorite garment with the product measurements.', 'Confirm chest and shoulder comfort before removing tags.', 'Keep the item clean and tagged while you assess the fit.'],
-        draft: `Fit request\nItem: ${item}\nUsual size: ${usualSize}\nPreferred silhouette: ${preference}`,
-        cta: { label: 'Ask a fit question', href: `mailto:${CONFIG.supportEmail}?subject=${encodeURIComponent('Melato fit question')}` }
-      };
-    }
-
+    const context = servicePlanContext(intent, details);
+    const { type, orderNumber, email, need } = context;
+    if (type === 'fit') return fitServicePlan(details);
     if (type === 'order') {
       return {
         intent: type,

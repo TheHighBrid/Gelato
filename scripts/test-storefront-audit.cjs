@@ -5,13 +5,13 @@ const { Liquid } = require('liquidjs');
 
 async function main() {
   const engine = new Liquid({ root: 'snippets', extname: '.liquid', globals: { routes: { root_url: '/' } } });
-  engine.registerTag('doc', { parse(token,remain) { while(remain.length && remain.shift().name !== 'enddoc') {} }, render() { return ''; } });
+  engine.registerTag('doc', { parse(_token,remain) { while(remain.length && remain.shift().name !== 'enddoc') {} }, render() { return ''; } });
   const localeSource = fs.readFileSync('locales/en.default.json','utf8');
   const locale = JSON.parse(localeSource.replace(/^\s*\/\*[\s\S]*?\*\//,''));
   engine.registerFilter('t', key => String(key).split('.').reduce((value,part) => value?.[part],locale) || key);
   engine.registerFilter('json', value => JSON.stringify(value ?? null));
   engine.registerFilter('image_url', value => value);
-  const read = file => fs.readFileSync(file, 'utf8');
+  function read(file) { return fs.readFileSync(file, 'utf8'); }
   const palette = read('snippets/melato-product-color-engine.liquid');
   for (const name of ['Ryū Track Jacket', 'A "quoted" name </script>']) {
     const html = await engine.parseAndRender(palette, {request: {page_type: 'product'}, template: {name: 'product'}, product: {handle: 'ryu-velour-track-jacket', title: name, metafields: {custom: {palette_1: {value: '#000000'}}}}});

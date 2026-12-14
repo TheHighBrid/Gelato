@@ -7,7 +7,7 @@ const read = p => fs.readFileSync(p,'utf8');
 const parse = p => JSON.parse(read(p).replace(/^\s*\/\*[\s\S]*?\*\//,''));
 function engine(globals = {}) {
   const e = new Liquid({root:'snippets',extname:'.liquid',globals});
-  e.registerTag('doc', { parse(token,remain) { while(remain.length && remain.shift().name !== 'enddoc') {} }, render() { return ''; } });
+  e.registerTag('doc', { parse(_token,remain) { while(remain.length && remain.shift().name !== 'enddoc') {} }, render() { return ''; } });
   e.registerFilter('money_with_currency',n=>`${(Number(n)/100).toFixed(2)} CAD`);
   e.registerFilter('money',n=>`${(Number(n)/100).toFixed(2)}`);
   e.registerFilter('json',v=>JSON.stringify(v??null));
