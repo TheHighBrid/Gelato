@@ -1,5 +1,3 @@
-'use strict';
-
 /**
  * Milestone 5 — storefront QA and release candidate.
  *

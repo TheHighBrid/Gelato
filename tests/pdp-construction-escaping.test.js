@@ -52,7 +52,12 @@ test('fit and matching-product labels are escaped as plain text', () => {
 test('product titles and subtitle are HTML-escaped across all PDP text surfaces', () => {
   const source = fs.readFileSync('sections/melato-product-page-rebuild.liquid', 'utf8');
   for (const tag of ['h1', 'h3', 'strong']) {
-    assert.match(source, new RegExp('<' + tag + '[^>]*>\\{\\{ product\\.title \\| escape \\}\\}<\\/' + tag + '>'));
+    const escapedTitle = tag === 'h1'
+      ? /<h1[^>]*>\{\{ product\.title \| escape \}\}<\/h1>/
+      : tag === 'h3'
+        ? /<h3[^>]*>\{\{ product\.title \| escape \}\}<\/h3>/
+        : /<strong[^>]*>\{\{ product\.title \| escape \}\}<\/strong>/;
+    assert.match(source, escapedTitle);
   }
   assert.match(source, /<p class="pdp-thesis">\{\{ subtitle \| escape \}\}<\/p>/);
   assert.doesNotMatch(source, /\{\{ product\.title \}\}/);

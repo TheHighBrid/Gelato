@@ -1,5 +1,3 @@
-'use strict';
-
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const test = require('node:test');
@@ -36,7 +34,7 @@ test('storefront-ready status overrides stale pending metadata', () => {
 test('pending product proof removes provisional technical claims but preserves commerce', () => {
   const guard = read('sections/melato-product-proof-integrity.liquid');
   for (const label of ['story', 'construction', 'fit', 'material', 'care', 'application', 'scent profile']) {
-    assert.match(guard, new RegExp(`['\"]${label}['\"]`));
+    assert.ok(guard.includes(`'${label}'`) || guard.includes(`"${label}"`), `missing proof label ${label}`);
   }
   assert.doesNotMatch(guard, /shipping\s*&\s*returns.*remove/i);
   assert.doesNotMatch(guard, /pdp-atc.*remove/i);

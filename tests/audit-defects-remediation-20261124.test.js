@@ -2,6 +2,7 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const path = require('node:path');
+const vm = require('node:vm');
 const { Liquid } = require('liquidjs');
 const { JSDOM } = require('jsdom');
 const { rootedFiles } = require('../scripts/rooted-files.cjs');
@@ -322,7 +323,7 @@ test('PDP-SCHEMA-AND-FIELD-INCONSISTENCY: purljury material promotion & single F
   assert.doesNotMatch(fragHtml, /<legend>Size<\/legend>/);
 });
 
-test('MERCH-EMPTY-RECOMMENDATIONS-AND-CART-CURRENCY: hides empty recs, removes scrollY gate, adds CAD to populated /cart, deduplicates /fr/cart', async () => {
+async function assertEmptyRecommendationsAreHidden() {
   const relatedSource = stripSchema(read('sections/related-products.liquid'));
   const emptyRecEngine = createEngine({
     request: { locale: { iso_code: 'en', primary: true, root_url: '/' } },
@@ -333,7 +334,9 @@ test('MERCH-EMPTY-RECOMMENDATIONS-AND-CART-CURRENCY: hides empty recs, removes s
     section: { id: 'related', settings: { eyebrow: 'Continue shopping', products_to_show: 4 } }
   });
   const ssrEmptyHtml = await emptyRecEngine.parseAndRender(relatedSource, {});
-  assert.match(ssrEmptyHtml, /<section[^>]*class="melato-related[^"]*"[^>]*\bhidden\b/);
+  const ssrEmptySection = new JSDOM(ssrEmptyHtml).window.document.querySelector('section.melato-related');
+  assert.ok(ssrEmptySection, 'empty recommendations must still render the related section shell');
+  assert.ok(ssrEmptySection.hasAttribute('hidden'), 'empty recommendations must stay hidden on first paint');
 
   const apiEmptyHtml = await emptyRecEngine.parseAndRender(relatedSource, {
     recommendations: { performed: true, products: [] }
@@ -351,11 +354,13 @@ test('MERCH-EMPTY-RECOMMENDATIONS-AND-CART-CURRENCY: hides empty recs, removes s
     ok: true,
     text: async () => '<product-recommendations></product-recommendations>'
   });
-  dom.window.eval(upgradesJs);
+  vm.runInContext(upgradesJs, dom.getInternalVMContext());
   await new Promise((resolve) => setTimeout(resolve, 20));
   assert.equal(dom.window.document.querySelector('section.melato-related').hidden, true);
   dom.window.close();
+}
 
+async function assertCartRendersCadTotals() {
   const en = parseJson('locales/en.default.json');
   const cartEngine = createEngine({
     request: { locale: { iso_code: 'en', primary: true, root_url: '/' } },
@@ -375,7 +380,9 @@ test('MERCH-EMPTY-RECOMMENDATIONS-AND-CART-CURRENCY: hides empty recs, removes s
   }, en);
   const populatedCartHtml = await cartEngine.parseAndRender(stripSchema(read('sections/main-cart.liquid')), {});
   assert.match(populatedCartHtml, /\$179\.98 CAD/);
+}
 
+async function assertFrenchCartIsLocalized() {
   const fr = parseJson('locales/fr.json');
   const frCartEngine = createEngine({
     request: { locale: { iso_code: 'fr', primary: false, root_url: '/fr' } },
@@ -387,6 +394,12 @@ test('MERCH-EMPTY-RECOMMENDATIONS-AND-CART-CURRENCY: hides empty recs, removes s
   const frEmptyCartHtml = await frCartEngine.parseAndRender(stripSchema(read('sections/main-cart.liquid')), {});
   assert.match(frEmptyCartHtml, /Votre panier est vide/);
   assert.doesNotMatch(frEmptyCartHtml, /Your cart/);
+}
+
+test('MERCH-EMPTY-RECOMMENDATIONS-AND-CART-CURRENCY: hides empty recs, removes scrollY gate, adds CAD to populated /cart, deduplicates /fr/cart', async () => {
+  await assertEmptyRecommendationsAreHidden();
+  await assertCartRendersCadTotals();
+  await assertFrenchCartIsLocalized();
 });
 
 test('A11Y-MISSING-ALT-HOMEPAGE & NAV-COPY-POLISH: hero-video, brand-story alt hygiene and /collections/rack <h1>', async () => {
@@ -410,7 +423,8 @@ test('A11Y-MISSING-ALT-HOMEPAGE & NAV-COPY-POLISH: hero-video, brand-story alt h
     }
   });
   const heroHtml = await engine.parseAndRender(stripSchema(read('sections/hero-video.liquid')), {});
-  assert.match(heroHtml, /<img alt="" src="https:\/\/melato\.ca\/cdn\/shop\/files\/preview_images\/thumb\.jpg">/);
+  assert.ok(heroHtml.includes('preview_images/thumb.jpg'));
+  assert.equal(new JSDOM(heroHtml).window.document.querySelector('img').getAttribute('alt'), '');
 
   const brandHtml = await engine.parseAndRender(stripSchema(read('sections/brand-story.liquid')), {});
   assert.match(brandHtml, /alt="MELATO, IN CONTEXT"/);

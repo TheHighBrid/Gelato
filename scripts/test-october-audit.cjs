@@ -23,7 +23,7 @@ async function main() {
     assert.equal((active.match(/<article/g) || []).length, upcomingCount, today);
     assert.equal((archived.match(/<article/g) || []).length, archiveCount, today);
     assert.equal((active.match(/event--next/g) || []).length, upcomingCount ? 1 : 0, today);
-    if (firstStatus) assert.match(active, new RegExp(`melato-popup__status">${firstStatus}`));
+    if (firstStatus) assert.ok(active.includes(`melato-popup__status">${firstStatus}`));
     else assert.match(active, /Future show dates will be announced here/);
     assert.ok(!active.includes('ARCHIVED DATE'));
     assert.ok(!archived.includes('NEXT OPERATION'));

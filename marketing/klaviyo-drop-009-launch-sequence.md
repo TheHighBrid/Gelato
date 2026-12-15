@@ -29,7 +29,7 @@ Launch time convention: **8:00 PM ET**. Use ET rather than EST so daylight-savin
 
 **Hero direction:** High-contrast macro image of fabric weave, embroidery, hardware, or seam construction. One image, no collage.
 
-### Copy
+### Email 1 copy
 
 **THE CULTURE WEARS US.**
 
@@ -49,7 +49,7 @@ Each piece belongs to a limited production allocation. When the available units 
 
 **Footer sign-off:** MELATO / OTTAWA
 
-### Send logic
+### Email 1 send logic
 
 Send to VIP waitlist first if early access is enabled. Otherwise send simultaneously to VIP and engaged audiences. Suppress unengaged profiles according to the active deliverability policy.
 
@@ -67,7 +67,7 @@ Send to VIP waitlist first if early access is enabled. Otherwise send simultaneo
 
 **Hero direction:** Full uniform in motion, showroom frame, or tightly composed product-on-body image. Avoid a catalogue grid.
 
-### Copy
+### Email 2 copy
 
 **DROP 009 IS NOW ACTIVE.**
 
@@ -85,7 +85,7 @@ Choose the shape that belongs in your rotation. Shop Pay and other available acc
 
 Shipped from Ottawa, Canada.
 
-### Send logic
+### Email 2 send logic
 
 1. Send to VIP waitlist at launch.
 2. Send to the engaged audience 15 to 30 minutes later if VIP early access is not exclusive.
@@ -115,7 +115,7 @@ Send only when inventory supports the scarcity claim. Before scheduling, verify:
 
 Do not send “80% allocated” unless the verified sell-through is at least 80%.
 
-### Copy
+### Email 3 copy
 
 **FINAL STOCK ALLOCATION.**
 

@@ -18,7 +18,7 @@ Melato should feel less like a standard Shopify storefront and more like a digit
 
 ## 2. Visual enhancement: global maison polish
 
-### What this improves
+### What the maison polish improves
 
 This creates an immediate premium layer across the whole theme: refined colors, better buttons, polished cards, softer collection grids, premium announcement bars, and elevated footer/header treatment.
 
@@ -180,7 +180,7 @@ Paste this code:
 </style>
 ```
 
-### Step-by-step implementation
+### Maison polish implementation steps
 
 1. In Shopify Admin, go to **Online Store → Themes**.
 2. Duplicate the live Gelato v5.31 theme.
@@ -200,7 +200,7 @@ Paste this code:
 
 ## 3. Functionality enhancement: concierge service strip
 
-### What this improves
+### What the concierge strip improves
 
 Luxury ecommerce needs reassurance. Add a reusable service strip to the homepage, product pages, collection pages, and cart so visitors understand shipping, fit help, returns, and private support.
 
@@ -372,7 +372,7 @@ Create:
 {% endschema %}
 ```
 
-### Step-by-step implementation
+### Concierge strip implementation steps
 
 1. Create `sections/melato-concierge-strip.liquid` in the duplicated Shopify theme.
 2. Paste the code above.
@@ -430,7 +430,7 @@ Client Services
   Care Guide
 ```
 
-### Step-by-step implementation
+### Maison menu implementation steps
 
 1. In Shopify Admin, go to **Content → Menus**.
 2. Open the main menu used by Gelato v5.31.
