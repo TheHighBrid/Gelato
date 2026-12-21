@@ -1,11 +1,10 @@
 /*
  * ------------------------------------------------------------
- * MELATO / OVUM CHAPTER I — FIRST SKIN
- * Alternate homepage template for the Chapter I campaign.
+ * IMPORTANT: The contents of this file are auto-generated.
  *
- * The campaign section is fully editable in the Shopify theme editor.
- * Commerce links land on the real OVUM collection so the existing
- * main-collection filters and canonical product template remain in use.
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
  * ------------------------------------------------------------
  */
 {
@@ -26,7 +25,7 @@
         "product_01": {
           "type": "product",
           "settings": {
-            "product": "public-f1-leather-jacket",
+            "product": "publicly-f1-leather-jacket",
             "number": "01",
             "eyebrow": "OVUM / Chapter I",
             "note": ""
@@ -62,25 +61,25 @@
         "editorial_01": {
           "type": "editorial",
           "settings": {
+            "product": "publicly-f1-leather-jacket",
             "index": "Chapter I / Surface",
             "heading": "THE FIRST LAYER",
             "body": "<p>The first layer carries the chapter. It is the piece that meets the body before the silhouette is completed, and the one that keeps its shape after the room has emptied.</p>",
             "cta_label": "Shop the Public F1 jacket",
             "caption": "Public F1 Leather Jacket",
-            "layout": "image_left",
-            "product": "public-f1-leather-jacket"
+            "layout": "image_left"
           }
         },
         "editorial_02": {
           "type": "editorial",
           "settings": {
+            "product": "bent-nass-velour-track-pant",
             "index": "Chapter I / Movement",
             "heading": "A CLOSER FIT",
             "body": "<p>Chapter I is cut for movement without loosening its intent. The pieces are built to be selected, worn together, and returned to as a complete language rather than a single statement.</p>",
             "cta_label": "Shop the Bent Nass pant",
             "caption": "Bent Nass Velour Track Pant",
-            "layout": "image_right",
-            "product": "bent-nass-velour-track-pant"
+            "layout": "image_right"
           }
         },
         "quote_01": {
@@ -142,5 +141,7 @@
       }
     }
   },
-  "order": ["ovum_chapter_01"]
+  "order": [
+    "ovum_chapter_01"
+  ]
 }
