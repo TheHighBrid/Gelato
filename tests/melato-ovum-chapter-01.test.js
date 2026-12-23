@@ -38,7 +38,7 @@ test('OVUM Chapter I template maps the complete campaign-to-product path', () =>
     'collection_cta',
   ]);
   assert.deepEqual(blockOrder.filter(id => campaign.blocks[id].type === 'product').map(id => campaign.blocks[id].settings.product), [
-    'public-f1-leather-jacket',
+    'publicly-f1-leather-jacket',
     'nwar-velour-track-jacket',
     'bent-nass-velour-track-pant',
     'ovum-satin-track-jacket-pearl',
@@ -295,11 +295,11 @@ test('campaign collection masthead links into the canonical filter grid', async 
 });
 
 test('product context only appears for OVUM-tagged products', async () => {
-  const ovum = await renderProductContext(products['public-f1-leather-jacket']);
+  const ovum = await renderProductContext(products['publicly-f1-leather-jacket']);
   assert.match(ovum, /ovum-pdp-context/);
   assert.match(ovum, /OVUM \/ CHAPTER I/);
   assert.match(ovum, /\/collections\/ovum-before-the-world/);
 
-  const other = await renderProductContext({ ...products['public-f1-leather-jacket'], tags: ['Accessories'] });
+  const other = await renderProductContext({ ...products['publicly-f1-leather-jacket'], tags: ['Accessories'] });
   assert.doesNotMatch(other, /ovum-pdp-context/);
 });

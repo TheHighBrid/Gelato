@@ -59,3 +59,5 @@ See PREVIEW_QA.md for preview paths and acceptance checks. The automated preview
 ## CI recovery
 
 The first branch run failed before tests because setup-node could not find package-lock.json. The lockfile is now included. Check the latest branch run for the full result.
+
+The second CI run exposed stale OVUM test fixtures. The active Shopify product handle was verified and fixtures now match the existing branch template. No product data was changed.

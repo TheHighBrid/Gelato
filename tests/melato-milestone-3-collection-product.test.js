@@ -107,8 +107,8 @@ function ovumProduct(media, variants) {
   return {
     id: 501,
     title: 'Public F1 Leather Jacket',
-    handle: 'public-f1-leather-jacket',
-    url: '/products/public-f1-leather-jacket',
+    handle: 'publicly-f1-leather-jacket',
+    url: '/products/publicly-f1-leather-jacket',
     type: 'Jacket',
     description: '<p>Leather jacket.</p>',
     price: 360000,
@@ -142,7 +142,7 @@ const defaultVariants = [
 
 function pdpGlobals(product, isFr = false) {
   return {
-    request: { locale: { iso_code: isFr ? 'fr' : 'en', primary: !isFr, root_url: '/' }, path: '/products/public-f1-leather-jacket' },
+    request: { locale: { iso_code: isFr ? 'fr' : 'en', primary: !isFr, root_url: '/' }, path: '/products/publicly-f1-leather-jacket' },
     shop: { name: 'Melato', url: 'https://melato.ca', currency: 'CAD', money_format: '${{amount}}' },
     cart: { currency: { iso_code: 'CAD' }, item_count: 0 },
     routes: { root_url: '/', all_products_collection_url: '/collections/all', cart_url: '/cart', cart_add_url: '/cart/add' },
@@ -169,8 +169,8 @@ test('M3 collection card reports availability from real Shopify inventory only',
   const base = {
     id: 1,
     title: 'Public F1 Leather Jacket',
-    handle: 'public-f1-leather-jacket',
-    url: '/products/public-f1-leather-jacket',
+    handle: 'publicly-f1-leather-jacket',
+    url: '/products/publicly-f1-leather-jacket',
     price: 360000,
     available: true,
     tags: [],
@@ -374,7 +374,7 @@ test('M3 editorial panels link verified OVUM products with specific calls to act
   const blocks = section.blocks;
 
   const verifiedHandles = new Set([
-    'public-f1-leather-jacket',
+    'publicly-f1-leather-jacket',
     'nwar-velour-track-jacket',
     'bent-nass-velour-track-pant',
     'ovum-satin-track-jacket-pearl'

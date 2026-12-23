@@ -67,3 +67,5 @@ M7 requires Shopify preview and visual, accessibility, language, cart and checko
 ### CI recovery
 
 The first branch workflow stopped in setup-node because the repository lacked a lockfile. Added the matching npm lockfile and verified an offline npm ci dry run. Check the subsequent GitHub Actions run for the full result.
+
+The next CI run reached tests and found four OVUM failures caused by stale test handles. Shopify confirmed the active handle as `publicly-f1-leather-jacket`. Updated test expectations and fixtures to match the existing template. A clean offline npm ci succeeded and all 189 local tests passed.

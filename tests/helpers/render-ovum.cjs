@@ -55,10 +55,10 @@ function product({ id, title, handle, price, imageId, variants, tags = ['OVUM', 
 }
 
 const products = {
-  'public-f1-leather-jacket': product({
+  'publicly-f1-leather-jacket': product({
     id: 1,
-    title: 'Public F1 Leather Jacket',
-    handle: 'public-f1-leather-jacket',
+    title: 'Publicly Leather Jacket',
+    handle: 'publicly-f1-leather-jacket',
     price: 36000,
     imageId: 'public-f1',
     variants: [
