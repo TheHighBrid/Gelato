@@ -44,6 +44,7 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center top;
 }
 body.template-collection--pimp-my-website .melato-product-grid__inner {
   column-gap: clamp(12px, 2vw, 32px);

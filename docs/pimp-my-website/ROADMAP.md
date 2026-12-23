@@ -9,7 +9,7 @@
 | M4 | Editorial and lookbook | Connect existing stories to verified products | Implemented, preview pending |
 | M5 | Virtual rack | Refine existing presentation and preserve interactions | Implemented, preview pending |
 | M6 | Cart and checkout | Preserve native cart and checkout with scoped presentation | Implemented, preview pending |
-| M7 | Release candidate | Full desktop and mobile QA, EN and FR | Automated checks complete, Shopify preview pending |
+| M7 | Release candidate | Full desktop and mobile QA, EN and FR | Automated checks and initial visual review complete, interaction and language QA pending |
 | M8 | Release | Publish reviewed theme to verified target | Explicit production approval and rollback record |
 
 ## Execution

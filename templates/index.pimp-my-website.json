@@ -12,7 +12,16 @@
         "enable_video": false,
         "video_url": "https://cdn.shopify.com/videos/c/vp/cd91e195072e400bbf088f4ddb44503f/cd91e195072e400bbf088f4ddb44503f.SD-480p-1.5Mbps-104713725.mp4"
       }
+    },
+    "selection": {
+      "type": "melato-campaign-selection",
+      "settings": {
+        "collection": "new-arrivals"
+      }
     }
   },
-  "order": ["campaign"]
+  "order": [
+    "campaign",
+    "selection"
+  ]
 }

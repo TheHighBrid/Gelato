@@ -65,3 +65,9 @@ The second CI run exposed stale OVUM test fixtures. The active Shopify product h
 ## CI verified
 
 GitHub Actions run [51451580571](https://github.com/TheHighBrid/Gelato/actions/runs/51451580571) passed for commit `3e443d9e1862c09d8e37fea2a6001c7a3a133eb0`. Installation, all 189 tests, Bible validation and storefront integrity checks succeeded. Shopify visual and checkout preview acceptance remains pending.
+
+## Current M7 handoff
+
+Visual review is recorded in PREVIEW_QA.md. The preview tool returned no shareable URL. Shopify theme changes are pending in the tool and have not been published. The GitHub branch is the source of the redesign.
+
+Complete interactive EN and FR checks, keyboard and reduced-motion checks, cart mutations and checkout handoff in a suitable preview environment. Then record M7 evidence. M8 remains subject to owner approval and a verified rollback target.

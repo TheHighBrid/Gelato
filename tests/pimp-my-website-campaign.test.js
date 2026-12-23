@@ -13,7 +13,9 @@ test('campaign preview references valid section settings and keeps the default h
   const preview = JSON.parse(read('templates/index.pimp-my-website.json'));
   const campaign = preview.sections.campaign;
   assert.equal(campaign.type, 'melato-campaign-entrance');
-  assert.deepEqual(preview.order, ['campaign']);
+  assert.deepEqual(preview.order, ['campaign', 'selection']);
+  assert.equal(preview.sections.selection.type, 'melato-campaign-selection');
+  assert.equal(preview.sections.selection.settings.collection, 'new-arrivals');
   const ids = new Set(schema.settings.map(setting => setting.id));
   for (const key of Object.keys(campaign.settings)) assert.ok(ids.has(key), key);
   assert.equal(campaign.settings.enable_video, false);

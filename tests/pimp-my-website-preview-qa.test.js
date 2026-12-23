@@ -6,7 +6,7 @@ const { Liquid } = require('liquidjs');
 const root = path.join(__dirname, '..');
 const read = name => fs.readFileSync(path.join(root, name), 'utf8');
 const sections = [
-  'melato-campaign-entrance', 'melato-collection-opening',
+  'melato-campaign-entrance', 'melato-campaign-selection', 'melato-collection-opening',
   'melato-pdp-editorial-styles', 'melato-lookbook-return',
   'melato-rack-editorial-styles', 'melato-cart-editorial-styles',
 ];
@@ -61,4 +61,11 @@ test('campaign renders localized, escaped headings and working collection links'
   const french = await liquid.parseAndRender(source, context);
   assert.ok(french.includes('Première peau'));
   assert.ok(french.includes('Découvrir la collection'));
+});
+
+test('preview preserves collection portrait heads and uses both cart assurance columns', () => {
+  const collection = read('assets/melato-collection-opening.css');
+  const cart = read('assets/melato-cart-editorial-styles.css');
+  assert.match(collection, /\.mc-collection-opening__image img\s*\{[^}]*object-position:\s*center top/);
+  assert.match(cart, /\.melato-empty-cart__trust\s*\{\s*grid-template-columns:\s*repeat\(2,\s*minmax\(0,\s*1fr\)\)/);
 });

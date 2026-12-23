@@ -22,3 +22,18 @@ Check desktop and mobile widths in English and French. Test keyboard focus and r
 ## Release
 
 Verify the published theme identity immediately before release. Record the rollback target and obtain owner approval. The branch has no automatic Shopify publication workflow.
+
+## Shopify visual review, 2026-12-23
+
+Theme ID `170386751743`, `MELATO OVUM - Release QA`. Preview-only edits were inspected with Shopify's screenshot tool. The live theme was not published or changed by a publish action. The tool did not return a shareable preview URL.
+
+| Surface | Viewport | Result |
+| --- | --- | --- |
+| Campaign | 1440, 390 | Readable title, complete image and product selection visible |
+| Collection | 1440 | Portrait crop corrected and rechecked, grid and controls visible |
+| Product | 1440 | Gallery, price, variant and purchase controls visible |
+| Lookbook | 1440, 390 | Editorial frames and shopping links visible |
+| Rack | 1440 | Rack and navigation visible |
+| Empty cart | 1440 | Removed unused third column and rechecked |
+
+Screenshots are visual evidence only. Interactive variant changes, filters, rack controls, cart mutations, French storefront, keyboard navigation, reduced motion and checkout handoff remain unverified. M7 stays open until these checks pass. Checkout completion needs an authorized test environment.

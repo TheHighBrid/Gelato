@@ -26,3 +26,12 @@ body.template-cart--pimp-my-website [data-main-cart-summary] .text-label {
     padding: 20px !important;
   }
 }
+
+body.template-cart--pimp-my-website .melato-empty-cart__trust {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+@media (max-width: 900px) {
+  body.template-cart--pimp-my-website .melato-empty-cart__trust {
+    grid-template-columns: 1fr;
+  }
+}

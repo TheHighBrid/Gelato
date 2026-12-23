@@ -1,0 +1,32 @@
+{{ 'melato-campaign-selection.css' | asset_url | stylesheet_tag }}
+{%- assign selection = section.settings.collection -%}
+{%- if selection != blank and selection.products_count > 0 -%}
+  <section class="mc-selection" aria-labelledby="McSelection-{{ section.id }}">
+    <header class="mc-selection__header">
+      <h2 id="McSelection-{{ section.id }}">{% if request.locale.iso_code == 'fr' %}La sélection{% else %}The selection{% endif %}</h2>
+      <a href="{{ selection.url }}">{% if request.locale.iso_code == 'fr' %}Voir la collection{% else %}View collection{% endif %} <span aria-hidden="true">↗</span></a>
+    </header>
+    <div class="mc-selection__grid">
+      {%- for product in selection.products limit: 4 -%}
+        <article class="mc-selection__item">
+          <a href="{{ product.url }}" class="mc-selection__link">
+            <div class="mc-selection__image">
+              {%- if product.featured_image != blank -%}
+                {{ product.featured_image | image_url: width: 1000 | image_tag: widths: '360, 540, 750, 1000', sizes: '(min-width: 1000px) 24vw, 48vw', loading: 'lazy', alt: '' }}
+              {%- endif -%}
+            </div>
+            <h3>{{ product.title | escape }}</h3>
+          </a>
+          <p>{{ product.price | money_with_currency }}</p>
+        </article>
+      {%- endfor -%}
+    </div>
+  </section>
+{%- endif -%}
+{% schema %}
+{
+  "name":"Melato campaign selection",
+  "settings":[{"type":"collection","id":"collection","label":"Collection"}],
+  "presets":[{"name":"Melato campaign selection"}]
+}
+{% endschema %}

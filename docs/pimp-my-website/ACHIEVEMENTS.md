@@ -73,3 +73,9 @@ The next CI run reached tests and found four OVUM failures caused by stale test 
 ## CI verified
 
 GitHub Actions run [51451580571](https://github.com/TheHighBrid/Gelato/actions/runs/51451580571) passed for commit `3e443d9e1862c09d8e37fea2a6001c7a3a133eb0`. Installation, all 189 tests, Bible validation and storefront integrity checks succeeded. Shopify visual and checkout preview acceptance remains pending.
+
+## M7 visual review
+
+- Changed the campaign to a split editorial composition with a separate product selection. Verified desktop and mobile screenshots.
+- Reviewed desktop collection, product, lookbook, rack and empty cart, plus mobile lookbook. Corrected the collection portrait crop and the empty cart's unused third column, then rechecked both.
+- Staged alternate theme files for preview only. No Shopify publication was performed. See PREVIEW_QA.md for unverified interactions and language checks.
