@@ -21,3 +21,7 @@ Review M1 in Shopify at mobile and desktop widths with actual campaign media, ke
 The alternate homepage template is `templates/index.pimp-my-website.json`. In a Shopify preview theme containing these files, use `/?view=pimp-my-website` to inspect it. The default homepage is unchanged. The initial poster is inherited from the checked-in homepage and needs visual review at real viewport sizes.
 
 M0 commit `96ab3d09b0f1bb5ed68a4cb014b27af961bddf20` established the branch. M1 automated verification passed 181 tests and both repository guards. Next work is M2 collection browsing in an isolated component. Preview acceptance remains open.
+
+## M2 implementation
+
+Preview a collection with `/collections/new-arrivals?view=pimp-my-website` on a Shopify preview theme containing the branch files. The default collection template is unchanged. The native collection renderer owns the shopping controls. Automated checks passed with 182 tests. M3 must preserve the Product Page Bible and existing product renderer.

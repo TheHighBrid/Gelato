@@ -1,0 +1,21 @@
+{
+  "sections": {
+    "opening": {
+      "type": "melato-collection-opening",
+      "settings": {"show_description": true}
+    },
+    "main": {
+      "type": "main-collection",
+      "settings": {
+        "show_header": false,
+        "campaign_mode": false,
+        "columns_desktop": 3,
+        "columns_mobile": "2",
+        "products_per_page": 24,
+        "enable_filtering": true,
+        "enable_sorting": true
+      }
+    }
+  },
+  "order": ["opening", "main"]
+}

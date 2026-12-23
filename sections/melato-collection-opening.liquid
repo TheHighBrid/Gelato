@@ -1,0 +1,24 @@
+{{ 'melato-collection-opening.css' | asset_url | stylesheet_tag }}
+{%- if collection -%}
+  <header class="mc-collection-opening{% if collection.image != blank %} mc-collection-opening--with-image{% endif %}">
+    <div class="mc-collection-opening__copy">
+      <p class="mc-collection-opening__label">Melato / {% if request.locale.iso_code == 'fr' %}Collection{% else %}Collection{% endif %}</p>
+      <h1>{{ collection.title | escape }}</h1>
+      {%- if section.settings.show_description and collection.description != blank -%}
+        <div class="mc-collection-opening__description">{{ collection.description | strip_html | truncate: 240 | escape }}</div>
+      {%- endif -%}
+    </div>
+    {%- if collection.image != blank -%}
+      <div class="mc-collection-opening__image">
+        {{ collection.image | image_url: width: 1600 | image_tag: widths: '540, 800, 1100, 1600', sizes: '(min-width: 750px) 44vw, 100vw', loading: 'eager', fetchpriority: 'high', alt: collection.image.alt | default: '' }}
+      </div>
+    {%- endif -%}
+  </header>
+{%- endif -%}
+{% schema %}
+{
+  "name":"Melato collection opening",
+  "settings":[{"type":"checkbox","id":"show_description","label":"Show collection description","default":true}],
+  "presets":[{"name":"Melato collection opening"}]
+}
+{% endschema %}

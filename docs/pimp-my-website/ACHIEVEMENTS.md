@@ -22,3 +22,9 @@ The local snapshot matched main for the homepage, guarded layout and historical 
 - The preview uses the existing merchant poster as a starting point. Film is disabled by default because the recorded source is SD.
 - All 181 Node tests, Product Page Bible validation and storefront integrity checks passed locally.
 - Shopify preview, actual image quality and visual acceptance remain unverified.
+
+## M2
+
+- Added an alternate collection template and responsive editorial opening using the collection's own image and title.
+- Reused the native collection section for filtering, sorting, pagination and product cards.
+- All 182 tests and both repository guards passed locally. Shopify preview remains pending.
