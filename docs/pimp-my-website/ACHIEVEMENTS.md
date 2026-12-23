@@ -69,3 +69,7 @@ M7 requires Shopify preview and visual, accessibility, language, cart and checko
 The first branch workflow stopped in setup-node because the repository lacked a lockfile. Added the matching npm lockfile and verified an offline npm ci dry run. Check the subsequent GitHub Actions run for the full result.
 
 The next CI run reached tests and found four OVUM failures caused by stale test handles. Shopify confirmed the active handle as `publicly-f1-leather-jacket`. Updated test expectations and fixtures to match the existing template. A clean offline npm ci succeeded and all 189 local tests passed.
+
+## CI verified
+
+GitHub Actions run [51451580571](https://github.com/TheHighBrid/Gelato/actions/runs/51451580571) passed for commit `3e443d9e1862c09d8e37fea2a6001c7a3a133eb0`. Installation, all 189 tests, Bible validation and storefront integrity checks succeeded. Shopify visual and checkout preview acceptance remains pending.

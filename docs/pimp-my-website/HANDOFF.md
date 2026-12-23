@@ -61,3 +61,7 @@ See PREVIEW_QA.md for preview paths and acceptance checks. The automated preview
 The first branch run failed before tests because setup-node could not find package-lock.json. The lockfile is now included. Check the latest branch run for the full result.
 
 The second CI run exposed stale OVUM test fixtures. The active Shopify product handle was verified and fixtures now match the existing branch template. No product data was changed.
+
+## CI verified
+
+GitHub Actions run [51451580571](https://github.com/TheHighBrid/Gelato/actions/runs/51451580571) passed for commit `3e443d9e1862c09d8e37fea2a6001c7a3a133eb0`. Installation, all 189 tests, Bible validation and storefront integrity checks succeeded. Shopify visual and checkout preview acceptance remains pending.
