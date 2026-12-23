@@ -1,4 +1,5 @@
 {{ 'melato-rack.css' | asset_url | stylesheet_tag }}
+{{ 'melato-loom.css' | asset_url | stylesheet_tag }}
 {%- liquid
   assign rack_collection = section.settings.collection | default: collection
   assign max_items = section.settings.max_items
@@ -92,6 +93,7 @@
     <div class="mrack__ticker" aria-hidden="true"><div class="mrack__ticker-run">{%- for i in (1..2) -%}<span class="mrack__ticker-set">{%- for item in ticker_items -%}<span class="mrack__ticker-item">{{ item | strip | escape }}</span>{%- endfor -%}</span>{%- endfor -%}</div></div>
   {%- endif -%}
 </section>
+<script src="{{ 'melato-loom.js' | asset_url }}" defer></script>
 <script src="{{ 'melato-rack.js' | asset_url }}" defer></script>
 
 {% schema %}

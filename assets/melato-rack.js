@@ -1001,7 +1001,7 @@
     delete this.root.__mrack;
   };
 
-  function init() { document.querySelectorAll('[data-melato-rack]').forEach((root) => { if (root.__mrack) return; const rack = new Rack(root); if (rack.abort) root.__mrack = rack; }); }
+  function init() { document.querySelectorAll('[data-melato-rack]').forEach((root) => { if (root.__mrack) return; const rack = window.MelatoLoom?.(root, Rack) || new Rack(root); if (rack.abort) root.__mrack = rack; }); }
   window.MelatoRackAtelier = { init: init };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
   document.addEventListener('shopify:section:load', init);
