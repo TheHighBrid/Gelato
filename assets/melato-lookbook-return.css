@@ -1,0 +1,30 @@
+body.template-page--pimp-my-website .tll-intro {
+  padding: clamp(36px, 6vw, 96px) clamp(20px, 5vw, 80px);
+}
+body.template-page--pimp-my-website .tll-image {
+  padding: clamp(12px, 2vw, 32px);
+}
+body.template-page--pimp-my-website .tll-copy {
+  padding-inline: clamp(24px, 4vw, 72px);
+}
+.mc-lookbook-return {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px 24px;
+  padding: 16px clamp(20px, 5vw, 80px);
+  background: #11110f;
+  color: #eee9df;
+  border-top: 1px solid #ffffff26;
+}
+.mc-lookbook-return a {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  color: inherit;
+  font: 500 13px/1.4 var(--font-body-family, sans-serif);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.mc-lookbook-return a:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }

@@ -29,3 +29,7 @@ Preview a collection with `/collections/new-arrivals?view=pimp-my-website` on a 
 ## M3 implementation
 
 Preview an existing product with `?view=pimp-my-website` on the Shopify preview theme. The alternate template retains the canonical renderer and loads scoped presentation styles. Verify variant selection, gallery switching, mobile layout and cart before acceptance. All 183 tests and both repository guards passed locally.
+
+## M4 implementation
+
+Open the existing Living Lookbook page with `?view=pimp-my-website` on the preview theme. The alternate template copies the current frame configuration. Keep it synchronized with `page.living-lookbook.json` when frames change. Verify index, product dialog, return links and mobile layout. All 184 tests and both guards passed locally.

@@ -1,0 +1,8 @@
+{{ 'melato-lookbook-return.css' | asset_url | stylesheet_tag }}
+<nav class="mc-lookbook-return" aria-label="{% if request.locale.iso_code == 'fr' %}Navigation du lookbook{% else %}Lookbook navigation{% endif %}">
+  <a href="{{ routes.root_url }}">{% if request.locale.iso_code == 'fr' %}Accueil Melato{% else %}Melato home{% endif %} <span aria-hidden="true">↗</span></a>
+  <a href="#main-content" data-mc-lookbook-top>{% if request.locale.iso_code == 'fr' %}Retour au début{% else %}Back to start{% endif %} <span aria-hidden="true">↑</span></a>
+</nav>
+{% schema %}
+{"name":"Lookbook return links","settings":[],"enabled_on":{"templates":["page"]}}
+{% endschema %}

@@ -34,3 +34,9 @@ The local snapshot matched main for the homepage, guarded layout and historical 
 - Added an alternate product template with scoped gallery spacing, typography and buybox presentation.
 - Preserved the complete canonical product section configuration and relative order. Product facts and purchase controls are unchanged.
 - All 183 tests and both repository guards passed locally. Variant and visual checks in Shopify remain pending.
+
+## M4
+
+- Added an alternate lookbook page with return navigation and scoped editorial spacing.
+- Preserved all existing frames and product mappings. All 184 tests and both repository guards passed locally.
+- The preview requires an existing Living Lookbook page. Shopify interaction review remains pending.
