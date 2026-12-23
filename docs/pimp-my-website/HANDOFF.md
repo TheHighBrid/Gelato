@@ -55,3 +55,7 @@ Branch CI is defined in `.github/workflows/pimp-my-website.yml`. It runs the sam
 ## M7 in progress
 
 See PREVIEW_QA.md for preview paths and acceptance checks. The automated preview contract tests pass locally. Shopify preview, visual approval, live checkout handoff and production identity remain unverified. Branch CI was added at M6, but no GitHub Actions run was returned for that push when checked.
+
+## CI recovery
+
+The first branch run failed before tests because setup-node could not find package-lock.json. The lockfile is now included. Check the latest branch run for the full result.

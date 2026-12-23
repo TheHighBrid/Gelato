@@ -63,3 +63,7 @@ M7 requires Shopify preview and visual, accessibility, language, cart and checko
 - Added automated preview QA for template references, section schemas, Liquid parsing and localized campaign rendering.
 - Added a Shopify preview matrix in `PREVIEW_QA.md`.
 - Automated checks pass with 189 tests. Interactive Shopify preview and release acceptance remain open.
+
+### CI recovery
+
+The first branch workflow stopped in setup-node because the repository lacked a lockfile. Added the matching npm lockfile and verified an offline npm ci dry run. Check the subsequent GitHub Actions run for the full result.
