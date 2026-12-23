@@ -28,3 +28,9 @@ The local snapshot matched main for the homepage, guarded layout and historical 
 - Added an alternate collection template and responsive editorial opening using the collection's own image and title.
 - Reused the native collection section for filtering, sorting, pagination and product cards.
 - All 182 tests and both repository guards passed locally. Shopify preview remains pending.
+
+## M3
+
+- Added an alternate product template with scoped gallery spacing, typography and buybox presentation.
+- Preserved the complete canonical product section configuration and relative order. Product facts and purchase controls are unchanged.
+- All 183 tests and both repository guards passed locally. Variant and visual checks in Shopify remain pending.

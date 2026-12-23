@@ -25,3 +25,7 @@ M0 commit `96ab3d09b0f1bb5ed68a4cb014b27af961bddf20` established the branch. M1 
 ## M2 implementation
 
 Preview a collection with `/collections/new-arrivals?view=pimp-my-website` on a Shopify preview theme containing the branch files. The default collection template is unchanged. The native collection renderer owns the shopping controls. Automated checks passed with 182 tests. M3 must preserve the Product Page Bible and existing product renderer.
+
+## M3 implementation
+
+Preview an existing product with `?view=pimp-my-website` on the Shopify preview theme. The alternate template retains the canonical renderer and loads scoped presentation styles. Verify variant selection, gallery switching, mobile layout and cart before acceptance. All 183 tests and both repository guards passed locally.
