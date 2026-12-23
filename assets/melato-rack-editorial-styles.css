@@ -1,0 +1,22 @@
+body.template-collection--pimp-my-website-rack .mrack__eyebrow {
+  text-align: left;
+  margin-inline: clamp(20px, 4.5vw, 76px);
+  letter-spacing: .17em;
+}
+body.template-collection--pimp-my-website-rack .mrack__heading {
+  text-align: left;
+  margin-inline: clamp(20px, 4.5vw, 76px);
+  font-family: var(--font-heading-family, sans-serif);
+  font-size: clamp(44px, 7vw, 108px);
+  line-height: .95;
+  letter-spacing: -.04em;
+}
+body.template-collection--pimp-my-website-rack .mrack__hint {
+  text-align: left;
+  margin: 16px clamp(20px, 4.5vw, 76px) 20px;
+}
+body.template-collection--pimp-my-website-rack .mrack__controls {
+  border-top: 1px solid currentColor;
+  margin-inline: clamp(20px, 4.5vw, 76px);
+  padding-block: 16px;
+}

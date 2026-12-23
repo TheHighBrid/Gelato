@@ -40,3 +40,9 @@ The local snapshot matched main for the homepage, guarded layout and historical 
 - Added an alternate lookbook page with return navigation and scoped editorial spacing.
 - Preserved all existing frames and product mappings. All 184 tests and both repository guards passed locally.
 - The preview requires an existing Living Lookbook page. Shopify interaction review remains pending.
+
+## M5
+
+- Added a separate rack collection preview with scoped heading and control styling.
+- Preserved the existing rack configuration, WebGL runtime and native product links.
+- All 185 tests and both repository guards passed locally. Pointer, touch and visual review remain pending.

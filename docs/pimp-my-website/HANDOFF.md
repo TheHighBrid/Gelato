@@ -33,3 +33,11 @@ Preview an existing product with `?view=pimp-my-website` on the Shopify preview 
 ## M4 implementation
 
 Open the existing Living Lookbook page with `?view=pimp-my-website` on the preview theme. The alternate template copies the current frame configuration. Keep it synchronized with `page.living-lookbook.json` when frames change. Verify index, product dialog, return links and mobile layout. All 184 tests and both guards passed locally.
+
+## M5 implementation
+
+Preview `/collections/rack?view=pimp-my-website-rack` on the preview theme. The rack retains its existing collection setting and interaction code. Verify WebGL and fallback behavior, touch, keyboard, availability and reduced motion. All 185 tests and both guards passed locally.
+
+## Next gate
+
+M6 covers cart and checkout. Inspect the current cart PRs and their heads before changing shared cart files. M7 requires a real Shopify preview and M8 requires explicit production approval.
