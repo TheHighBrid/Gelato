@@ -79,3 +79,9 @@ GitHub Actions run [51451580571](https://github.com/TheHighBrid/Gelato/actions/r
 - Changed the campaign to a split editorial composition with a separate product selection. Verified desktop and mobile screenshots.
 - Reviewed desktop collection, product, lookbook, rack and empty cart, plus mobile lookbook. Corrected the collection portrait crop and the empty cart's unused third column, then rechecked both.
 - Staged alternate theme files for preview only. No Shopify publication was performed. See PREVIEW_QA.md for unverified interactions and language checks.
+
+### Preview navigation and CI
+
+- GitHub Actions [51464870829](https://github.com/TheHighBrid/Gelato/actions/runs/51464870829) passed for commit `29cd1aa5651ecab5e7ffc717dd37db2d1ba7a50a`.
+- Added preview-only navigation across campaign, collections, products, lookbook, rack and cart. Checkout and external links remain untouched.
+- Added automated tests for localized URLs, query parameters, dynamic links and excluded routes. The suite now passes 194 tests.

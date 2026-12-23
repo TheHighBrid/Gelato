@@ -37,3 +37,7 @@ Theme ID `170386751743`, `MELATO OVUM - Release QA`. Preview-only edits were ins
 | Empty cart | 1440 | Removed unused third column and rechecked |
 
 Screenshots are visual evidence only. Interactive variant changes, filters, rack controls, cart mutations, French storefront, keyboard navigation, reduced motion and checkout handoff remain unverified. M7 stays open until these checks pass. Checkout completion needs an authorized test environment.
+
+## Preview navigation
+
+Alternate sections load a shared navigation script that keeps the selected preview template on supported shopping links. Rack links select the rack template. Checkout, external URLs, other explicit template views and cart action endpoints remain unchanged. Dynamic links are handled on click. Native filter submissions and cart mutations still require a Shopify interaction check.

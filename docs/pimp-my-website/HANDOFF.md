@@ -71,3 +71,7 @@ GitHub Actions run [51451580571](https://github.com/TheHighBrid/Gelato/actions/r
 Visual review is recorded in PREVIEW_QA.md. The preview tool returned no shareable URL. Shopify theme changes are pending in the tool and have not been published. The GitHub branch is the source of the redesign.
 
 Complete interactive EN and FR checks, keyboard and reduced-motion checks, cart mutations and checkout handoff in a suitable preview environment. Then record M7 evidence. M8 remains subject to owner approval and a verified rollback target.
+
+## Preview navigation
+
+The alternate sections load `assets/melato-preview-navigation.js` to preserve preview views across shopping links. Verify the campaign to collection to product to cart path in Shopify, including native filters and language switching. The script is absent from the default layout. All 194 local tests and both repository guards passed after the change.
