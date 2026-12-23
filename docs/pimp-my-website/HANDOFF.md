@@ -51,3 +51,7 @@ Use `/cart?view=pimp-my-website` on the preview theme. The cart template retains
 M7 requires a real preview of the campaign, collection, product, lookbook, rack and cart at desktop and mobile sizes in English and French. Test keyboard access, reduced motion, variant changes, cart errors and checkout handoff. M8 remains gated on verified theme identity, owner approval and a rollback record. No Shopify publication has occurred.
 
 Branch CI is defined in `.github/workflows/pimp-my-website.yml`. It runs the same local checks on branch pushes and pull requests targeting the branch.
+
+## M7 in progress
+
+See PREVIEW_QA.md for preview paths and acceptance checks. The automated preview contract tests pass locally. Shopify preview, visual approval, live checkout handoff and production identity remain unverified. Branch CI was added at M6, but no GitHub Actions run was returned for that push when checked.

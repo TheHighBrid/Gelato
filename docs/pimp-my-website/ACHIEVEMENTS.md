@@ -57,3 +57,9 @@ The local snapshot matched main for the homepage, guarded layout and historical 
 ## Remaining milestones
 
 M7 requires Shopify preview and visual, accessibility, language, cart and checkout regression checks. M8 requires a verified production theme and owner approval. Neither has been completed.
+
+## M7
+
+- Added automated preview QA for template references, section schemas, Liquid parsing and localized campaign rendering.
+- Added a Shopify preview matrix in `PREVIEW_QA.md`.
+- Automated checks pass with 189 tests. Interactive Shopify preview and release acceptance remain open.
