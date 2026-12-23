@@ -1,0 +1,7 @@
+{
+  "version": 1,
+  "purpose": "Current redesign branch checksums. Historical capture remains in docs/MELATO_THEME_RECONCILIATION.json.",
+  "files": {
+    "layout/theme.liquid": "1e0d9376160119b14ab087bc4b43ce8343d065333a9f2aa44a5a3e73e38c2477"
+  }
+}

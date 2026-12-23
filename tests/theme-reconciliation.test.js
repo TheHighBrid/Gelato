@@ -36,7 +36,11 @@ test('complete live inventory has one explicit disposition per file and imported
 test('reconciled homepage keeps current editor artwork, disabled slots and existing shopping links', () => {
   const home = parse(read('templates/index.json'));
   const video = home.sections.video_Hm6knQ.settings;
-  assert.equal(video.cover_image, 'shopify://shop_images/Melato.ca__EL_TLL_FRAME_100_AP.png');
+  // The merchant can change the poster in the theme editor. Require usable media
+  // without pinning the editor to a historical filename.
+  assert.match(video.cover_image, /^shopify:\/\/shop_images\/[^/]+\.(?:jpe?g|png|webp|avif)$/i);
+  assert.match(video.video_url, /^https:\/\//);
+  assert.notEqual(home.sections.video_Hm6knQ.disabled, true);
   assert.equal(video.primary_link, '/collections/new-arrivals');
   assert.equal(video.secondary_link, '/pages/living-lookbook');
   assert.equal(home.sections.melato_service_hero_CdQdE4.disabled, true);
@@ -99,4 +103,18 @@ test('site header white chrome must not override collection masthead headers', (
   const tail=read('assets/melato-storefront-tail.css');
   assert.doesNotMatch(tail, /\.site-header,header\{/);
   assert.match(tail, /\.shopify-section-header,#shopify-section-header,\.header-wrapper,\.site-header\{background:var\(--surface-page,#ffffff\)!important/);
+});
+
+test('current guarded layout matches the branch checksum and retains required loaders', () => {
+  const current = JSON.parse(read('docs/pimp-my-website/RECONCILIATION_CURRENT.json'));
+  const layoutBytes = repositoryFiles.read('layout/theme.liquid');
+  assert.equal(crypto.createHash('sha256').update(layoutBytes).digest('hex'), current.files['layout/theme.liquid']);
+  for (const asset of [
+    'melato-luxury-tokens.css',
+    'melato-collection-navigation.css',
+    'melato-dynamic-announcement.js',
+    'melato-audit-nav-collections.js',
+  ]) {
+    assert.ok(layoutBytes.toString('utf8').includes(asset), asset);
+  }
 });
