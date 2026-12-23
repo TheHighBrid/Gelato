@@ -1,0 +1,18 @@
+{
+  "sections": {
+    "editorial_styles": {
+      "type": "melato-cart-editorial-styles",
+      "settings": {}
+    },
+    "main": {
+      "type": "main-cart",
+      "settings": {
+        "show_order_note": true
+      }
+    }
+  },
+  "order": [
+    "editorial_styles",
+    "main"
+  ]
+}

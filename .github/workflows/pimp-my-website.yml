@@ -1,0 +1,35 @@
+name: Pimp My Website checks
+
+on:
+  push:
+    branches: [pimp-my-website]
+  pull_request:
+    branches: [pimp-my-website]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: node scripts/validate-melato-product-page-bible.mjs
+      - name: Run storefront integrity checks
+        shell: bash
+        run: |
+          find assets -maxdepth 1 -type f -name '*.js' -print0 | sort -z | xargs -0 -n1 node --check
+          python - <<'PY'
+          from pathlib import Path
+          import textwrap
+          source = Path('.github/workflows/melato-storefront-integrity-guard.yml').read_text()
+          block = source.split('        run: |\n          import json', 1)[1]
+          Path('/tmp/melato-integrity.py').write_text(textwrap.dedent('          import json' + block))
+          PY
+          python /tmp/melato-integrity.py

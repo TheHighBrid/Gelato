@@ -41,3 +41,13 @@ Preview `/collections/rack?view=pimp-my-website-rack` on the preview theme. The 
 ## Next gate
 
 M6 covers cart and checkout. Inspect the current cart PRs and their heads before changing shared cart files. M7 requires a real Shopify preview and M8 requires explicit production approval.
+
+## M6 implementation
+
+Use `/cart?view=pimp-my-website` on the preview theme. The cart template retains the native form and checkout controls. PRs #136 and #137 remain open. Review their latest heads before changing shared cart files.
+
+## M7 and M8
+
+M7 requires a real preview of the campaign, collection, product, lookbook, rack and cart at desktop and mobile sizes in English and French. Test keyboard access, reduced motion, variant changes, cart errors and checkout handoff. M8 remains gated on verified theme identity, owner approval and a rollback record. No Shopify publication has occurred.
+
+Branch CI is defined in `.github/workflows/pimp-my-website.yml`. It runs the same local checks on branch pushes and pull requests targeting the branch.

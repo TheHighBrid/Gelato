@@ -46,3 +46,14 @@ The local snapshot matched main for the homepage, guarded layout and historical 
 - Added a separate rack collection preview with scoped heading and control styling.
 - Preserved the existing rack configuration, WebGL runtime and native product links.
 - All 185 tests and both repository guards passed locally. Pointer, touch and visual review remain pending.
+
+## M6
+
+- Added an alternate cart page with scoped presentation styles and the unchanged native cart form.
+- PRs #136 and #137 remain open. Shared cart source files and checkout behavior were left untouched.
+- All 186 tests and both repository guards passed locally. Cart and checkout preview testing remains pending.
+- Added branch CI for the full test suite, Bible validation and storefront integrity checks.
+
+## Remaining milestones
+
+M7 requires Shopify preview and visual, accessibility, language, cart and checkout regression checks. M8 requires a verified production theme and owner approval. Neither has been completed.
