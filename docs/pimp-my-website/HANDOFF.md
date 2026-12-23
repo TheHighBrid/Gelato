@@ -15,3 +15,9 @@ Run `npm test`, `node scripts/validate-melato-product-page-bible.mjs`, and the J
 ## Next
 
 Review M1 in Shopify at mobile and desktop widths with actual campaign media, keyboard navigation and reduced motion. Then proceed to M2 collection browsing.
+
+## M1 implementation
+
+The alternate homepage template is `templates/index.pimp-my-website.json`. In a Shopify preview theme containing these files, use `/?view=pimp-my-website` to inspect it. The default homepage is unchanged. The initial poster is inherited from the checked-in homepage and needs visual review at real viewport sizes.
+
+M0 commit `96ab3d09b0f1bb5ed68a4cb014b27af961bddf20` established the branch. M1 automated verification passed 181 tests and both repository guards. Next work is M2 collection browsing in an isolated component. Preview acceptance remains open.

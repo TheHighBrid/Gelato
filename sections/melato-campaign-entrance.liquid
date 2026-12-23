@@ -1,0 +1,74 @@
+{{ 'melato-campaign-entrance.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'melato-campaign-entrance.js' | asset_url }}" defer></script>
+
+{%- liquid
+  assign campaign_image = section.settings.image
+  assign mobile_image = section.settings.mobile_image
+  assign campaign_collection = section.settings.collection
+  assign campaign_url = campaign_collection.url | default: routes.all_products_collection_url
+  assign is_french = false
+  if request.locale.iso_code == 'fr'
+    assign is_french = true
+  endif
+  assign title = section.settings.heading
+  assign caption = section.settings.caption
+  if is_french
+    assign title = section.settings.heading_fr | default: title
+    assign caption = section.settings.caption_fr | default: caption
+  endif
+-%}
+<section class="mc-entrance" data-mc-entrance aria-labelledby="McTitle-{{ section.id }}">
+  <div class="mc-entrance__media">
+    {%- if campaign_image != blank -%}
+      <picture>
+        {%- if mobile_image != blank -%}
+          <source media="(max-width: 749px)" srcset="{{ mobile_image | image_url: width: 540 }} 540w, {{ mobile_image | image_url: width: 900 }} 900w, {{ mobile_image | image_url: width: 1200 }} 1200w" sizes="100vw">
+        {%- endif -%}
+        {{ campaign_image | image_url: width: 2400 | image_tag: widths: '750, 1100, 1500, 1800, 2400', sizes: '100vw', loading: 'eager', fetchpriority: 'high', alt: '' }}
+      </picture>
+    {%- endif -%}
+    {%- if section.settings.enable_video and section.settings.video_url != blank -%}
+      <video class="mc-entrance__video" data-mc-video data-src="{{ section.settings.video_url | escape }}" {% if section.settings.mobile_video_url != blank %}data-mobile-src="{{ section.settings.mobile_video_url | escape }}"{% endif %} muted loop playsinline preload="none" aria-hidden="true"></video>
+    {%- endif -%}
+  </div>
+  <div class="mc-entrance__shade" aria-hidden="true"></div>
+  <div class="mc-entrance__content">
+    <div class="mc-entrance__copy">
+      {%- if caption != blank -%}<p class="mc-entrance__caption">{{ caption | escape }}</p>{%- endif -%}
+      <h1 id="McTitle-{{ section.id }}">{{ title | escape }}</h1>
+      <div class="mc-entrance__links">
+        <a href="{{ campaign_url | escape }}">{% if is_french %}Découvrir la collection{% else %}Shop the collection{% endif %}<span aria-hidden="true"> ↗</span></a>
+        {%- if section.settings.lookbook_url != blank -%}
+          <a href="{{ section.settings.lookbook_url | escape }}">{% if is_french %}Voir le lookbook{% else %}View the lookbook{% endif %}<span aria-hidden="true"> ↗</span></a>
+        {%- endif -%}
+      </div>
+    </div>
+    {%- if section.settings.enable_video and section.settings.video_url != blank -%}
+      <button type="button" class="mc-entrance__motion" data-mc-motion hidden
+        data-play="{% if is_french %}Lire le film{% else %}Play film{% endif %}"
+        data-pause="{% if is_french %}Mettre le film en pause{% else %}Pause film{% endif %}">
+        {% if is_french %}Mettre le film en pause{% else %}Pause film{% endif %}
+      </button>
+    {%- endif -%}
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Melato campaign entrance",
+  "tag": "div",
+  "settings": [
+    {"type":"image_picker","id":"image","label":"Campaign image"},
+    {"type":"image_picker","id":"mobile_image","label":"Mobile campaign image"},
+    {"type":"text","id":"heading","label":"Heading","default":"THE CULTURE WEARS US"},
+    {"type":"text","id":"heading_fr","label":"Heading in French"},
+    {"type":"text","id":"caption","label":"Campaign caption"},
+    {"type":"text","id":"caption_fr","label":"Campaign caption in French"},
+    {"type":"collection","id":"collection","label":"Collection"},
+    {"type":"url","id":"lookbook_url","label":"Lookbook link"},
+    {"type":"checkbox","id":"enable_video","label":"Play campaign film","default":false},
+    {"type":"text","id":"video_url","label":"Hosted MP4 URL"},
+    {"type":"text","id":"mobile_video_url","label":"Mobile hosted MP4 URL"}
+  ],
+  "presets":[{"name":"Melato campaign entrance"}]
+}
+{% endschema %}

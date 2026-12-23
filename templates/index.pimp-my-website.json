@@ -1,0 +1,18 @@
+{
+  "sections": {
+    "campaign": {
+      "type": "melato-campaign-entrance",
+      "settings": {
+        "image": "shopify://shop_images/1000030088.jpg",
+        "heading": "THE CULTURE WEARS US",
+        "heading_fr": "LA CULTURE NOUS HABILLE",
+        "caption": "THUNDERSTORM AMBER ALERT",
+        "collection": "new-arrivals",
+        "lookbook_url": "/pages/living-lookbook",
+        "enable_video": false,
+        "video_url": "https://cdn.shopify.com/videos/c/vp/cd91e195072e400bbf088f4ddb44503f/cd91e195072e400bbf088f4ddb44503f.SD-480p-1.5Mbps-104713725.mp4"
+      }
+    }
+  },
+  "order": ["campaign"]
+}

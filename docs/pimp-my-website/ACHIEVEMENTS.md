@@ -14,3 +14,11 @@ Campaign entrance implementation and automated checks are recorded in the branch
 ## Evidence limits
 
 The local snapshot matched main for the homepage, guarded layout and historical manifest at inspection. The current published Shopify theme ID and active routes have not been verified. The public reference pages were checked at a high level on 2026-12-23. Casablanca Paris was unavailable to the web reader. No claim of visual equivalence or live deployment is made.
+
+### Implementation verification
+
+- Added the alternate `index.pimp-my-website.json` template, campaign section and scoped CSS/JavaScript.
+- The section supports separate mobile imagery, optional hosted film, pause/resume, reduced motion and English/French controls.
+- The preview uses the existing merchant poster as a starting point. Film is disabled by default because the recorded source is SD.
+- All 181 Node tests, Product Page Bible validation and storefront integrity checks passed locally.
+- Shopify preview, actual image quality and visual acceptance remain unverified.
