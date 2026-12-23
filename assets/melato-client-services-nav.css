@@ -1,0 +1,44 @@
+.mc-services-nav {
+  box-sizing: border-box;
+  max-inline-size: var(--page-width-max, 1600px);
+  margin-inline: auto;
+  padding: var(--space-module, 40px) var(--page-gutter, 20px) 0;
+  color: var(--text-primary, #111);
+  background: var(--surface-page, #fff);
+  font-family: var(--font-commerce, sans-serif);
+}
+.mc-services-nav__label {
+  margin: 0 0 1rem;
+  color: var(--text-primary, #111);
+  font: 400 clamp(1.75rem, 3vw, 2.5rem)/1.15 var(--font-editorial, Georgia, serif);
+  text-wrap: balance;
+}
+.mc-services-nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .25rem 1.5rem;
+  margin: 0;
+  padding: 0 0 .5rem;
+  list-style: none;
+  border-block-end: 1px solid var(--border-subtle, #e6e4e0);
+}
+.mc-services-nav li { min-inline-size: 0; max-inline-size: 100%; }
+.mc-services-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: var(--target-control, 44px);
+  min-inline-size: 44px;
+  padding-block: .5rem;
+  color: inherit;
+  font-size: 1rem;
+  line-height: 1.5;
+  text-transform: none;
+  overflow-wrap: anywhere;
+  text-underline-offset: .25em;
+}
+.mc-services-nav a:hover,
+.mc-services-nav a[aria-current="page"] { text-decoration: underline; }
+.mc-services-nav a:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}

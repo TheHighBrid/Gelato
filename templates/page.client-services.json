@@ -1,0 +1,7 @@
+{
+  "sections": {
+    "service_navigation": { "type": "melato-client-services-nav", "settings": {} },
+    "main": { "type": "main-page", "settings": {} }
+  },
+  "order": ["service_navigation", "main"]
+}

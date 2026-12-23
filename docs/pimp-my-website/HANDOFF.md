@@ -75,3 +75,13 @@ Complete interactive EN and FR checks, keyboard and reduced-motion checks, cart 
 ## Preview navigation
 
 The alternate sections load `assets/melato-preview-navigation.js` to preserve preview views across shopping links. Verify the campaign to collection to product to cart path in Shopify, including native filters and language switching. The script is absent from the default layout. All 194 local tests and both repository guards passed after the change.
+
+## M8/M9 current handoff — 2026-12-23
+
+Owner's latest milestone definition supersedes the older M8 release label. M8 is remaining surfaces
+and migration; M9 is the gated release candidate. See M8_MIGRATION.md, M8_LIVE_INVENTORY.json and
+M9_RELEASE_MATRIX.md for verified assignment counts, explicit remaining work, current MAIN identity,
+the ambiguous Shopify duplicate request, and the release/rollback runbook.
+M8 adds exact compatibility aliases and isolated client-services and journal previews. Do not use
+the former Release QA theme as a candidate: Shopify now reports it MAIN. No production publication
+or checkout purchase authorized. Next step is fresh unpublished candidate verification and reconciliation.

@@ -1,0 +1,271 @@
+{
+  "observed": "2026-12-23",
+  "baselineSha": "ad8b030165a94295aacb726c77fd9f12f414d271",
+  "liveTheme": {
+    "id": "170386751743",
+    "role": "MAIN"
+  },
+  "assignments": [
+    {
+      "type": "product",
+      "suffix": "",
+      "count": 138
+    },
+    {
+      "type": "collection",
+      "suffix": "",
+      "count": 22
+    },
+    {
+      "type": "collection",
+      "suffix": "rack",
+      "count": 2
+    },
+    {
+      "type": "blog",
+      "suffix": "",
+      "count": 1
+    },
+    {
+      "type": "article",
+      "suffix": "",
+      "count": 1
+    },
+    {
+      "type": "article",
+      "suffix": "article",
+      "count": 1
+    },
+    {
+      "type": "page",
+      "suffix": "",
+      "count": 2
+    },
+    {
+      "type": "page",
+      "suffix": "page",
+      "count": 4
+    },
+    {
+      "type": "page",
+      "suffix": "size-guide",
+      "count": 1
+    },
+    {
+      "type": "page",
+      "suffix": "living-lookbook",
+      "count": 1
+    },
+    {
+      "type": "page",
+      "suffix": "shipping-returns",
+      "count": 1
+    },
+    {
+      "type": "page",
+      "suffix": "saved-products",
+      "count": 1
+    },
+    {
+      "type": "page",
+      "suffix": "popup-calendar",
+      "count": 1
+    },
+    {
+      "type": "page",
+      "suffix": "editorial",
+      "count": 2
+    }
+  ],
+  "files": [
+    {
+      "filename": "layout/theme.liquid",
+      "checksumMd5": "95bee1cf0a32e1816e2fc0e0316a8cb1"
+    },
+    {
+      "filename": "templates/404.json",
+      "checksumMd5": "da95c85b26afdfe5524ee8f64f88fb7a"
+    },
+    {
+      "filename": "templates/article.json",
+      "checksumMd5": "2d1625651b96b6225eb3fdc672d75b94"
+    },
+    {
+      "filename": "templates/blog.json",
+      "checksumMd5": "cda571e50770d82519a2f938afaff9b2"
+    },
+    {
+      "filename": "templates/cart.json",
+      "checksumMd5": "1df70e66e4598bc653558ec6a5ac63c9"
+    },
+    {
+      "filename": "templates/collection.jackets.json",
+      "checksumMd5": "9c16f107134aafb5045e13f59f627aa4"
+    },
+    {
+      "filename": "templates/collection.json",
+      "checksumMd5": "403bc87b1a6ecd6b83bdf833a8ff5352"
+    },
+    {
+      "filename": "templates/collection.ovum-before-the-world.json",
+      "checksumMd5": "3669944c76ee5360078b76804aa68ce5"
+    },
+    {
+      "filename": "templates/collection.pants.json",
+      "checksumMd5": "9c16f107134aafb5045e13f59f627aa4"
+    },
+    {
+      "filename": "templates/collection.rack-atelier.json",
+      "checksumMd5": "2e3d60f34ceabbaac12f840db3cef5f8"
+    },
+    {
+      "filename": "templates/collection.rack.json",
+      "checksumMd5": "e30b6216464aa5df633e3d14272261ff"
+    },
+    {
+      "filename": "templates/collection.tracksuits.json",
+      "checksumMd5": "3c00c7f656e3d96287221851bae03f29"
+    },
+    {
+      "filename": "templates/customers/account.json",
+      "checksumMd5": "da3bbd98863524d9fcd58b5120176e72"
+    },
+    {
+      "filename": "templates/customers/activate_account.liquid",
+      "checksumMd5": "56ec82541f4e1235e800dc4662f73f3c"
+    },
+    {
+      "filename": "templates/customers/addresses.json",
+      "checksumMd5": "282680e2b0136849aeb9ae28819a8b5e"
+    },
+    {
+      "filename": "templates/customers/login.json",
+      "checksumMd5": "b6cddf593fc146cdddd44fa1b413c72c"
+    },
+    {
+      "filename": "templates/customers/order.json",
+      "checksumMd5": "4c6968ee34eb3459cba92a89668c5d28"
+    },
+    {
+      "filename": "templates/customers/register.json",
+      "checksumMd5": "2c222eb81ebad367d8df2ff1514deb59"
+    },
+    {
+      "filename": "templates/customers/reset_password.liquid",
+      "checksumMd5": "38fdfbc1dc199426e6d839ec60842a22"
+    },
+    {
+      "filename": "templates/gift_card.liquid",
+      "checksumMd5": "64e85cc9baf96ccf3c7d8293f7bac93a"
+    },
+    {
+      "filename": "templates/index.json",
+      "checksumMd5": "32c19745d3e6db44c54b949275cdb532"
+    },
+    {
+      "filename": "templates/index.melato-ovum-redesign.json",
+      "checksumMd5": "b9b78c5bedf815058b8fcb45c4ac26e1"
+    },
+    {
+      "filename": "templates/index.ovum-chapter-1.json",
+      "checksumMd5": "f55e00c4c3918f8264b4363e5cc33397"
+    },
+    {
+      "filename": "templates/metaobject/best_sellers.json",
+      "checksumMd5": "f9af32ba23ee64fba85e9168d24117ea"
+    },
+    {
+      "filename": "templates/page.contact-upgrade.json",
+      "checksumMd5": "ff319700de1cac9f268dba0b283fa500"
+    },
+    {
+      "filename": "templates/page.editorial.json",
+      "checksumMd5": "11cf747b82fd754f7a809780ee6aa3e4"
+    },
+    {
+      "filename": "templates/page.faq-upgrade.json",
+      "checksumMd5": "c061fa1671338bc25ff82d54343ce9f4"
+    },
+    {
+      "filename": "templates/page.json",
+      "checksumMd5": "e7219fab3a0b0c36ec3a3bcbb62e234e"
+    },
+    {
+      "filename": "templates/page.living-lookbook.json",
+      "checksumMd5": "c02186dd4e3d89e674c2d80953e0caa6"
+    },
+    {
+      "filename": "templates/page.lookbook.json",
+      "checksumMd5": "e1d1d01593049a245bc973b602650dc0"
+    },
+    {
+      "filename": "templates/page.popup-calendar.json",
+      "checksumMd5": "1a7eced5dccfe2e51f7d780f1e9ae50f"
+    },
+    {
+      "filename": "templates/page.preview.liquid",
+      "checksumMd5": "520a04b0e930d2edaa9655b6222edb3f"
+    },
+    {
+      "filename": "templates/page.saved-products.liquid",
+      "checksumMd5": "0ba70417446ccd0fc92650c284898fe2"
+    },
+    {
+      "filename": "templates/page.shipping-returns.liquid",
+      "checksumMd5": "3daacc97308d2717697789f8ffd999b5"
+    },
+    {
+      "filename": "templates/page.size-guide.liquid",
+      "checksumMd5": "40e2caba9b4e323e16b767bad14a38a7"
+    },
+    {
+      "filename": "templates/page.thank-you.liquid",
+      "checksumMd5": "feb88c701190781a40bb84ad9b715154"
+    },
+    {
+      "filename": "templates/page.world-orb.json",
+      "checksumMd5": "3b1d228369d758957b18725925d84072"
+    },
+    {
+      "filename": "templates/page.world.json",
+      "checksumMd5": "6e7d4cf963e3b54bca5329def5a77001"
+    },
+    {
+      "filename": "templates/product.fragrance.json",
+      "checksumMd5": "5d318960909d5ceae52e360c75db90e0"
+    },
+    {
+      "filename": "templates/product.jackets-2.json",
+      "checksumMd5": "88846dafb1f77d1c7a5e1ee335c49d1b"
+    },
+    {
+      "filename": "templates/product.jackets.json",
+      "checksumMd5": "88846dafb1f77d1c7a5e1ee335c49d1b"
+    },
+    {
+      "filename": "templates/product.json",
+      "checksumMd5": "dfcc9a8ba582f8917f606a451994c1b5"
+    },
+    {
+      "filename": "templates/product.melato-audit.json",
+      "checksumMd5": "cb3a43cfcde6b258c15e1fd71f25f3d5"
+    },
+    {
+      "filename": "templates/product.melato-zara.json",
+      "checksumMd5": "31359c43e1cdbf39a2c569d03b69fe2e"
+    },
+    {
+      "filename": "templates/product.ovum-chapter-1.json",
+      "checksumMd5": "7f300ba5d116ed5e08960119e4052fe6"
+    },
+    {
+      "filename": "templates/product.product-melato.json",
+      "checksumMd5": "c53e95060a4061520dc5cd499eea04c5"
+    },
+    {
+      "filename": "templates/search.json",
+      "checksumMd5": "7d1aeec18e3dd9e08a86e7e21d1bdd5e"
+    }
+  ],
+  "settingsMatch": false
+}

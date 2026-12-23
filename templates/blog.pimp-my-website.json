@@ -1,0 +1,35 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-blog",
+      "settings": {
+        "articles_per_page": 12
+      }
+    },
+    "melato_editorial_AbQYpb": {
+      "type": "melato-editorial",
+      "blocks": {
+        "scene_xQM3bK": {
+          "type": "scene",
+          "settings": {
+            "codename": "EXHIBIT-00",
+            "alt": "",
+            "act": "THE SCENE",
+            "product": ""
+          }
+        }
+      },
+      "block_order": [
+        "scene_xQM3bK"
+      ],
+      "name": "Melato Editorial",
+      "settings": {
+        "intro_enabled": true
+      }
+    }
+  },
+  "order": [
+    "main",
+    "melato_editorial_AbQYpb"
+  ]
+}

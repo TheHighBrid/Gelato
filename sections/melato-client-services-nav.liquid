@@ -1,0 +1,42 @@
+{%- liquid
+  assign service_handles = 'contact,faq,shipping-returns,size-guide' | split: ','
+  assign locale = request.locale.iso_code
+  assign locale_root = routes.root_url
+  if locale_root == '/'
+    assign locale_root = ''
+  endif
+-%}
+{{ 'melato-client-services-nav.css' | asset_url | stylesheet_tag }}
+<nav class="mc-services-nav" aria-labelledby="ClientServicesHeading-{{ section.id }}">
+  <p class="mc-services-nav__label" id="ClientServicesHeading-{{ section.id }}">{% if locale == 'fr' %}Service client{% elsif locale == 'ar' %}خدمة العملاء{% else %}Client services{% endif %}</p>
+  <ul>
+    {%- for service_handle in service_handles -%}
+      {%- assign service_page = pages[service_handle] -%}
+      {%- if service_page != blank -%}
+        <li>
+          <a href="{{ locale_root | escape }}/pages/{{ service_handle | escape }}{% if service_handle == 'contact' or service_handle == 'faq' %}?view=client-services{% endif %}"{% if page.handle == service_handle %} aria-current="page"{% endif %}>
+            {%- case service_handle -%}
+              {%- when 'contact' -%}{% if locale == 'fr' %}Nous contacter{% elsif locale == 'ar' %}اتصل بنا{% else %}Contact{% endif %}
+              {%- when 'faq' -%}{% if locale == 'fr' %}Questions fréquentes{% elsif locale == 'ar' %}الأسئلة الشائعة{% else %}FAQ{% endif %}
+              {%- when 'shipping-returns' -%}{% if locale == 'fr' %}Livraison et retours{% elsif locale == 'ar' %}الشحن والإرجاع{% else %}Shipping &amp; returns{% endif %}
+              {%- when 'size-guide' -%}{% if locale == 'fr' %}Guide des tailles{% elsif locale == 'ar' %}دليل المقاسات{% else %}Fit guide{% endif %}
+            {%- endcase -%}
+          </a>
+        </li>
+      {%- endif -%}
+    {%- endfor -%}
+    {%- if shop.customer_accounts_enabled -%}
+      <li>
+        <a href="{% if customer %}{{ routes.account_url | escape }}{% else %}{{ routes.account_login_url | escape }}{% endif %}">{% if locale == 'fr' %}Mon compte{% elsif locale == 'ar' %}حسابي{% else %}My account{% endif %}</a>
+      </li>
+    {%- endif -%}
+  </ul>
+</nav>
+{% schema %}
+{
+  "name": "Client services links",
+  "settings": [],
+  "enabled_on": { "templates": ["page"] },
+  "presets": [{ "name": "Client services links" }]
+}
+{% endschema %}

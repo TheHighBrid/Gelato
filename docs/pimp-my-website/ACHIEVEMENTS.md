@@ -85,3 +85,17 @@ GitHub Actions run [51451580571](https://github.com/TheHighBrid/Gelato/actions/r
 - GitHub Actions [51464870829](https://github.com/TheHighBrid/Gelato/actions/runs/51464870829) passed for commit `29cd1aa5651ecab5e7ffc717dd37db2d1ba7a50a`.
 - Added preview-only navigation across campaign, collections, products, lookbook, rack and cart. Checkout and external links remain untouched.
 - Added automated tests for localized URLs, query parameters, dynamic links and excluded routes. The suite now passes 194 tests.
+
+## M8/M9 first pass — 2026-12-23
+
+- Recovered exact branch baseline and ran all 194 inherited tests and both mandatory guards.
+- Queried actual Shopify live theme identity, template inventory, page/product/collection/blog/article
+  assignments and published locales; found two missing assigned suffixes and five live template
+  divergences plus settings mismatch.
+- Added native compatibility aliases, an isolated journal template, and bilingual client-service
+  navigation (also Arabic for the published locale), with no product, policy, assignment or live changes.
+- Added recursive template/asset/assignment verification and regression tests; 200 tests pass.
+- Browser verified live EN FAQ accordion and observed untranslated FR FAQ body, unlocalized wishlist
+  destination and potential contrast issue. These findings remain open.
+- M9 evidence and rollback runbook recorded; no exact candidate frozen. Shopify duplicate request
+  returned no ID and no new theme appeared when checked; no changes staged or published.
