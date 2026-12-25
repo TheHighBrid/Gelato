@@ -14,7 +14,12 @@ test('campaign preview references valid section settings and keeps the default h
   const campaign = preview.sections.campaign;
   assert.equal(campaign.type, 'melato-campaign-entrance');
   assert.deepEqual(preview.order, ['campaign', 'selection']);
-  assert.equal(preview.sections.selection.type, 'melato-campaign-selection');
+  assert.equal(preview.sections.selection.type, 'melato-campaign-editorial-feed');
+  assert.ok(preview.sections.selection.block_order.length > 0);
+  for (const block of Object.values(preview.sections.selection.blocks)) {
+    assert.ok(block.settings.image);
+    assert.ok(block.settings.product_1);
+  }
   assert.equal(preview.sections.selection.settings.collection, 'new-arrivals');
   const ids = new Set(schema.settings.map(setting => setting.id));
   for (const key of Object.keys(campaign.settings)) assert.ok(ids.has(key), key);

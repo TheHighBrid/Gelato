@@ -15,9 +15,183 @@
       }
     },
     "selection": {
-      "type": "melato-campaign-selection",
+      "type": "melato-campaign-editorial-feed",
+      "blocks": {
+        "frame_01": {
+          "type": "look",
+          "settings": {
+            "image": "shopify://shop_images/MELATO_TAWAKAL26_TLB_OTTAWA_001.jpg",
+            "product_1": "reliance-bamboo-track-jacket",
+            "product_2": "reliance-bamboo-track-pant"
+          }
+        },
+        "frame_02": {
+          "type": "look",
+          "settings": {
+            "image": "shopify://shop_images/Melato.ca__EL_TLL_FRAME_50.jpg",
+            "product_1": "black-cherry-velour-track-jacket",
+            "product_2": "black-cherry-track-pant"
+          }
+        },
+        "frame_04": {
+          "type": "look",
+          "settings": {
+            "image": "shopify://shop_images/MELATO_TAWAKAL26_TLB_OTTAWA_003.png",
+            "product_1": "reliance-bamboo-track-jacket",
+            "product_2": "reliance-bamboo-track-pant"
+          }
+        },
+        "frame_07": {
+          "type": "look",
+          "settings": {
+            "image": "shopify://shop_images/The_Living_Lookbook_Editorial_Shots_Vol2_20.jpg",
+            "product_1": "rex-x-fur-jacket-1",
+            "product_2": "sunset-deposition-corset-dress"
+          }
+        },
+        "frame_08": {
+          "type": "look",
+          "settings": {
+            "image": "shopify://shop_images/MELATO_ORIGINS26__TLB_CASABLANCA_ROOFTOP_001.jpg",
+            "product_1": "black-cherry-velour-track-jacket",
+            "product_2": "black-cherry-track-pant"
+          }
+        },
+        "frame_09": {
+          "type": "look",
+          "settings": {
+            "image": "shopify://shop_images/MELATO_ORIGINS26_DRESS_CODE_VIOLATION_RIB_KNIT_POLO_MINI_DRESS_TLB_MEKNES_SALON_001.jpg",
+            "product_1": "dress-code-rib-knit-zip-mini-dress"
+          }
+        },
+        "frame_10": {
+          "type": "look",
+          "settings": {
+            "image": "shopify://shop_images/MELATO_ORIGINS26_TLB_RABAT_001.jpg",
+            "product_1": "black-cherry-velour-track-jacket",
+            "product_2": "black-cherry-track-pant"
+          }
+        },
+        "frame_11": {
+          "type": "look",
+          "settings": {
+            "image": "shopify://shop_images/MELATO_ORIGINS26_DETOUR-TEE_TLB_FOUR-SEASONS_001.jpg",
+            "product_1": "detour-tee"
+          }
+        },
+        "frame_12": {
+          "type": "look",
+          "settings": {
+            "image": "shopify://shop_images/MELATO_ORIGINS26_TLB_MEKNES_003.jpg",
+            "product_1": "dress-code-rib-knit-zip-mini-dress"
+          }
+        },
+        "frame_13": {
+          "type": "look",
+          "settings": {
+            "image": "shopify://shop_images/MELATO_ORIGINS26_TLB_MEKNES_006.jpg",
+            "product_1": "dress-code-rib-knit-zip-mini-dress"
+          }
+        },
+        "frame_14": {
+          "type": "look",
+          "settings": {
+            "image": "shopify://shop_images/The_Living_Lookbook_Editorial_Shots_Vol2_5.jpg",
+            "product_1": "red-handed-top-handle-bag"
+          }
+        },
+        "frame_15": {
+          "type": "look",
+          "settings": {
+            "image": "shopify://shop_images/The_Living_Lookbook_Editorial_Shots_Vol2_26.jpg",
+            "product_1": "emerald-solstice-tile-geometric-tie"
+          }
+        },
+        "frame_16": {
+          "type": "look",
+          "settings": {
+            "image": "shopify://shop_images/The_Living_Lookbook_Melato_Editorial_Lookbook_ACT_3_SHOT_1_www.melato.ca.jpg",
+            "product_1": "blush-ledger-satin-shirt"
+          }
+        },
+        "frame_19": {
+          "type": "look",
+          "settings": {
+            "image": "shopify://shop_images/Melato.ca_EL_TLL_FRAME_105.jpg",
+            "product_1": "dawn-to-dusk-three-piece-undergarment-set"
+          }
+        },
+        "frame_20": {
+          "type": "look",
+          "settings": {
+            "image": "shopify://shop_images/MELATO.CA_OBSIDIAN26_TLL_OTTAWA_001.png",
+            "product_1": "obsidian-coast-eau-de-parfum"
+          }
+        },
+        "frame_21": {
+          "type": "look",
+          "settings": {
+            "image": "shopify://shop_images/Melato.ca_EL_TLL_FRAME_106.png",
+            "product_1": "ivy-trellis-harness-suspenders"
+          }
+        },
+        "frame_24": {
+          "type": "look",
+          "settings": {
+            "image": "shopify://shop_images/The_Living_Lookbook-Frame-0_1.jpg",
+            "product_1": "taqburni-velour-polo-shirt"
+          }
+        },
+        "frame_25": {
+          "type": "look",
+          "settings": {
+            "image": "shopify://shop_images/The_Living_Lookbook-Frame-0_8.jpg",
+            "product_1": "barolo-tweed-zip-overshirt",
+            "product_2": "red-handed-top-handle-bag"
+          }
+        },
+        "frame_26": {
+          "type": "look",
+          "settings": {
+            "image": "shopify://shop_images/Melato.ca__EL_TLL_FRAME_84.jpg",
+            "product_1": "silk-bloom-eau-de-parfum"
+          }
+        },
+        "frame_27": {
+          "type": "look",
+          "settings": {
+            "image": "shopify://shop_images/Melato.ca__EL_TLL_FRAME_34.jpg",
+            "product_1": "bordeaux-line-knit-polo",
+            "product_2": "bordeaux-line-pleated-mini-skirt"
+          }
+        }
+      },
+      "block_order": [
+        "frame_01",
+        "frame_02",
+        "frame_04",
+        "frame_07",
+        "frame_08",
+        "frame_09",
+        "frame_10",
+        "frame_11",
+        "frame_12",
+        "frame_13",
+        "frame_14",
+        "frame_15",
+        "frame_16",
+        "frame_19",
+        "frame_20",
+        "frame_21",
+        "frame_24",
+        "frame_25",
+        "frame_26",
+        "frame_27"
+      ],
       "settings": {
-        "collection": "new-arrivals"
+        "collection": "new-arrivals",
+        "lookbook_url": "/pages/living-lookbook",
+        "editorial_url": "/pages/editorial"
       }
     }
   },

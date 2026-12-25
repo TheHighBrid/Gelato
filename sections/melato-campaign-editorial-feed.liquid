@@ -1,0 +1,38 @@
+{{ 'melato-campaign-editorial-feed.css' | asset_url | stylesheet_tag }}
+{%- assign is_fr = false -%}{%- if request.locale.iso_code == 'fr' -%}{%- assign is_fr = true -%}{%- endif -%}
+<section class="mc-film" id="melato-campaign-selection" aria-labelledby="mc-film-title-{{ section.id }}">
+  <header class="mc-film__intro">
+    <p>OVUM / CHAPTER I</p>
+    <h2 id="mc-film-title-{{ section.id }}">{% if is_fr %}LA CULTURE NOUS HABILLE{% else %}THE CULTURE WEARS US{% endif %}</h2>
+    <nav aria-label="{% if is_fr %}Explorer la collection{% else %}Explore the collection{% endif %}">
+      <a href="#mc-film-looks-{{ section.id }}">{% if is_fr %}BOUTIQUE{% else %}SHOP{% endif %}</a>
+      <a href="{{ section.settings.lookbook_url | escape }}">LOOKBOOK</a>
+      <a href="{{ section.settings.editorial_url | escape }}">{% if is_fr %}CAMPAGNE{% else %}CAMPAIGN{% endif %}</a>
+    </nav>
+  </header>
+  <div id="mc-film-looks-{{ section.id }}" class="mc-film__looks">
+    {%- for block in section.blocks -%}
+      {%- assign photo = block.settings.image -%}
+      {%- if photo != blank -%}
+        <article class="mc-film__look" {{ block.shopify_attributes }}>
+          <div class="mc-film__photo">{{ photo | image_url: width: 2000 | image_tag: widths: '480, 750, 1100, 1500, 2000', sizes: '(min-width: 900px) 72vw, 100vw', loading: 'lazy', alt: photo.alt }}</div>
+          <div class="mc-film__products">
+            {%- for slot in (1..3) -%}
+              {%- assign key = 'product_' | append: slot -%}{%- assign item = block.settings[key] -%}
+              {%- if item != blank -%}
+                <a class="mc-film__product" href="{{ item.url }}" aria-label="{{ item.title | escape }}">
+                  {%- if item.featured_image != blank -%}{{ item.featured_image | image_url: width: 800 | image_tag: widths: '240, 400, 600, 800', sizes: '(min-width: 900px) 20vw, 33vw', loading: 'lazy', alt: '' }}{%- endif -%}
+                  <span>{{ item.title | escape }}</span>
+                </a>
+              {%- endif -%}
+            {%- endfor -%}
+          </div>
+        </article>
+      {%- endif -%}
+    {%- endfor -%}
+  </div>
+  <div class="mc-film__credits"><p>MELATO</p><p>OVUM / CHAPTER I</p><a href="{{ section.settings.collection.url | default: routes.all_products_collection_url }}">{% if is_fr %}DÉCOUVRIR LA COLLECTION{% else %}SHOP THE COLLECTION{% endif %}</a><a href="{{ section.settings.lookbook_url | escape }}">THE LIVING LOOKBOOK</a></div>
+</section>
+{% schema %}
+{"name":"Melato campaign editorial","settings":[{"type":"collection","id":"collection","label":"Collection"},{"type":"url","id":"lookbook_url","label":"Lookbook link"},{"type":"url","id":"editorial_url","label":"Campaign link"}],"blocks":[{"type":"look","name":"Editorial look","settings":[{"type":"image_picker","id":"image","label":"Editorial image"},{"type":"product","id":"product_1","label":"Product 1"},{"type":"product","id":"product_2","label":"Product 2"},{"type":"product","id":"product_3","label":"Product 3"}]}],"presets":[{"name":"Melato campaign editorial"}]}
+{% endschema %}

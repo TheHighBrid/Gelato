@@ -38,6 +38,7 @@
       {%- if caption != blank -%}<p class="mc-entrance__caption">{{ caption | escape }}</p>{%- endif -%}
       <h1 id="McTitle-{{ section.id }}">{{ title | escape }}</h1>
       <div class="mc-entrance__links">
+        <a href="#melato-campaign-selection">{% if is_french %}Découvrir{% else %}Discover{% endif %} <span aria-hidden="true">↓</span></a>
         <a href="{{ campaign_url | escape }}">{% if is_french %}Découvrir la collection{% else %}Shop the collection{% endif %}<span aria-hidden="true"> ↗</span></a>
         {%- if section.settings.lookbook_url != blank -%}
           <a href="{{ section.settings.lookbook_url | escape }}">{% if is_french %}Voir le lookbook{% else %}View the lookbook{% endif %}<span aria-hidden="true"> ↗</span></a>
