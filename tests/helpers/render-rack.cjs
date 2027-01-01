@@ -8,6 +8,7 @@ const engine = new Liquid({root,extname:'.liquid'});
 const locale=JSON.parse(fs.readFileSync(repo+'/locales/en.default.json','utf8').replace(/\/\*[\s\S]*?\*\//g,''));
 engine.registerFilter('t', key => key.split('.').reduce((o,k)=>o?.[k],locale)||key);
 engine.registerFilter('asset_url', key => '/assets/'+key);
+engine.registerFilter('file_url', key => '/files/'+key);
 engine.registerFilter('stylesheet_tag',url=>`<link rel="stylesheet" href="${url}">`);
 engine.registerFilter('money_with_currency', value=>'$'+(value/100).toFixed(2)+' CAD');
 engine.registerFilter('json', value=>JSON.stringify(value));

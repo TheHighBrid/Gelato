@@ -55,12 +55,12 @@ test('Rack renders every prepared jacket, including later collection products, o
   assert.deepEqual(items.map(el=>Number(el.dataset.index)),Array.from({length:30},(_,i)=>i));
   for (const item of items.filter(el=>supplied.includes(el.dataset.handle))) {
     const data=JSON.parse(item.querySelector('[data-rack-data]').textContent);
-    assert.equal(data.front, '/assets/rack-'+data.handle+'-front.webp');
-    assert.equal(data.back, data.handle==='nwar-velour-track-jacket'?null:'/assets/rack-'+data.handle+'-back.webp');
+    assert.equal(data.front, '/files/rack-'+data.handle+'-front.webp');
+    assert.equal(data.back, data.handle==='nwar-velour-track-jacket'?null:'/files/rack-'+data.handle+'-back.webp');
     assert.equal(data.bakedHanger,false);
     assert.deepEqual(data.angles,[]);
     for (const url of [data.front,data.back].filter(Boolean)) {
-      const file=require('node:fs').readFileSync(require('node:path').join(__dirname,'..',url));
+      const file=require('node:fs').readFileSync(require('node:path').join(__dirname,'..',url.replace('/files/','/assets/')));
       assert.equal(file.toString('ascii',0,4),'RIFF');
       assert.equal(file.toString('ascii',8,12),'WEBP');
       assert.equal(file.toString('ascii',12,16),'VP8X');

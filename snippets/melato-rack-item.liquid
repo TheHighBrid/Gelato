@@ -13,6 +13,7 @@
   assign back_asset = media_parts[1]
   assign angle_spec = media_parts[2]
   assign open_spec = media_parts[3]
+  assign media_storage = media_parts[4]
   assign baked_hanger = false
   assign angle_block = nil
   assign front_image = nil
@@ -31,12 +32,20 @@
   if front_image
     assign front_url = front_image | image_url: width: 1200
   elsif front_asset and front_asset != empty
-    assign front_url = front_asset | asset_url
+    if media_storage == 'files'
+      assign front_url = front_asset | file_url
+    else
+      assign front_url = front_asset | asset_url
+    endif
   endif
   if back_image
     assign back_url = back_image | image_url: width: 1200
   elsif back_asset and back_asset != empty
-    assign back_url = back_asset | asset_url
+    if media_storage == 'files'
+      assign back_url = back_asset | file_url
+    else
+      assign back_url = back_asset | asset_url
+    endif
   endif
   if angle_spec and angle_spec != empty and front_image == nil
     assign baked_hanger = true
