@@ -199,7 +199,7 @@ class Studio{
 }
 function create(root,fallback,canvas,gl){
  const studio=new Studio(canvas,gl),U=studio.U,g=gl;
- const $=s=>root.querySelector('[data-rack-'+s+']'),vp=$('viewport'),stage=$('stage'),art=$('art'),turn=$('turn');
+ const nodes=new Map(),$=s=>{if(!nodes.has(s))nodes.set(s,root.querySelector('[data-rack-'+s+']'));return nodes.get(s)},vp=$('viewport'),stage=$('stage'),art=$('art'),turn=$('turn');
  const items=[...root.querySelectorAll('[data-rack-item]')],abort=new AbortController(),signal=abort.signal;
  const motion=matchMedia('(prefers-reduced-motion: reduce)'),fr=document.documentElement.lang.startsWith('fr');
  const on=(el,event,fn,options={})=>el.addEventListener(event,fn,{signal,...options});
@@ -236,7 +236,7 @@ function create(root,fallback,canvas,gl){
  }
  function wake(){
   still=0;
-  if(!raf&&visible&&!document.hidden&&!signal.aborted)raf=requestAnimationFrame(tick)
+  if(!raf&&(visible||held)&&!document.hidden&&!signal.aborted)raf=requestAnimationFrame(tick)
  }
  function size(){
   rect=vp.getBoundingClientRect();frame=held?stage.getBoundingClientRect():rect;
@@ -290,9 +290,16 @@ function create(root,fallback,canvas,gl){
   $('prev').disabled=i===0;$('next').disabled=i===lastIndex;
   $('live').textContent=d.title+', '+(i+1)+' / '+rack.length;
  }
- function select(i){
+ function resetRail(){
+  pos=target;speed=0;
+  for(const a of rack){
+   a.x=a.i;a.mid=a.i-pos;
+   a.v=a.s=a.sv=a.hem=a.hv=a.l=a.lv=a.r=a.rv=a.tw=a.tv=a.oldV=0
+  }
+ }
+ function select(i,immediate=false){
   focus=clamp(i,0,lastIndex);target=focus;
-  if(motion.matches){pos=focus;speed=0}
+  if(immediate||motion.matches)resetRail();
   wake()
  }
  function setZoom(v){
@@ -341,29 +348,34 @@ function create(root,fallback,canvas,gl){
   if(motion.matches){angle=goal;omega=0}
   wake()
  }
- const h=1/120;
+ // Fixed-step semi-implicit springs stay consistent on 60/120 Hz displays.
+ const h=1/120,transferIn=.44,transferOut=.38;
  function spring(a,p,v,to,f,d){
   a[v]+=((to-a[p])*f*f-2*d*f*a[v])*h;a[p]+=a[v]*h
  }
  function step(){
   const reduced=motion.matches;
   if(held){
-   phase=clamp(phase+h*dir/(dir>0?.78:.68));
+   phase=clamp(phase+h*dir/(dir>0?transferIn:transferOut));
    if(reduced)phase=dir<0?0:1;
    if(phase===0&&dir<0){seat();return}
-   if(!drag||drag.kind!=='spin'){
+   if(reduced){angle=goal;omega=0;coast=false;gripX=gripY=0}
+   else if(!drag||drag.kind!=='spin'){
     if(coast){
      omega*=Math.exp(-4.9*h);angle+=omega*h;
      if(Math.abs(omega)<.26){coast=false;let face=Math.round(angle/PI)*PI;goal=Math.abs(face-angle)<.23?face:angle}
     }else{omega+=((goal-angle)*169-22*omega)*h;angle+=omega*h}
     if(!held.data.back){angle=clamp(angle,-.63,.63);goal=clamp(goal,-.63,.63)}
    }
-   if(!drag){gripX*=.93;gripY*=.93}
+   if(!drag&&!reduced){gripX*=.93;gripY*=.93}
    zoom=mix(zoom,zoomGoal,reduced?1:.13)
   }
   if(reduced){pos=target;speed=0}
   else if(drag?.kind==='sift'){pos=target;speed=0}
-  else {speed+=((target-pos)*200-speed*24)*h;pos+=speed*h}
+  else {
+   speed+=((target-pos)*256-speed*29)*h;pos+=speed*h;
+   if(pos<0||pos>lastIndex){pos=clamp(pos,0,lastIndex);speed=0}
+  }
   if(Math.abs(pos-target)<.0001&&Math.abs(speed)<.003){pos=target;speed=0}
   const spread=smooth(0,.36,phase),finger=drag?.kind==='sift'?drag:null;
   for(let a of rack){
@@ -375,7 +387,7 @@ function create(root,fallback,canvas,gl){
    spring(a,'x','v',aim,23,.84);
   }
   // Ordered unilateral constraints. Neighbours are displaced only once a gap closes.
-  for(let pass=0;pass<3;pass++)for(let i=1;i<rack.length;i++){
+  for(let pass=0;!reduced&&pass<3;pass++)for(let i=1;i<rack.length;i++){
    let a=rack[i-1],b=rack[i],compression=.76-(b.x-a.x);
    if(compression>0){
     const share=finger?.i===i-1?.08:finger?.i===i?.92:.5;
@@ -390,12 +402,13 @@ function create(root,fallback,canvas,gl){
    if(reduced){a.s=a.hem=a.l=a.r=a.tw=a.sv=a.hv=a.lv=a.rv=a.tv=0;continue}
    const weight=a.heavy?.82:a.light?1.27:1;
    const spin=a===held?clamp(omega,-10,10):0,draw=a===held?Math.sin(phase*PI):0;
-   a.sv+=kick*.082;a.hv-=kick*.034;
-   spring(a,'s','sv',a===held?-gripX*.0007:0,9.7*weight,.43);
-   spring(a,'hem','hv',a.s*.39-.016*draw,12*weight,.47);
-   spring(a,'l','lv',a.hem*.52-.021*draw-.005*spin,10.6*weight,.49);
-   spring(a,'r','rv',a.hem*.43+.022*draw-.004*spin,11.5*weight,.46);
-   spring(a,'tw','tv',clamp(-spin*.034-vel*.012,-.32,.32),13*weight,.55);
+   a.sv+=kick*.058;a.hv-=kick*.025;
+   // A weighted hanger settles before the hem and sleeves; no perpetual rubbery wobble.
+   spring(a,'s','sv',a===held?-gripX*.0007:0,9.7*weight,.68);
+   spring(a,'hem','hv',a.s*.39-.016*draw,12*weight,.62);
+   spring(a,'l','lv',a.hem*.52-.021*draw-.005*spin,10.6*weight,.61);
+   spring(a,'r','rv',a.hem*.43+.022*draw-.004*spin,11.5*weight,.62);
+   spring(a,'tw','tv',clamp(-spin*.034-vel*.012,-.32,.32),13*weight,.75);
    a.s=clamp(a.s,-.19,.19);a.hem=clamp(a.hem,-.1,.1)
   }
  }
@@ -408,15 +421,20 @@ function create(root,fallback,canvas,gl){
    root.classList.add('ml-ready')
   }
   let w=frame.width,H=frame.height;
-  const fade=smooth(.24,.95,phase),travel=smooth(.19,.92,phase),lift=smooth(0,.22,phase)*(1-smooth(.45,.92,phase));
+  // Overlap clearing the rail, lifting the hanger and revealing the inspection surface.
+  const fade=smooth(.12,.94,phase),travel=smooth(.06,.96,phase),lift=smooth(0,.25,phase)*(1-smooth(.38,.92,phase));
   const ox=held?rect.left-frame.left:0,oy=held?rect.top-frame.top:0,bar=oy+anchor;
   studio.begin(w,H,Math.min(devicePixelRatio||1,held?2:1.8,Math.sqrt(3000000/(w*H))));
   if(held){
-   stage.style.setProperty('--ml-fade',fade.toFixed(3));
+   const opacity=fade.toFixed(3);
+   if(stage.style.getPropertyValue('--ml-fade')!==opacity)stage.style.setProperty('--ml-fade',opacity);
    let rotation=held.data.back?((angle%TAU)+TAU)%TAU:angle;
-   if(document.activeElement!==turn||!turn.matches(':active'))turn.value=Math.round(rotation*180/PI);
-   for(let b of buttons){let key=b.dataset.rackSide;
-    b.setAttribute('aria-pressed',String(photo?key==='open':key!=='open'&&Math.abs(wrap(rotation-(key==='angle'?.56:key==='back'?PI:0)))<.14))}
+   const value=String(Math.round(rotation*180/PI));
+   if((document.activeElement!==turn||!turn.matches(':active'))&&turn.value!==value)turn.value=value;
+   for(let b of buttons){
+    let key=b.dataset.rackSide,pressed=String(photo?key==='open':key!=='open'&&Math.abs(wrap(rotation-(key==='angle'?.56:key==='back'?PI:0)))<.14);
+    if(b.getAttribute('aria-pressed')!==pressed)b.setAttribute('aria-pressed',pressed)
+   }
   }
   let visiblePieces=[];
   for(let a of rack){
@@ -456,7 +474,7 @@ function create(root,fallback,canvas,gl){
   }
  }
  function tick(now){
-  raf=0;if(signal.aborted||!visible||document.hidden)return;
+  raf=0;if(signal.aborted||(!visible&&!held)||document.hidden){stamp=acc=0;return}
   acc+=stamp?Math.min(.066,(now-stamp)/1000):h;stamp=now;
   while(acc>=h){step();acc-=h}
   render();
@@ -472,26 +490,29 @@ function create(root,fallback,canvas,gl){
  }
  function down(e){
   if(!e.isPrimary||e.button!==0||drag)return;
-  const a=held||hit(e),node=e.currentTarget;
+  const a=held||hit(e),node=e.currentTarget,canPull=!held&&e.clientY-rect.top<rect.height*.21;
   let kind='sift';
   if(held){
    if(dir<0)angle=departure;dir=1;next=null;coast=false;goal=angle;omega=0;
    kind=zoomGoal?'pan':e.clientY-slot.top<slot.height*.18?'grip':'spin';
   }
-  drag={kind,i:a?.i,id:e.pointerId,x:e.clientX,y:e.clientY,dx:0,dy:0,last:e.timeStamp,v:0,base:pos,ang:angle,gx:gripX,gy:gripY,px:panX,py:panY,node};
+  drag={kind,canPull,i:a?.i,id:e.pointerId,x:e.clientX,y:e.clientY,dx:0,dy:0,last:e.timeStamp,v:0,base:pos,ang:angle,gx:gripX,gy:gripY,px:panX,py:panY,node};
   if(!held){target=pos;speed=0}
-  node.setPointerCapture(e.pointerId);wake()
+  if(held||canPull)node.setPointerCapture(e.pointerId);wake()
  }
  function move(e){
   if(!drag||drag.id!==e.pointerId)return;
   let d=drag,dx=e.clientX-d.x,dy=e.clientY-d.y;
   if(!d.moved&&Math.hypot(dx,dy)<5)return;
-  if(!d.moved&&d.kind==='sift'&&d.i!=null&&Math.abs(dy)>Math.abs(dx)*1.25&&!motion.matches){
+  if(!d.moved&&d.kind==='sift'&&Math.abs(dy)>Math.abs(dx)*1.25){
+   if(!d.canPull||d.i==null||motion.matches){drag=null;wake();return}
    d.kind='pull';start(d.i);dir=0
   }
+  if(!d.moved&&!d.node.hasPointerCapture(d.id))d.node.setPointerCapture(d.id);
+
   if(!d.moved&&d.kind==='spin'&&Math.abs(dy)>Math.abs(dx)*1.35)d.kind='grip';
   d.moved=true;
-  if(e.timeStamp>d.last)d.v=mix(d.v,(dx-d.dx)*1000/(e.timeStamp-d.last),.56);
+  if(e.timeStamp>d.last)d.v=mix(d.v,clamp((dx-d.dx)*1000/(e.timeStamp-d.last),-2400,2400),.42);
   d.dx=dx;d.dy=dy;d.last=e.timeStamp;
   if(d.kind==='sift'){
    target=clamp(d.base-dx/pitch,0,lastIndex);
@@ -529,9 +550,11 @@ function create(root,fallback,canvas,gl){
   wake()
  }
  let wheelTimer;
+ on(vp,'pointerleave',()=>{if(drag?.kind==='sift'&&!drag.moved&&!drag.node.hasPointerCapture(drag.id)){drag=null;wake()}});
  for(let el of [vp,art]){
   on(el,'pointerdown',down);on(el,'pointermove',move);
-  for(let type of ['pointerup','pointercancel','lostpointercapture'])on(el,type,end);
+  for(let type of ['pointerup','pointercancel'])on(el,type,end);
+  on(el,'lostpointercapture',e=>{if(e.target===el&&!el.hasPointerCapture(e.pointerId))end(e)});
  }
  on(vp,'wheel',e=>{
   if(Math.abs(e.deltaX)<=Math.abs(e.deltaY))return;
@@ -540,7 +563,7 @@ function create(root,fallback,canvas,gl){
  },{passive:false});
  on(vp,'keydown',e=>{
   if(['Enter',' '].includes(e.key)){e.preventDefault();start(active)}
-  if(['ArrowRight','ArrowLeft','Home','End'].includes(e.key)){e.preventDefault();select(e.key==='Home'?0:e.key==='End'?lastIndex:focus+(e.key==='ArrowRight'?1:-1))}
+  if(['ArrowRight','ArrowLeft','Home','End'].includes(e.key)){e.preventDefault();select(e.key==='Home'?0:e.key==='End'?lastIndex:focus+(e.key==='ArrowRight'?1:-1),true)}
  });
  for(let direction of [-1,1]){
   let key=direction===1?'next':'prev';
@@ -560,9 +583,17 @@ function create(root,fallback,canvas,gl){
  on($('avail'),'click',()=>controller.openDrawer());on($('drawer-close'),'click',()=>controller.closeDrawer());on($('add'),'click',()=>controller.addToCart());
  on(inside,'error',()=>{hideInside();wake()});
  on(canvas,'webglcontextlost',revert);
- on(stage,'scroll',size,{passive:true});on(window,'resize',size,{passive:true});on(motion,'change',wake);
- on(document,'visibilitychange',()=>{stamp=0;wake()});
- const resize=new ResizeObserver(size),observer=new IntersectionObserver(([entry])=>{visible=entry.isIntersecting||!!held;stamp=0;wake()},{rootMargin:'240px'});
+ on(stage,'scroll',size,{passive:true});on(window,'resize',size,{passive:true});
+ on(motion,'change',()=>{
+  if(motion.matches){resetRail();coast=false;omega=0;gripX=gripY=0;angle=goal;drag=null;if(held&&dir===0)dir=1}
+  wake()
+ });
+ on(document,'visibilitychange',()=>{
+  acc=stamp=0;
+  if(document.hidden){cancelAnimationFrame(raf);raf=0;coast=false;omega=0;goal=angle}
+  else wake()
+ });
+ const resize=new ResizeObserver(size),observer=new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;acc=stamp=0;wake()},{rootMargin:'240px'});
  root.classList.add('mrack--js','ml-on');
  canvas.className='ml-canvas';canvas.setAttribute('aria-hidden','true');vp.append(canvas);
  for(let a of rack){a.el.inert=true;a.mid=a.i-pos}
@@ -591,8 +622,7 @@ function photoRack(root,Fallback){
   const result=turnViews.call(this,views,yaw);
   if(result){
    // Dampen the residual tilt near the primary-photo switch.
-   result.residual*=1-smooth(.19,.52,result.blend);
-   result.blend*=.5/.52;
+   result.residual*=1-smooth(.19,.5,result.blend);
   }
   return result
  };

@@ -4,6 +4,15 @@
   assign rack_collection = section.settings.collection | default: collection
   assign max_items = section.settings.max_items
   assign ticker_items = section.settings.ticker_text | split: '|'
+  assign uniform_collection = collections['tracksuits']
+  assign is_full_rack = false
+  if rack_collection.handle == 'rack'
+    assign is_full_rack = true
+  endif
+  assign extra_360_handles = 'conquista-velour-track-jacket,ojos-velour-track-jacket,crush-theory-velour-track-jacket,chu-velour-track-jacket,divididos-velour-track-jacket,shell-company-technical-track-jacket' | split: ','
+  assign uniform_overflow_handles = 'grand-prixve-track-jacket-1,midknight-blue-velour-track-jacket' | split: ','
+  assign rendered_handles = '|'
+  assign rendered_index = 0
 -%}
 <section class="mrack" data-melato-rack data-version="atelier-2" data-section-id="{{ section.id }}" style="--mrack-bg:{{ section.settings.bg_color }};--mrack-ink:{{ section.settings.ink_color }};--mrack-accent:{{ section.settings.accent_color }};--mrack-pad-top:{{ section.settings.padding_top }}px;--mrack-pad-bottom:{{ section.settings.padding_bottom }}px;--mrack-ticker-speed:{{ section.settings.ticker_speed }}s;">
   <p class="mrack__eyebrow">{{ 'melato_rack.eyebrow' | t }}</p>
@@ -19,19 +28,49 @@
     <div class="mrack__viewport" data-rack-viewport tabindex="0" role="group" aria-roledescription="carousel" aria-label="{{ rack_collection.title | escape }}">
       <div class="mrack__rail" aria-hidden="true"></div>
       <ul class="mrack__track" data-rack-track>
-        {%- for product in rack_collection.products limit: max_items -%}
-          {%- render 'melato-rack-item', product: product, index: forloop.index0, view_blocks: section.blocks -%}
+        {%- for product in rack_collection.products -%}
+          {%- if forloop.index > max_items -%}
+            {%- unless is_full_rack and product.type contains 'Track Jacket' -%}{%- continue -%}{%- endunless -%}
+          {%- endif -%}
+          {%- capture rack_item -%}{%- render 'melato-rack-item', product: product, index: rendered_index, view_blocks: section.blocks -%}{%- endcapture -%}
+          {%- if rack_item != blank -%}
+            {{- rack_item -}}
+            {%- assign rendered_index = rendered_index | plus: 1 -%}
+            {%- assign rendered_handles = rendered_handles | append: product.handle | append: '|' -%}
+          {%- endif -%}
         {%- endfor -%}
-        {%- assign rack_handles = rack_collection.products | map: 'handle' -%}
-        {%- assign extra_360_handles = 'conquista-velour-track-jacket,ojos-velour-track-jacket,crush-theory-velour-track-jacket,chu-velour-track-jacket,divididos-velour-track-jacket,shell-company-technical-track-jacket' | split: ',' -%}
-        {%- assign extra_offset = 0 -%}
-        {%- for extra_handle in extra_360_handles -%}
-          {%- unless rack_handles contains extra_handle -%}
+        {%- for extra_product in uniform_collection.products -%}
+          {%- if is_full_rack -%}
+            {%- unless extra_product.type contains 'Track Jacket' -%}{%- continue -%}{%- endunless -%}
+          {%- else -%}
+            {%- unless extra_360_handles contains extra_product.handle -%}{%- continue -%}{%- endunless -%}
+          {%- endif -%}
+          {%- assign handle_token = extra_product.handle | prepend: '|' | append: '|' -%}
+          {%- unless rendered_handles contains handle_token -%}
+            {%- capture rack_item -%}{%- render 'melato-rack-item', product: extra_product, index: rendered_index, view_blocks: section.blocks -%}{%- endcapture -%}
+            {%- if rack_item != blank -%}
+              {{- rack_item -}}
+              {%- assign rendered_index = rendered_index | plus: 1 -%}
+              {%- assign rendered_handles = rendered_handles | append: extra_product.handle | append: '|' -%}
+            {%- endif -%}
+          {%- endunless -%}
+        {%- endfor -%}
+        {%- if is_full_rack -%}
+          {%- assign additional_handles = uniform_overflow_handles -%}
+        {%- else -%}
+          {%- assign additional_handles = extra_360_handles -%}
+        {%- endif -%}
+        {%- for extra_handle in additional_handles -%}
+          {%- assign handle_token = extra_handle | prepend: '|' | append: '|' -%}
+          {%- unless rendered_handles contains handle_token -%}
             {%- assign extra_product = all_products[extra_handle] -%}
             {%- if extra_product != blank -%}
-              {%- assign extra_index = max_items | plus: extra_offset -%}
-              {%- render 'melato-rack-item', product: extra_product, index: extra_index, view_blocks: section.blocks -%}
-              {%- assign extra_offset = extra_offset | plus: 1 -%}
+              {%- capture rack_item -%}{%- render 'melato-rack-item', product: extra_product, index: rendered_index, view_blocks: section.blocks -%}{%- endcapture -%}
+              {%- if rack_item != blank -%}
+                {{- rack_item -}}
+                {%- assign rendered_index = rendered_index | plus: 1 -%}
+                {%- assign rendered_handles = rendered_handles | append: extra_product.handle | append: '|' -%}
+              {%- endif -%}
             {%- endif -%}
           {%- endunless -%}
         {%- endfor -%}
@@ -114,7 +153,7 @@
       "max": 24,
       "step": 1,
       "default": 14,
-      "label": "Maximum pieces on the rack"
+      "label": "Initial collection pieces"
     },
     {
       "type": "text",

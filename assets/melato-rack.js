@@ -16,6 +16,11 @@
     this.data = this.items.map((item) => {
       try { return JSON.parse(item.querySelector('[data-rack-data]').textContent); } catch (_) { return null; }
     });
+    this.itemNodes = this.items.map((item) => ({
+      garment: item.querySelector('[data-rack-garment]'),
+      canvas: item.querySelector('[data-rack-canvas]'),
+      image: item.querySelector('[data-rack-link] img')
+    }));
     this.abort = new AbortController();
     this.pos = 0; this.target = 0; this.active = -1; this.selected = null;
     this.raf = 0; this.stageRaf = 0; this.turntableRaf = 0;
@@ -140,8 +145,7 @@
     var span = Math.max(1, upper.degrees - lower.degrees);
     var t = clamp((deg - lower.degrees) / span, 0, 1);
     var secondary = nearest.url === lower.url ? upper : lower;
-    var blendCurve = Math.sin(t * Math.PI);
-    var blend = nearest.url === secondary.url ? 0 : clamp(blendCurve * 0.52, 0, 0.52);
+    var blend = nearest.url === secondary.url ? 0 : hermite(Math.min(t, 1 - t) * 2) * 0.5;
     return {
       nearest: nearest,
       secondary: secondary,
@@ -157,8 +161,8 @@
     }
     var primaryImg = this.getImage(primaryUrl);
     if (!primaryImg || !primaryImg.complete || !primaryImg.naturalWidth) {
-      container.classList.remove('has-cloth-mesh');
-      return false;
+      // Preserve the last decoded angle while the next photograph loads.
+      return container.classList.contains('has-cloth-mesh');
     }
     var ctx;
     try { ctx = canvas.getContext('2d'); } catch (_) { ctx = null; }
@@ -169,13 +173,17 @@
     var secondaryImg = (secondaryUrl && blendAlpha > 0.02) ? this.getImage(secondaryUrl) : null;
     if (secondaryImg && (!secondaryImg.complete || !secondaryImg.naturalWidth)) secondaryImg = null;
 
+    var settled = !state || Math.abs(state.swing) + Math.abs(state.drape) + Math.abs(state.twist) + Math.abs(state.wave) + Math.abs(state.flare || 0) < 0.02;
+    var paintKey = settled ? [primaryUrl, secondaryImg ? secondaryUrl : '', blendAlpha.toFixed(3)].join('|') : '';
+    if (paintKey && canvas.__rackPaintKey === paintKey && container.classList.contains('has-cloth-mesh')) return true;
+    canvas.__rackPaintKey = paintKey;
     var cw = canvas.width || 560;
     var ch = canvas.height || 700;
     var sw = primaryImg.naturalWidth;
     var sh = primaryImg.naturalHeight;
     ctx.clearRect(0, 0, cw, ch);
 
-    var strips = 36;
+    var strips = 24;
     var swing = state ? state.swing : 0;
     var drape = state ? state.drape : 0;
     var twist = state ? state.twist : 0;
@@ -316,10 +324,12 @@
         self.render(); self.raf = 0; return;
       }
       if (self.edge) self.target = clamp(self.target + self.edge * 7.5 * dt, self.minPos, self.maxPos);
-      var velocity = (self.target - self.pos) * (1 - Math.pow(0.85, dt));
+      var chasing = self.drag && self.drag.moved;
+      var movement = (self.target - self.pos) * (chasing ? 1 : 1 - Math.pow(0.79, dt));
+      var velocity = movement / dt;
       var accel = velocity - self.lastVelocity;
       self.lastVelocity = velocity;
-      self.pos += velocity;
+      self.pos += movement;
 
       self.swingV += (-velocity * 0.042 - accel * 0.1 - self.swing * 0.076) * dt;
       self.swingV *= Math.pow(0.83, dt);
@@ -395,9 +405,9 @@
       var distance = Math.min(Math.abs(d), 1);
       var angle = motion.matches ? 0 : clamp(-d * 82 + st.twist * 0.45, -58, 58);
       var views = this.data[i]?.angles;
-      var garment = item.querySelector('[data-rack-garment]');
-      var canvas = item.querySelector('[data-rack-canvas]');
-      var image = item.querySelector('[data-rack-link] img');
+      var nodes = this.itemNodes[i], garment = nodes.garment, canvas = nodes.canvas, image = nodes.image;
+      var offscreen = Math.abs(d) > (this.vw / 2 + this.vw * 0.4) / Math.min(this.vw, 850);
+      if (offscreen) { if (garment) garment.classList.remove('has-cloth-mesh'); continue; }
 
       if (views && views.length) {
         var fullCircle = this.hasFullCircle(views);
@@ -429,8 +439,9 @@
       var liftY = motion.matches ? 0 : (-Math.min(5.5, Math.abs(sway) * 0.28 + Math.abs(st.drape) * 0.14) + (st.lift || 0));
       item.style.transform = 'perspective(1150px) translate3d(0,' + liftY.toFixed(2) + 'px,0) rotateY(' + angle.toFixed(2) + 'deg) rotateZ(' + sway.toFixed(2) + 'deg) scale(' + (1 - distance * 0.12).toFixed(3) + ')';
       item.style.zIndex = String(100 - Math.round(distance * 80));
-      item.style.setProperty('--mrack-depth', (1 - distance * 0.22).toFixed(3));
-      item.style.setProperty('--mrack-drop-x', clamp(6 - sway * 1.3, -10, 16).toFixed(1) + 'px');
+      // Quantized depth avoids repainting for every tiny sway on large racks.
+      var depth = (1 - Math.round(distance * 10) / 10 * 0.22).toFixed(3);
+      if (item.style.getPropertyValue('--mrack-depth') !== depth) item.style.setProperty('--mrack-depth', depth);
       item.style.setProperty('--mrack-shadow-x', clamp(-sway * 2.6 - st.drape * 1.2, -24, 24).toFixed(1) + 'px');
       item.style.setProperty('--mrack-shadow-scale', clamp(1 - Math.abs(angle) * 0.005 + Math.abs(st.drape) * 0.014, 0.72, 1.22).toFixed(3));
     }
@@ -457,7 +468,7 @@
       if (e.pointerType === 'mouse' && fine.matches && !motion.matches) self.hover = { x: e.clientX, pos: self.target };
     });
     this.on(vp, 'pointerdown', (e) => {
-      if (e.pointerType === 'mouse' && e.button !== 0) return;
+      if (self.drag || e.isPrimary === false || (e.pointerType === 'mouse' && e.button !== 0)) return;
       self.suppressClick = false; self.hover = null; self.edge = 0;
       self.drag = { id: e.pointerId, x: e.clientX, y: e.clientY, pos: self.pos, last: e.clientX, time: performance.now(), velocity: 0, moved: false };
     });
@@ -468,7 +479,7 @@
       if (Math.abs(dx) > 7) {
         if (!drag.moved) { drag.moved = true; vp.setPointerCapture(e.pointerId); vp.classList.add('is-dragging'); }
         var now = performance.now();
-        drag.velocity = (e.clientX - drag.last) / Math.max(1, now - drag.time);
+        drag.velocity = lerp(drag.velocity, clamp((e.clientX - drag.last) / Math.max(1, now - drag.time), -2.4, 2.4), 0.55);
         drag.last = e.clientX; drag.time = now;
         self.target = clamp(drag.pos + dx, self.minPos, self.maxPos); self.tick();
       }
@@ -478,7 +489,7 @@
       var drag = self.drag; self.drag = null;
       if (vp.hasPointerCapture(e.pointerId)) vp.releasePointerCapture(e.pointerId);
       vp.classList.remove('is-dragging'); self.suppressClick = drag.moved;
-      var v = performance.now() - drag.time < 120 ? drag.velocity : 0;
+      var v = e.type === 'pointerup' && !motion.matches && performance.now() - drag.time < 90 ? drag.velocity : 0;
       if (drag.moved) {
         self.snapTo(self.nearest(clamp(self.target + v * 165, self.minPos, self.maxPos)));
         if (!motion.matches && Math.abs(v) > 0.3) {
@@ -486,7 +497,7 @@
         }
       }
     }
-    this.on(window, 'pointerup', release); this.on(window, 'pointercancel', release);
+    this.on(window, 'pointerup', release); this.on(window, 'pointercancel', release); this.on(vp, 'lostpointercapture', (e) => { if (e.target === vp && !vp.hasPointerCapture(e.pointerId)) release(e); });
     this.on(vp, 'pointermove', (e) => {
       if (self.drag || !self.hover || e.pointerType !== 'mouse' || motion.matches || self.selected !== null) return;
       var bounds = vp.getBoundingClientRect(), x = (e.clientX - bounds.left) / bounds.width;
@@ -502,7 +513,7 @@
         if (self.suppressClick) { self.suppressClick = false; return; }
         self.open(index);
       });
-      self.on(item.querySelector('[data-rack-link]'), 'focus', () => { if (self.selected === null) self.snapTo(index); });
+      self.on(item.querySelector('[data-rack-link]'), 'focus', () => { if (self.selected === null) self.snapTo(index, true); });
     });
     this.on(vp, 'wheel', (e) => {
       if (Math.abs(e.deltaX) <= Math.abs(e.deltaY) || !e.deltaX) return;
@@ -517,15 +528,25 @@
       if (e.key === 'ArrowRight' || e.key === 'ArrowLeft' || e.key === 'Home' || e.key === 'End') {
         e.preventDefault(); self.hover = null; self.edge = 0;
         var index = e.key === 'Home' ? 0 : e.key === 'End' ? self.items.length - 1 : self.nearest(self.target) + (e.key === 'ArrowRight' ? 1 : -1);
-        self.snapTo(index);
+        self.snapTo(index, true);
         var activeLink = self.items[clamp(index, 0, self.items.length - 1)].querySelector('[data-rack-link]');
         if (activeLink && activeLink !== e.target) activeLink.focus({ preventScroll: true });
       } else if (e.key === 'Enter' && e.target === vp) { e.preventDefault(); self.open(self.active); }
     });
     this.on(this.prev, 'click', () => { self.snapTo(self.nearest(self.target) - 1); });
     this.on(this.next, 'click', () => { self.snapTo(self.nearest(self.target) + 1); });
-    this.on(document, 'visibilitychange', () => { if (document.hidden) self.stop(); else self.tick(); });
-    this.on(motion, 'change', () => { self.stop(); self.snapTo(self.active, true); });
+    this.on(document, 'visibilitychange', () => {
+      if (document.hidden) { self.stop(); self.stopTurntable(); cancelAnimationFrame(self.stageRaf); self.stageRaf = 0; if (self.art) self.art.classList.remove('is-kinetic'); }
+      else if (self.selected !== null) self.tickStageCloth(); else self.tick();
+    });
+    this.on(motion, 'change', () => {
+      self.stop(); self.stopTurntable(); cancelAnimationFrame(self.stageRaf); self.stageRaf = 0; if (self.art) self.art.classList.remove('is-kinetic');
+      if (motion.matches) {
+        if (self.animation) self.animation.cancel();
+        self.stageCloth.swing = self.stageCloth.swingV = self.stageCloth.drape = self.stageCloth.drapeV = self.stageCloth.twist = self.stageCloth.wave = 0;
+      }
+      self.snapTo(self.active, true); self.renderStageCloth();
+    });
   };
 
   Rack.prototype.bindStage = function () {
@@ -549,9 +570,10 @@
     this.on(s, 'cancel', (e) => { e.preventDefault(); self.close(); });
     this.on(s.querySelector('[data-rack-stage-prev]'), 'click', () => { self.change(-1); });
     this.on(s.querySelector('[data-rack-stage-next]'), 'click', () => { self.change(1); });
-    this.on(this.turn, 'input', () => { self.setTurn(Number(self.turn.value)); });
+    this.on(this.turn, 'input', () => { self.stopTurntable(); self.setTurn(Number(self.turn.value)); });
     s.querySelectorAll('[data-rack-side]').forEach((b) => {
       self.on(b, 'click', () => {
+        self.stopTurntable();
         if (b.dataset.rackSide === 'open') {
           self.setOpenMode(true);
         } else {
@@ -565,7 +587,7 @@
 
     // 360 Turntable rotation with inertial momentum coasting
     this.on(this.art, 'pointerdown', (e) => {
-      if (e.button !== 0 || self.busy) return;
+      if (e.button !== 0 || e.isPrimary === false || self.busy || self.turnDrag) return;
       self.stopTurntable();
       var now = performance.now();
       self.turnDrag = {
@@ -602,7 +624,7 @@
       self.turnDrag = null;
       self.art.classList.remove('is-turning');
       if (self.art.hasPointerCapture(e.pointerId)) self.art.releasePointerCapture(e.pointerId);
-      var v = drag.velocity;
+      var v = e.type === 'pointerup' && performance.now() - drag.lastTime < 90 ? drag.velocity : 0;
       if (!motion.matches && Math.abs(v) > 0.45 && self.selected !== null) {
         self.spinTurntable(v * 0.48);
       } else {
@@ -610,7 +632,7 @@
         self.renderStageCloth();
       }
     }
-    this.on(this.art, 'pointerup', endTurn); this.on(this.art, 'pointercancel', endTurn);
+    this.on(this.art, 'pointerup', endTurn); this.on(this.art, 'pointercancel', endTurn); this.on(this.art, 'lostpointercapture', (e) => { if (e.target === self.art && !self.art.hasPointerCapture(e.pointerId)) endTurn(e); });
     this.on(s.querySelector('[data-rack-avail]'), 'click', () => { self.openDrawer(); });
     this.on(s.querySelector('[data-rack-drawer-close]'), 'click', () => { self.closeDrawer(); });
     this.on(this.addBtn, 'click', () => { self.addToCart(); });
@@ -624,6 +646,7 @@
     cancelAnimationFrame(this.turntableRaf);
     this.turntableRaf = 0;
     this.stageCloth.flare = 0;
+    if (this.art && !this.stageRaf) this.art.classList.remove('is-kinetic');
   };
 
   Rack.prototype.spinTurntable = function (velocity) {
@@ -640,14 +663,16 @@
       var nextDeg = (self.hasFullCircle(views) && max >= 360) ? (((raw % 360) + 360) % 360) : clamp(raw, min, max);
       self.stageCloth.flare = clamp(Math.abs(v) * 0.0035, 0, 0.045);
       self.impulseStageCloth(v * 0.16);
+      var limited = !self.hasFullCircle(views) && nextDeg !== raw;
       self.setTurn(nextDeg);
-      if (Math.abs(v) > 0.06 && self.selected !== null) {
+      if (!limited && Math.abs(v) > 0.06 && self.selected !== null && !document.hidden && !motion.matches) {
         self.turntableRaf = requestAnimationFrame(spin);
       } else {
         self.stopTurntable();
         self.renderStageCloth();
       }
     }
+    this.art.classList.add('is-kinetic');
     this.turntableRaf = requestAnimationFrame(spin);
   };
 
@@ -659,10 +684,10 @@
   };
 
   Rack.prototype.tickStageCloth = function () {
-    if (this.stageRaf || this.destroyed || this.selected === null || motion.matches) return;
+    if (this.stageRaf || this.destroyed || this.selected === null || motion.matches || document.hidden) return;
     var self = this, last = performance.now();
     function step(now) {
-      if (self.destroyed || self.selected === null) { self.stageRaf = 0; return; }
+      if (self.destroyed || self.selected === null || motion.matches || document.hidden) { self.stageRaf = 0; if (!self.turntableRaf) self.art.classList.remove('is-kinetic'); return; }
       var dt = clamp((now - last) / 16.667, 0.25, 2); last = now;
       var st = self.stageCloth;
       st.swingV += (-st.swing * 0.088) * dt;
@@ -683,13 +708,15 @@
         st.swing = 0; st.swingV = 0; st.drape = 0; st.drapeV = 0; st.wave = 0;
         self.renderStageCloth();
         self.stageRaf = 0;
+        if (!self.turntableRaf) self.art.classList.remove('is-kinetic');
       }
     }
+    this.art.classList.add('is-kinetic');
     this.stageRaf = requestAnimationFrame(step);
   };
 
   Rack.prototype.renderStageCloth = function () {
-    if (!this.stage || !this.current) return;
+    if (!this.stage || !this.current || this.selected === null) return;
     var st = this.stageCloth;
     if (this.flip) {
       this.flip.style.setProperty('--mrack-stage-sway', (st.swing * 0.48).toFixed(2) + 'deg');
@@ -771,8 +798,10 @@
         }
       }
       this.stageCloth.twist = bracket.residual * 2.5;
-      if (Math.abs(degrees - prevRotation) > 0.5) {
-        this.impulseStageCloth(clamp((degrees - prevRotation) * 0.14, -3.5, 3.5));
+      var turnDelta = degrees - prevRotation;
+      if (this.hasFullCircle(views)) turnDelta = ((turnDelta + 540) % 360) - 180;
+      if (!motion.matches && Math.abs(turnDelta) > 0.5) {
+        this.impulseStageCloth(clamp(turnDelta * 0.14, -3.5, 3.5));
       } else {
         this.renderStageCloth();
       }
@@ -815,7 +844,7 @@
         self.clothStates[i].liftV += 1.8 * falloff;
       }
     });
-    if (!motion.matches) await new Promise((resolve) => { setTimeout(resolve, returning ? 380 : 240); });
+    // The rail translation overlaps the garment transfer; no serial wait.
   };
 
   Rack.prototype.travel = function (from, to, returning) {
@@ -839,8 +868,8 @@
         ];
     this.stage.classList.add('is-travelling');
     this.animation = this.art.animate(frames, {
-      duration: returning ? 880 : 940,
-      easing: returning ? 'cubic-bezier(.24,.74,.22,1)' : 'cubic-bezier(.22,.78,.2,1)',
+      duration: returning ? 380 : 440,
+      easing: 'cubic-bezier(0.23, 1, 0.32, 1)',
       fill: 'both'
     });
     var animation = this.animation, stage = this.stage;
@@ -853,12 +882,11 @@
     var data = this.data[index], source = this.items[index];
     this.preloadProduct(data);
     this.lastFocus = switching ? source.querySelector('[data-rack-link]') : document.activeElement;
-    this.snapTo(index);
-    if (!motion.matches) await new Promise((resolve) => { setTimeout(resolve, 320); });
-    this.stop(); this.pos = this.target; this.render();
+    var from = source.querySelector('[data-rack-link]').getBoundingClientRect();
+    this.snapTo(index, true);
+    this.stop();
     await this.makeSpace(index, false);
     if (this.destroyed) return;
-    var from = source.querySelector('[data-rack-link]').getBoundingClientRect();
     this.selected = index; this.current = data;
     // A verified reverse photo remains accessible when intermediate angles are supplied.
     // Do not overwrite a genuine 180-degree photograph in a 360-degree sequence.
@@ -868,6 +896,7 @@
     this.stage.classList.toggle('has-baked-hanger', !!data.bakedHanger);
     this.stage.classList.toggle('has-angle-views', !!(data.angles && data.angles.length));
     this.stage.setAttribute('aria-label', data.title);
+    this.faceFront.classList.remove('has-cloth-mesh');
     this.imgFront.src = data.front; this.imgFront.alt = data.title + ', front';
     if (this.imgBlend) { this.imgBlend.hidden = true; this.imgBlend.removeAttribute('src'); }
     this.imgBack.hidden = !data.back;
@@ -895,12 +924,12 @@
     document.documentElement.style.overflow = 'hidden';
     this.stage.showModal(); this.stage.classList.add('is-open');
     source.classList.add('is-picked');
-    try { await Promise.race([this.imgFront.decode().catch(() => null), new Promise((resolve) => { setTimeout(resolve, 500); })]); } catch (_) {}
+    try { await Promise.race([this.imgFront.decode().catch(() => null), new Promise((resolve) => { setTimeout(resolve, 120); })]); } catch (_) {}
     if (this.destroyed) return;
     this.art.style.visibility = '';
-    this.impulseStageCloth(4.2);
+    this.impulseStageCloth(2.5);
     await this.travel(from, this.art.getBoundingClientRect(), false);
-    this.impulseStageCloth(-2.5);
+    this.impulseStageCloth(-1.6);
     this.busy = false;
     this.stage.querySelector('[data-rack-close]').focus({ preventScroll: true });
   };
@@ -910,7 +939,7 @@
     this.busy = true;
     clearTimeout(this.unzipTimer);
     this.stopTurntable();
-    cancelAnimationFrame(this.stageRaf); this.stageRaf = 0;
+    cancelAnimationFrame(this.stageRaf); this.stageRaf = 0; this.art.classList.remove('is-kinetic');
     var index = this.selected, source = this.items[index];
     this.closeDrawer(true); this.setTurn(0); this.art.classList.remove('is-zoomed');
     await this.travel(source.querySelector('[data-rack-link]').getBoundingClientRect(), this.art.getBoundingClientRect(), true);
