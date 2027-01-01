@@ -1,0 +1,254 @@
+{
+  "date": "2027-01-01",
+  "method": "Owner-supplied WhatsApp WebP, mapped against current Shopify product gallery, edge-connected near-black matte removed, proportional resampling and transparent padding. No reconstructed garment artwork or extra views.",
+  "assets": [
+    {
+      "productHandle": "passion-fruit-velour-track-jacket",
+      "view": "front",
+      "sourceFilename": "WhatsApp Image 2027-01-01 at 08.43.25 (6).webp",
+      "sourceSha256": "0c232a62c0dfc45693dcdd317aceaa9a33fa6bfd5cfb3175cd37cc6dc7cee809",
+      "path": "assets/rack-passion-fruit-velour-track-jacket-front.webp",
+      "sha256": "60555fb5d36a789fb29bc8ad9cb55785ece6993f6f737ce3c794baaf900e18a7",
+      "width": 1120,
+      "height": 1400
+    },
+    {
+      "productHandle": "passion-fruit-velour-track-jacket",
+      "view": "back",
+      "sourceFilename": "WhatsApp Image 2027-01-01 at 08.43.25 (5).webp",
+      "sourceSha256": "0bdf2f8cdeb36609bab82f481541f45969e820e7078f32413421ad9a35cdd371",
+      "path": "assets/rack-passion-fruit-velour-track-jacket-back.webp",
+      "sha256": "1d8ac31a7b0dab69fe39825648868720d7a1d11721f8194935bc6fe97380f6b3",
+      "width": 1120,
+      "height": 1400
+    },
+    {
+      "productHandle": "reliance-bamboo-track-jacket",
+      "view": "front",
+      "sourceFilename": "WhatsApp Image 2027-01-01 at 08.43.24 (7).webp",
+      "sourceSha256": "0fbf6e7a6cae7fd0dbd2f6c20a09340641b6a247631a73856a27e31fa39e197d",
+      "path": "assets/rack-reliance-bamboo-track-jacket-front.webp",
+      "sha256": "ad22972fdb9472f633648e2ef2271070ae5c21792108f9e48ec5d95f79c58359",
+      "width": 1120,
+      "height": 1400
+    },
+    {
+      "productHandle": "reliance-bamboo-track-jacket",
+      "view": "back",
+      "sourceFilename": "WhatsApp Image 2027-01-01 at 08.43.24 (2).webp",
+      "sourceSha256": "f647e4c9a3017069a51fa523ac7ed6c73e8efaa8ee1eff9b02f22ab510e59a7d",
+      "path": "assets/rack-reliance-bamboo-track-jacket-back.webp",
+      "sha256": "280db3b6e56bd47fd74f06613a0d2bef03b5b4429497719af5440f257aa3fd8d",
+      "width": 1120,
+      "height": 1400
+    },
+    {
+      "productHandle": "agape-velour-track-jacket",
+      "view": "front",
+      "sourceFilename": "WhatsApp Image 2027-01-01 at 08.43.25.webp",
+      "sourceSha256": "930b356c3d13d0feeeeeb450924f60eb0f034b909a561e5c498c8aeed79e44ab",
+      "path": "assets/rack-agape-velour-track-jacket-front.webp",
+      "sha256": "bf2bc92661216603ffa74964155973aba9f2ceca3875de807d85dddeef0c7b5d",
+      "width": 1120,
+      "height": 1400
+    },
+    {
+      "productHandle": "agape-velour-track-jacket",
+      "view": "back",
+      "sourceFilename": "WhatsApp Image 2027-01-01 at 08.43.25 (3).webp",
+      "sourceSha256": "46d4a68dfcb22c8dc0b76eb91d2e38db7eb3dcd5489168c036d32a3745a02cac",
+      "path": "assets/rack-agape-velour-track-jacket-back.webp",
+      "sha256": "f14856281ba06a6d2a883c48dd7a5080b53020dc3732c55dcc8b38f9f752b5d5",
+      "width": 1120,
+      "height": 1400
+    },
+    {
+      "productHandle": "aurelia-velour-track-jacket",
+      "view": "front",
+      "sourceFilename": "WhatsApp Image 2027-01-01 at 08.43.25 (1).webp",
+      "sourceSha256": "8849eed42c5c7113120022e01d8d66349a145c87552481183b487b4f8a46185a",
+      "path": "assets/rack-aurelia-velour-track-jacket-front.webp",
+      "sha256": "986171e142aa75a64ee859ea655fc05daab6abd43861a519f3e6b65c960d1aee",
+      "width": 1120,
+      "height": 1400
+    },
+    {
+      "productHandle": "aurelia-velour-track-jacket",
+      "view": "back",
+      "sourceFilename": "WhatsApp Image 2027-01-01 at 08.43.25 (7).webp",
+      "sourceSha256": "655458b1b88609315ff9b0e27b0d8de4ab15bb1c8cf34237c8dbbe353fcad9ed",
+      "path": "assets/rack-aurelia-velour-track-jacket-back.webp",
+      "sha256": "f098317a56cb645f9da946e9a966cab36d1e87e67065bc3b1bdc5abcc4c2f90c",
+      "width": 1120,
+      "height": 1400
+    },
+    {
+      "productHandle": "clockout-velour-track-jacket",
+      "view": "front",
+      "sourceFilename": "WhatsApp Image 2027-01-01 at 08.43.26 (4).webp",
+      "sourceSha256": "3ddd00f0d135a8ae8b38a4aaa89eab679101f0c124a60fe22202fc4b249abec9",
+      "path": "assets/rack-clockout-velour-track-jacket-front.webp",
+      "sha256": "a57f1a7134fa7c2a9c04d04d8858f2f37f3eaffa1f5ed61da500a8949b14c298",
+      "width": 1120,
+      "height": 1400
+    },
+    {
+      "productHandle": "clockout-velour-track-jacket",
+      "view": "back",
+      "sourceFilename": "WhatsApp Image 2027-01-01 at 08.43.26 (2).webp",
+      "sourceSha256": "f49d9fb76afe924e6cc2a4a0bc5c0952be37261fa5fdbe653e07e1dc85b4aade",
+      "path": "assets/rack-clockout-velour-track-jacket-back.webp",
+      "sha256": "4443c0a5a06594ce950258dbde60d299ebd5b56c079cfa46d2022efc33d71ad6",
+      "width": 1120,
+      "height": 1400
+    },
+    {
+      "productHandle": "hargneux-velour-track-jacket",
+      "view": "front",
+      "sourceFilename": "WhatsApp Image 2027-01-01 at 08.43.26 (5).webp",
+      "sourceSha256": "78f718ebdbd0668286a03027c486e1491525c408e00104f9a6347bf0eb605573",
+      "path": "assets/rack-hargneux-velour-track-jacket-front.webp",
+      "sha256": "f7b1189eeaf068f6b28a0b1c3f2f4adf0d4e354400d81f02380dd943a74c97cc",
+      "width": 1120,
+      "height": 1400
+    },
+    {
+      "productHandle": "hargneux-velour-track-jacket",
+      "view": "back",
+      "sourceFilename": "WhatsApp Image 2027-01-01 at 08.43.26 (3).webp",
+      "sourceSha256": "8caef3cd9005d6b1b8b58c52bf624110f50454a6042744b5fdbd2fdea6aa14fb",
+      "path": "assets/rack-hargneux-velour-track-jacket-back.webp",
+      "sha256": "0038494b198efa461599be7b6aec6093ccf24bd8c0e3dce4ee6d32a79a1b4c52",
+      "width": 1120,
+      "height": 1400
+    },
+    {
+      "productHandle": "rossoneiri-satin-track-jacket",
+      "view": "front",
+      "sourceFilename": "WhatsApp Image 2027-01-01 at 08.43.24 (4).webp",
+      "sourceSha256": "8431f99e82e123adc3de228a210bc3a833527fc88b9f662c68ac982f369e14df",
+      "path": "assets/rack-rossoneiri-satin-track-jacket-front.webp",
+      "sha256": "57dd841c74c1793f6c6d32b80061f116aa22ef86f5fee4b52902b5200adc1e50",
+      "width": 1120,
+      "height": 1400
+    },
+    {
+      "productHandle": "rossoneiri-satin-track-jacket",
+      "view": "back",
+      "sourceFilename": "WhatsApp Image 2027-01-01 at 08.43.24 (3).webp",
+      "sourceSha256": "ffa6dcf7831fd0ee30b2adbe4f3d6cd67ae549f2c62aa385f9f58948c9d3c410",
+      "path": "assets/rack-rossoneiri-satin-track-jacket-back.webp",
+      "sha256": "83662626a3c502b4e0dff85d778a32ec8bda11fa7cde6a2298f1a53e0522b1ea",
+      "width": 1120,
+      "height": 1400
+    },
+    {
+      "productHandle": "bent-nass-silk-velvet-track-jacket",
+      "view": "front",
+      "sourceFilename": "WhatsApp Image 2027-01-01 at 08.43.26 (1).webp",
+      "sourceSha256": "db7c0e3bdad864eccc204d276ffe72e1c4c6d20b55245fbde6f4afc39db15e82",
+      "path": "assets/rack-bent-nass-silk-velvet-track-jacket-front.webp",
+      "sha256": "42a9a3b24d1f596789f0eaac0faa1c0e224762f6d65c74c5ea19f316ab81e407",
+      "width": 1120,
+      "height": 1400
+    },
+    {
+      "productHandle": "bent-nass-silk-velvet-track-jacket",
+      "view": "back",
+      "sourceFilename": "WhatsApp Image 2027-01-01 at 08.43.26 (7).webp",
+      "sourceSha256": "7d07f946b28477f81fb86a6ec5fc5da67aa86b3a5de2980e1f4081c68e08e267",
+      "path": "assets/rack-bent-nass-silk-velvet-track-jacket-back.webp",
+      "sha256": "efebd928834d1cb06852a9a86ed1f9a9c2e071459e8e27cb37d403a965026df2",
+      "width": 1120,
+      "height": 1400
+    },
+    {
+      "productHandle": "nwar-velour-track-jacket",
+      "view": "front",
+      "sourceFilename": "WhatsApp Image 2027-01-01 at 08.43.26 (6).webp",
+      "sourceSha256": "5af6086182da6f597d474b61382685703ceee056066f36c86ce1f6247d3ca26f",
+      "path": "assets/rack-nwar-velour-track-jacket-front.webp",
+      "sha256": "0ff24004a5a950501d7172bc4a011e1b8bb9f2c2b23f8339dfde07511af1b295",
+      "width": 1120,
+      "height": 1400
+    },
+    {
+      "productHandle": "black-cherry-velour-track-jacket",
+      "view": "front",
+      "sourceFilename": "WhatsApp Image 2027-01-01 at 08.43.23 (1).webp",
+      "sourceSha256": "b41912f27100e4c36dada133c034f9a1f81e3de3ef3f73c5ae9be8e4e877b52b",
+      "path": "assets/rack-black-cherry-velour-track-jacket-front.webp",
+      "sha256": "4ae5264e545af1e822797a1142421c76fa13049baddbfd7a3c702ae5a04a29d6",
+      "width": 1120,
+      "height": 1400
+    },
+    {
+      "productHandle": "black-cherry-velour-track-jacket",
+      "view": "back",
+      "sourceFilename": "WhatsApp Image 2027-01-01 at 08.43.24 (1).webp",
+      "sourceSha256": "dc3eb403dd76628d25e9995409178f38e1556bbe7906f6a7f5599dc0a75fee6a",
+      "path": "assets/rack-black-cherry-velour-track-jacket-back.webp",
+      "sha256": "21e27bfbed0806ee5255a55506b3829569b96c66051a622760ebdd5c89688fe5",
+      "width": 1120,
+      "height": 1400
+    },
+    {
+      "productHandle": "grand-prixve-track-jacket-1",
+      "view": "front",
+      "sourceFilename": "WhatsApp Image 2027-01-01 at 08.43.27.webp",
+      "sourceSha256": "00326218d328f299c6462741adc70a61fc06a5a8b1e0228c31b47bfa6eff3b2f",
+      "path": "assets/rack-grand-prixve-track-jacket-1-front.webp",
+      "sha256": "c831380684cff5ba9362a13e3066499e6b667964d37d0d38ef51be010c0c0c75",
+      "width": 1120,
+      "height": 1400
+    },
+    {
+      "productHandle": "grand-prixve-track-jacket-1",
+      "view": "back",
+      "sourceFilename": "WhatsApp Image 2027-01-01 at 08.43.27 (1).webp",
+      "sourceSha256": "a657d977531bce75324343e44711f0199ecd6bfdd3f845d33a6750433b3f731a",
+      "path": "assets/rack-grand-prixve-track-jacket-1-back.webp",
+      "sha256": "a2bce8d251f71e0552e40c75f8f3bcf3f827424eb3c540635f21a50e302eec12",
+      "width": 1120,
+      "height": 1400
+    },
+    {
+      "productHandle": "midknight-blue-velour-track-jacket",
+      "view": "front",
+      "sourceFilename": "WhatsApp Image 2027-01-01 at 08.43.25 (2).webp",
+      "sourceSha256": "d7bc04823a2647ce66d99f2558d9cae560fe2f626476ab19d479cbfb64f76c52",
+      "path": "assets/rack-midknight-blue-velour-track-jacket-front.webp",
+      "sha256": "530f3550caad35cfc066ea740f7d329f3e85fc6ef5df0ad28d7739ee71e15b1b",
+      "width": 1120,
+      "height": 1400
+    },
+    {
+      "productHandle": "midknight-blue-velour-track-jacket",
+      "view": "back",
+      "sourceFilename": "WhatsApp Image 2027-01-01 at 08.43.25 (4).webp",
+      "sourceSha256": "f62a3e825e93f5da6467639eec8d70fdb13d558f463421d53a609d9c51ec0526",
+      "path": "assets/rack-midknight-blue-velour-track-jacket-back.webp",
+      "sha256": "d02190ede1fb7d4e8fcdedb5cfe435ed62f91dbfbe63e7141ee5aa83c4dbf449",
+      "width": 1120,
+      "height": 1400
+    }
+  ],
+  "excluded": {
+    "alreadyPrepared": [
+      "ryu-velour-track-jacket",
+      "cho-velour-track-jacket"
+    ],
+    "draft": [
+      "wafa-track-jacket"
+    ],
+    "alternateUnbrandedFront": [
+      "nwar-velour-track-jacket"
+    ],
+    "missing": [
+      "midas-runner-track-jacket",
+      "ovum-satin-track-jacket-pearl",
+      "sho-velour-track-jackett"
+    ]
+  },
+  "notes": "Nwar has two front images, branded front selected; no back provided. Passion Fruit is matched to the current Shopify listing, despite DIVIDIDOS lettering on the supplied and current gallery back."
+}
